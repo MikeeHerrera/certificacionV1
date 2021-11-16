@@ -1,0 +1,18 @@
+namespace SMStarStaff.Migrations
+{
+    using System;
+    using System.Data.Entity.Migrations;
+    
+    public partial class folio : DbMigration
+    {
+        public override void Up()
+        {
+            AddColumn("dbo.DatosGeneralesStarStaf", "folio", c => c.String());
+        }
+        
+        public override void Down()
+        {
+            DropColumn("dbo.DatosGeneralesStarStaf", "folio");
+        }
+    }
+}

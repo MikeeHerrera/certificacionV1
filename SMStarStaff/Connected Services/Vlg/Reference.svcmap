@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="50fc84f7-429a-4e2b-8c57-3ce2ebc4fde1" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="https://sso.starmedica.com:8083/ValidaLogIn.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="ValidaLogIn.xsd" MetadataType="Schema" ID="9a36908b-b7a9-4759-aa77-83709e94c043" SourceId="1" SourceUrl="https://sso.starmedica.com:8083/ValidaLogIn.svc?xsd=xsd3" />
+    <MetadataFile FileName="ValidaLogIn1.xsd" MetadataType="Schema" ID="209f6546-f34b-4bf8-9181-8bd2e7741500" SourceId="1" SourceUrl="https://sso.starmedica.com:8083/ValidaLogIn.svc?xsd=xsd1" />
+    <MetadataFile FileName="ValidaLogIn2.xsd" MetadataType="Schema" ID="4dea02e1-ea60-42e8-b4ae-0a81d25b1290" SourceId="1" SourceUrl="https://sso.starmedica.com:8083/ValidaLogIn.svc?xsd=xsd2" />
+    <MetadataFile FileName="ValidaLogIn3.xsd" MetadataType="Schema" ID="02b92d3b-2c24-4898-abd7-f58a73faab17" SourceId="1" SourceUrl="https://sso.starmedica.com:8083/ValidaLogIn.svc?xsd=xsd0" />
+    <MetadataFile FileName="ValidaLogIn.disco" MetadataType="Disco" ID="3cb1b008-fdcb-4ae7-a124-9c34eea1c5e4" SourceId="1" SourceUrl="https://sso.starmedica.com:8083/ValidaLogIn.svc?disco" />
+    <MetadataFile FileName="ValidaLogIn.wsdl" MetadataType="Wsdl" ID="25dd946b-5861-4dfb-85e2-15617b0cd811" SourceId="1" SourceUrl="https://sso.starmedica.com:8083/ValidaLogIn.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

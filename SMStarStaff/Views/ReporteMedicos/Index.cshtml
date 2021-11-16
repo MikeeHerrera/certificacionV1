@@ -1,0 +1,1418 @@
+﻿
+
+<link href="~/Content/datePicker.css?version=@Guid.NewGuid()" rel="stylesheet">
+<script src="~/Content/datePicker.js" type="text/javascript"></script>
+<script src="~/Scripts/moment.js" type="text/javascript"></script>
+
+
+<style>
+    input[type=date]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        display: none;
+    }
+
+
+    .kv-file-remove {
+        visibility: hidden;
+    }
+
+    .Labelcabecero {
+        color: #999999;
+        /*font-weight: 700;*/
+    }
+
+    .LabelStatus {
+        color: black !important;
+        /*font-size: 14px;*/
+        /*font-weight: 700*/
+    }
+
+    .DivSec {
+        background-color: #ebe9e9;
+    }
+
+    .LabelBlack {
+        color: #4b4e53;
+        /*font-weight: 700;*/
+    }
+
+    .colorBtnsResp {
+        background-color: orange;
+        border-radius: 20px;
+        color: white;
+        /*width: 20px;
+        height:20px;*/
+        font-size: 8px;
+    }
+
+    .colorBtnsRespSuc {
+        background-color: green;
+        border-radius: 20px;
+        color: white;
+        /*width: 20px;
+        height:20px;*/
+        font-size: 8px;
+    }
+
+    .file-drop-zone {
+        height: 45vh !important;
+        overflow: auto;
+    }
+
+    .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+        color: white !important;
+        background: #889bbd;
+        background-color: #889bbd !important;
+    }
+
+    .nav-rpsif .nav-link.active, .nav-rpsif .show > .nav-link {
+        color: white !important;
+        background: #889bbd;
+        background-color: #889bbd !important;
+    }
+
+    .nav-link {
+        padding: 0.5rem 0.5rem;
+    }
+
+        .nav-link.active, .nav-rpsif .show > .nav-link {
+            color: white !important;
+            background: #6680ab;
+            background-color: #6680ab !important;
+        }
+
+    a:hover, a {
+        color: #4b4e53;
+    }
+
+    input[type=number] {
+        border-radius: 50px;
+    }
+
+    .dataTables_scrollHeadInner {
+    /*//    width: 100% !important;*/
+    }
+
+    div.dataTables_scrollHead table.dataTable {
+    /*//    width: 100% !important;*/
+    }
+
+    input[type=date]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        display: none;
+    }
+
+
+    .kv-file-remove {
+        visibility: hidden;
+    }
+
+    .Labelcabecero {
+        color: #999999;
+        /*font-weight: 700;*/
+    }
+
+    .LabelStatus {
+        color: white;
+        /*font-size: 14px;*/
+        /*font-weight: 700*/
+    }
+
+    .DivSec {
+        background-color: #ebe9e9;
+    }
+
+    .LabelBlack {
+        color: #4b4e53;
+        /*font-weight: 700;*/
+    }
+
+    .colorBtnsResp {
+        background-color: orange;
+        border-radius: 20px;
+        color: white;
+        /*width: 20px;
+        height:20px;*/
+        font-size: 8px;
+    }
+
+    .colorBtnsRespSuc {
+        background-color: green;
+        border-radius: 20px;
+        color: white;
+        /*width: 20px;
+        height:20px;*/
+        font-size: 8px;
+    }
+
+    .file-drop-zone {
+        height: 45vh !important;
+        overflow: auto;
+    }
+
+    .control-label {
+        font-family: HelveticaNeue !important;
+    }
+
+    .align-left {
+        display: flex !important;
+        justify-content: flex-start !important;
+        align-items: flex-end !important;
+    }
+
+    .align-right {
+        display: flex !important;
+        justify-content: flex-end !important;
+        align-items: flex-end !important;
+    }
+
+    .label-left {
+        justify-content: flex-start !important;
+    }
+
+    .bold {
+        font-weight: bold;
+    }
+
+    /*.row {
+        align-items: flex-end !important;
+    }*/
+
+
+    .form-control {
+        height: 28px !important;
+        width: 100% !important;
+    }
+
+    .md-textarea {
+        height: 60px !important;
+    }
+
+    div.dataTables_wrapper div.dataTables_length select {
+        width: 100px !important;
+    }
+
+    div.dataTables_wrapper div.dataTables_filter input {
+        width: 100px !important;
+    }
+
+    #ModalCIe .modal-body {
+        max-height: 90vh !important;
+    }
+
+    #ModalCIE .modal-content {
+        height: 610px !important;
+    }
+
+    .file-drop-zone {
+        height: 45vh !important;
+        overflow: auto;
+    }
+
+    .kv-file-remove {
+        visibility: hidden;
+    }
+
+    .card {
+        -webkit-box-shadow: none !important;
+        box-shadow: none !important;
+        border: 0;
+        border: none !important;
+    }
+
+    .dataTables_scrollHeadInner {
+        /*width: 100% !important;*/
+    }
+
+    .table-striped {
+        width: 100% !important;
+    }
+
+    table.dataTable thead > tr > th.sorting_asc, table.dataTable thead > tr > th.sorting_desc, table.dataTable thead > tr > th.sorting, table.dataTable thead > tr > td.sorting_asc, table.dataTable thead > tr > td.sorting_desc, table.dataTable thead > tr > td.sorting {
+        background-color: #008aad;
+        color: white;
+    }
+
+    div.dataTables_wrapper div.dataTables_filter label {
+        justify-content: flex-end !important;
+    }
+
+    div.dataTables_wrapper div.dataTables_length label {
+        justify-content: flex-start !important;
+    }
+
+    .bootstrap-switch {
+        width: 68px !important;
+    }
+
+        .bootstrap-switch .bootstrap-switch-container {
+            width: 99px !important;
+        }
+
+    .form-inline .form-control {
+        width: 100px;
+    }
+
+    .sw {
+        width: 100px;
+        position: absolute;
+        z-index: 3;
+        top: 50px;
+        right: 10px;
+    }
+
+    .imp {
+        float: right;
+        margin-top: 5px;
+        margin-right: 10px;
+    }
+
+    .imp2 {
+        position: absolute;
+        z-index: 3;
+        top: 73px;
+        right: 77px;
+    }
+
+    .bordeS {
+        border: 2px solid grey;
+    }
+
+    .dtrg-group {
+        background-color: #008aad !important;
+        color: white;
+    }
+
+    .dataTables_scrollHeadInner {
+        /*width: 100% !important;*/
+        /*width: 100% !important;*/
+    }
+
+    table.dataTable td {
+        -webkit-box-sizing: content-box;
+        -moz-box-sizing: content-box;
+        box-sizing: content-box;
+    }
+
+    
+</style>
+
+
+
+<div id="PanelPrimary">
+    <div class="form-group">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div id="accordion">
+                        <div class="card" style="margin-bottom:0.5rem;">
+                            <div class="card-header" style="text-align:center;">
+                                <div style="float:right;"><button type="button" id="collapse" style=" color: white!important;background-color: #346094 !important;height: 26px; padding:2px;margin-left:10px" class="btn btn-starmedica" data-toggle="collapse" data-target="#collapseOne"><i class="nav-icon fas fa-filter"></i> Filtros</button></div>
+                                <div style="float:none; "><h3 style="font-size:20px">Reporte de Medicos</h3></div>
+                            </div>
+                            <div id="collapseOne2" class="collapse show" data-parent="#accordion" style="border: 2px solid #ACADAE;padding-bottom: 10px;  margin-top: 2px;">
+                                <div class="row" style="margin-left:1px;">
+                                    <div class="col-12" style="padding-top:10px;">
+                                        <div class="row">
+                                            <div class="col-2">Tipo de Consulta</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12" style="padding-top:10px;">
+                                        <div class="row">
+                                            <div class="col-4">
+                                                <select class="selectpicker form-control " id="tipoRep" style="width:100%">
+                                                    <option selected value="-1">Seleccione una opción</option>
+                                                    <option value="0">Certificados de Especialidad próximos a vencer</option>
+                                                    <option value="1">Médicos próximos a vencer sus permisos temporales en SAP</option>
+                                                    <option value="2">Solicitudes con más de 30 días sin movimiento</option>
+                                                    <option value="3">Documentos IFE o Pasaporte próximos a vencer</option>
+                                                    <option value="4">Reporte General</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="collapseOne" class="collapse show" data-parent="#accordion" style="border: 2px solid #ACADAE;padding-bottom: 10px;  margin-top: 2px;">
+                                <div class="card-body">
+                                    <div class="row" style="margin-left:1px;">
+                                        <div class="col-12" style="padding-top:10px;">
+                                            <div class="row">
+
+                                                <div class="col-2">Hospital dónde se hace registro</div>
+                                                <div class="col-2">Especialidades</div>
+                                                <div class="col-2"> Estatus    </div>
+                                                <div class="col-2"> Privilegios SAP </div>
+                                                <div class="col-1"> ID Medico </div>
+                                                <div class="col-2">Nombre</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="row">
+                                                <div class="col-2">
+                                                    <select class="selectpicker form-control " id="idHospitalIni" style="width:100%" multiple="multiple">
+                                                        @if (ViewBag.UniMed.Count > 1)
+                                                        {
+                                                            <option value="0" selected  onclick="todas();">Unidades médicas</option>
+                                                            foreach (var str in ViewBag.UniMed)
+                                                            {
+                                                                <option onclick="varias();" value="@str.Id_UnidadMed">@str.NombreUnidad</option>
+                                                            }
+                                                        }
+                                                        else
+                                                        {
+                                                            foreach (var str in ViewBag.UniMed)
+                                                            {
+                                                                <option onclick="varias();" selected value="@str.Id_UnidadMed">@str.NombreUnidad</option>
+                                                            }
+                                                        }
+
+                                                    </select>
+                                                </div>
+                                                <div class="col-2">
+                                                    <select class="selectpicker form-control " id="idEsp" multiple  style="width:100%">
+                                                        <option selected value="0">Seleccione...</option>
+                                                        @foreach (var str in ViewBag.Esp)
+                                                        {
+                                                            <option onclick="varias();" value="@str.Especialidad_ID">@str.Descripcion</option>
+                                                        }
+                                                    </select>
+                                                </div>
+                                                <div class="col-2">
+                                                    <select class="selectpicker form-control " id="idEstatus" style="width:100%">
+                                                        <option selected value="0">Seleccione...</option>
+                                                        <option  value="-1">Pendientes de Credencializar</option>
+                                                        @foreach (var str in ViewBag.est)
+                                                        {
+                                                            <option onclick="varias();" value="@str.Estatus_ID">@str.Descripcion</option>
+                                                        }
+                                                    </select>
+                                                </div>
+
+                                                <div class="col-2">
+                                                    <select class="selectpicker form-control " id="pSap" style="width:100%">
+                                                        <option selected value="0">Seleccione...</option>
+                                                        @foreach (var str in ViewBag.Jerarquia)
+                                                        {
+                                                            <option onclick="varias();" value="@str.Jerarquia_ID">@str.ValorSAP</option>
+                                                        }
+                                                    </select>
+                                                </div>
+                                                <div class="col-1">
+                                                    <input class="form-control" id="numRegistro" type="number" onKeyPress="return soloNumeros(event)" step="1" min="0" max="99999999" />
+                                                </div>
+                                                <div class="col-3">
+                                                    <input class="form-control" id="nombre" type="text" />
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 row">
+                                            <div class="col-2">Hospital dónde se terminó registro</div>
+                                            
+                                            <div class="col-3">Fecha de registro</div>
+                                            <div class="col-3">Fecha actualizado en SAP</div>
+                                            <div class="col-2">Expediente completo</div>
+
+                                            <div class="col-2">Documentos faltantes</div>
+                                            @*<div class="col-2">Aseguradora</div>*@
+
+                                        </div>
+
+                                        <div class="col-12 row">
+                                            <div class="col-2">
+                                                <select class="selectpicker form-control " id="idHospitalFin" style="width:100%" multiple="multiple">
+                                                    @if (ViewBag.UniMed.Count > 1)
+                                                    {
+                                                        <option value="0" selected onclick="todas();">Unidades médicas</option>
+                                                        foreach (var str in ViewBag.UniMed)
+                                                        {
+                                                            <option  value="@str.Id_UnidadMed">@str.NombreUnidad</option>
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        foreach (var str in ViewBag.UniMed)
+                                                        {
+                                                            <option  selected value="@str.Id_UnidadMed">@str.NombreUnidad</option>
+                                                        }
+                                                    }
+
+                                                </select>
+                                            </div>
+                                            
+                                            <div class="col-3 row">
+                                                <div class="col-6"><input type="date" class="form-control " style="font-size:11px;  padding: 2px;" id="fechaRegIni" /></div>
+                                                <div class="col-6"><input type="date" class="form-control " style="font-size:11px;  padding: 2px;" id="fechaRegFin" /></div>
+                                            </div>
+                                            <div class="col-3 row">
+                                                <div class="col-6"><input type="date" class="form-control " style="font-size:11px;  padding: 2px;" id="fechaSAPIni" /></div>
+                                                <div class="col-6"><input type="date" class="form-control " style="font-size:11px;  padding: 2px;" id="fechaSAPFin" /></div>
+                                            </div>
+                                            <div class="col-2">
+                                                <select class="selectpicker form-control " id="exp" style="width:100%">
+                                                    <option selected value="0">Seleccione...</option>
+                                                    <option value="1">Si</option>
+                                                    <option value="0">No</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-2">
+                                                <select class="selectpicker form-control " id="doctosF" multiple style="width:100%">
+                                                    <option selected value="0">Seleccione...</option>
+                                                   
+                                                    <option value="-1">Cualquier documento faltante</option>
+                                                    @foreach (var str in ViewBag.doctos)
+                                                    {
+                                                        <option value="@str.Catalogo_Documento_ID">@str.Documento</option>
+                                                    }
+                                                </select>
+                                            </div>
+                                            @*<div class="col-2">
+            <select class="selectpicker form-control " id="aseg" style="width:100%" >
+                <option selected value="0">Todos</option>
+                @foreach (var str in ViewBag.Jerarquia)
+                {
+                    <option onclick="varias();" value="@str.Jerarquia_ID">@str.ValorSAP</option>
+                }
+            </select>
+        </div>*@
+
+                                        </div>
+
+
+
+                                        <div class="col-12 row">
+
+                                            <div class="col-2">Credencial Virtual</div>
+                                            <div class="col-2">Dias por vencer</div>
+                                            <div class="col-2">Aseguradora</div>
+                                            <div class="col-2" style="display:none;" id="labelYear">Días</div>
+                                        </div>
+                                        <div class="col-12 row">
+                                            <div class="col-2">
+                                                <select class="selectpicker form-control " id="cred" style="width:100%">
+                                                    <option selected value="0">Todos</option>
+                                                    <option value="1">Si</option>
+                                                    <option value="2">No</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-2">
+                                                <select class="selectpicker form-control " id="vencimiento" style="width:100%">
+                                                    <option selected value="0">Todos</option>
+                                                    <option value="1">0-30</option>
+                                                    <option value="2">31-60</option>
+                                                    <option value="3">61-90</option>
+                                                    <option value="4">91-120</option>
+                                                    <option value="5">Más de 120 días</option>
+                                                    <option value="6">Sin datos</option>
+                                                    <option value="7">Ya Vencido</option>
+
+                                                </select>
+                                            </div>
+                                            <div class="col-2">
+                                                <select class="selectpicker form-control " id="idAseg" multiple style="width:100%">
+                                                    <option selected value="0">Seleccione...</option>
+                                                    
+                                                </select>
+                                            </div>
+                                            <div class="col-2" id="inputYear" style="display:none;">
+
+                                                <div id="hide2"><input class="form-control" id="datepicker" type="text" onkeypress="return isNumber(event)" style="width:30% !important;text-align:center" value="60" /></div>
+                                            </div>
+
+                                            <div title="Buscar" style="padding-right:15px; cursor:pointer;float:left" id="filtrar" class="col-1"><i style="margin-left:90%" class="fas fa-search fa-2x"></i></div>
+                                            <div class="col-1">
+                                                <button type="button" class="btn btn-primary" title="Exporta a excel" onclick="exporta();" style="display:none; margin-left: 24px; " id="exportaEX">
+                                                    Exportar a Excel  <i class="nav-icon fas fa-file-excel"></i>&nbsp;&nbsp;
+                                                </button>
+                                            </div>
+                                        </div>
+                                        </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+
+
+                    <div class="row">
+                        <div class="col-11">
+                        </div>
+
+                    </div>
+                    <div class="row">
+
+                        
+                        <div id="contenedorTabla" class="col-12" style="overflow:auto;">
+                           
+                        </div>
+                    </div>
+
+                    <div class="row">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+
+<script>
+
+    $("select").select2();
+
+    var Solicitud_ID;
+
+    var datos;
+    var limite = 200;
+    var actual = 0;
+
+    history.pushState('', '', '/ReporteMedicos/Index');
+    var d = new Date();
+    /*$("#datepicker").datepicker({
+        format: "yyyy",
+        viewMode: "years",
+        minViewMode: "years"
+    });
+
+    $("#datepicker").val(d.getFullYear());*/
+
+    var d = new Date();
+
+    var ds = d.getFullYear() + "-" + gm(d.getMonth()) + "-01";
+    var int_d = new Date(d.getFullYear(), d.getMonth() + 1, 1);
+    var de = new Date(int_d - 1);
+
+    $("#fechaRegIni").val(ds);
+    $("#fechaRegFin").val(de.getFullYear() + "-" + gm(de.getMonth()) + "-" + de.getDate());
+
+    function gm(m) {
+        //console.log(m.length)
+        m = m + 1;
+        if (m < 10)
+            return "0" + m;
+        return m;
+    }
+
+    function todasT() {
+        var arr = $('select.idHospitalT').map(function () {
+            return this.value
+        }).get()
+        alert(arr);
+    }
+    function variasT() {
+        $("#idHospitalT").attr('selectedIndex', '0').find("option:selected").removeAttr("selected");
+    }
+
+
+    $("#tipoRep").on("change", function () {
+        $("#exportaEX").hide();
+        $("#labelYear").hide();
+        $("#inputYear").hide();
+        if ($("#tipoRep").val() == 1) {
+            $("#labelYear").show();
+            $("#inputYear").show();
+        }
+    });
+
+    var todas = 1;
+    $("#idHospitalT").on("change", function () {
+
+        var arr = []
+        $("#idHospitalT option:selected").each(function () {
+            arr.push($(this).val());
+        });
+        //alert(arr);
+        if (todas == 1) {
+            if (arr.length > 1) {
+                todas = 0;
+                $("#idHospitalT").attr('selectedIndex', '0').find("option:selected").removeAttr("selected");
+                $("#idHospitalT").trigger('click');
+            }
+        } else {
+            if (arr.find(element => element == 0)) {
+                todas = 1;
+                $("#idHospitalT option:selected").each(function () {
+                    if ($(this).val() != '0') {
+                        $("#idHospitalT").attr('selectedIndex', $(this).val()).find("option:selected").removeAttr("selected");
+                    }
+                });
+            }
+        }
+
+    });
+
+    function exporta() {
+        if ($("#tipoRep").val() < 0) {
+            MNotif("Seleccione un tipo de reporte.", "alert")
+            $("#tipoRep").focus();
+            return false;
+        }
+
+
+
+        var d1 = new Date($("#fechaRegIni").val());
+        var d2 = new Date($("#fechaRegFin").val());
+        if (d1 > d2) {
+            MNotif("La fecha incial no puede ser mayor a la final.", "alert")
+            return false;
+        }
+
+        var d11 = new Date($("#fechaSAPIni").val());
+        var d22 = new Date($("#fechaSAPFin").val());
+        if (d11 > d22) {
+            MNotif("La fecha SAP incial no puede ser mayor a la final.", "alert")
+            return false;
+        }
+
+        if ($("#idHospitalIni").val() == "") {
+            $("#idHospitalIni").val(0);
+            $("#idHospitalIni").trigger('change');
+        }
+        if ($("#idHospitalIni").val() == "") {
+            MNotif("Seleccione una unidad medica de Inicio.", "alert")
+            return false;
+        }
+
+        if ($("#idEsp").val() == "") {
+            $("#idEsp").val(0);
+            $("#idEsp").trigger('change')
+        }
+
+        var arrIni = [];
+        var arrFin = [];
+        var arrEsp = [];
+        var arrDoc = [];
+
+        $("#idHospitalIni option:selected").each(function () {
+            arrIni.push($(this).val());
+        });
+
+
+        $("#idHospitalFin option:selected").each(function () {
+            arrFin.push($(this).val());
+        });
+
+        $("#idEsp option:selected").each(function () {
+            arrEsp.push($(this).val());
+        });
+
+        $("#doctosF option:selected").each(function () {
+            arrDoc.push($(this).val());
+        });
+
+
+        var data = {
+            "op": $("#tipoRep").val(),
+            "h1": arrIni.toString(),
+            "h2": arrFin.toString(),
+            "es": $("#idEstatus").val(),
+            "pSap": $("#pSap").val(),
+            "idm": $("#numRegistro").val(),
+            "nombre": $("#nombre").val(),
+            "esp": arrEsp.toString(),
+            //"esp": $("#idEsp").val(),
+            "FechaRegIni": $("#fechaRegIni").val(),
+            "FechaRegFin": $("#fechaRegFin").val(),
+            "FechaSAPIni": $("#fechaSAPIni").val(),
+            "FechaSAPFin": $("#fechaSAPFin").val(),
+            "exp": $("#exp").val(),
+            "docF": arrDoc.toString(),
+            //"aseg": 0,// $("#aseg").val(),
+            "aseg": $("#idAseg").val(),
+            "cred": $("#cred").val(),
+            "vencimiento": $("#vencimiento").val(),
+            "yearVence": ($("#datepicker").val() == null ? 0 : $("#datepicker").val()),
+            "idAseg": $("#idAseg").val()
+        }
+
+        AjaxGenerico(4, '/ReporteMedicos/generaXcel', data);
+
+    }
+
+    $("#numRegistroIni  , #numRegistroFin").on('input', function () {
+        if (this.value.length > 10) {
+            this.value = this.value.slice(0, 10);
+        }
+    });
+
+
+
+
+    function DatatableInitializeM(ITable, ColumnD, HE) {
+        if (!$.fn.DataTable.isDataTable(ITable)) {
+            var NewDatatable = $(ITable).DataTable({
+                "language": {
+                    "sProcessing": "Procesando...",
+                    "sLengthMenu": "Mostrar _MENU_ registros",
+                    "sZeroRecords": "No se encontraron resultados",
+                    "sEmptyTable": "Ningún dato disponible en esta tabla",
+                    "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                    "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                    "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                    "sInfoPostFix": "",
+                    "sSearch": "Buscar:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sPrint": "Imprimir",
+                    "sLoadingRecords": "Cargando...",
+                    "oPaginate": {
+                        "sFirst": "Primero",
+                        "sLast": "Último",
+                        "sNext": "Siguiente",
+                        "sPrevious": "Anterior"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    },
+                    buttons: {
+                        "copyTitle": "Datos copiados",
+                        "copySuccess": " %d renglones copiados",
+                    }
+                }, "rowGroup": {
+                    startRender: null,
+                    endRender: function (rows, group) {
+                        return group + ' (' + rows.count() + ')';
+                    },
+                    dataSrc: 0
+                }, "columnDefs": ColumnD, scrollY: HE, "autoWidth": false, "scrollX": true,
+                "footer": true, "paging": false,
+                "searching": true,
+                //"footerCallback": function (row, data, start, end, display) {
+                //    var api = this.api(), data;
+                //    var columnData = api
+                //        .column(0)
+                //        .data();
+                //    //var t = 0;
+                //    ////total = api
+                //    ////    .column(0)
+                //    ////    .data()
+                //    ////    .reduce(function (a, b) {
+                //    ////        return parseInt(a) + 1;
+                //    ////    }, 0);
+                //    //total = api.rows.count();
+                //    //alert(total);
+                //    //// Update footer
+                //    console.log(columnData.count());
+                //    $(api.column(3).footer()).html(
+                //        ' ' + columnData.count() + ' '
+                //    );
+                //}
+            });
+        }
+        return NewDatatable;
+    }
+
+    var Col2 = [{ "targets": [0], "visible": true, "width": "50%" }, { "targets": [1], "searchable": true, "width": "50%" }];
+
+
+    var Col = [{ "targets": [0], "visible": false, "width": "10%" }, { "targets": [1], "searchable": true, "width": "100px" }, { "targets": [2, 3], "searchable": true, "width": "10%" }, { "targets": [4], "searchable": true, "width": "15%" }, { "targets": [6, 7], "searchable": true, "width": "30%" }];
+
+    var Col4 = [{ "targets": [0], "visible": false, "width": "10%" }, { "targets": [1], "searchable": true, "width": "100px" }, { "targets": [2, 3], "searchable": true, "width": "10%" }, { "targets": [4], "searchable": true, "width": "15%" }, { "targets": [6, 7], "searchable": true, "width": "30%" }, { "targets": [12, 13, 14, 15], "width": "13%"}];
+
+    var SolicitudesTable = DatatableInitializeM("#SolicitudesTable", Col, "50vh");
+    
+   // var SolicitudesTable = DatatableInitializePrint("#SolicitudesTable", Col, "50vh");
+    function zeroPadded(val) {
+         if (val >= 10)
+            return val;
+        else
+            return '0' + val;
+    }
+
+     var dini = new Date();
+    // var currentDate = date.toISOString().slice(0, 10);
+    $("#fechaIni").val(dini.getFullYear() + "-" + zeroPadded((dini.getMonth() + 1)-1)  + "-" + zeroPadded(dini.getDate()));
+    $("#fechaFin").val(dini.getFullYear() + "-" + zeroPadded(dini.getMonth() + 1) + "-" + zeroPadded(dini.getDate()) );
+    var filtrar = 0;
+    //var fn = ;
+    //var fh = ;
+
+
+    //if (filtrar == 1) {
+    //    filtrarF();
+    //}
+    //else {
+    //    $("#orden").val(2);
+    //    filtrarF();
+    //}
+
+    function filtrarF() {
+        if ($("#tipoRep").val() < 0) {
+            MNotif("Seleccione un tipo de reporte.", "alert")
+            $("#tipoRep").focus();
+            return false;
+        }
+
+       
+
+        var d1 = new Date($("#fechaRegIni").val());
+        var d2 = new Date($("#fechaRegFin").val());
+        if (d1 > d2) {
+            MNotif("La fecha incial no puede ser mayor a la final.", "alert")
+            return false;
+        }
+
+        var d11 = new Date($("#fechaSAPIni").val());
+        var d22 = new Date($("#fechaSAPFin").val());
+        if (d11 > d22) {
+            MNotif("La fecha SAP incial no puede ser mayor a la final.", "alert")
+            return false;
+        }
+
+        if ($("#idHospitalIni").val() == "") {
+            $("#idHospitalIni").val(0);
+            $("#idHospitalIni").trigger('change');
+           }
+        if ($("#idHospitalIni").val() == "") {
+               MNotif("Seleccione una unidad medica de Inicio.", "alert")
+               return false;
+        }
+
+        if ($("#idHospitalFin").val() == "") {
+            $("#idHospitalFin").val(0);
+            $("#idHospitalFin").trigger('change');
+        }
+
+        if ($("#idEsp").val() == "") {
+            $("#idEsp").val(0);
+            $("#idEsp").trigger('change')
+        }
+
+        var arrIni = [];
+        var arrFin = [];
+        var arrEsp = [];
+        var arrDoc = [];
+
+        $("#idHospitalIni option:selected").each(function () {
+            arrIni.push($(this).val());
+           });
+
+
+        $("#idHospitalFin option:selected").each(function () {
+            arrFin.push($(this).val());
+        });
+
+        $("#idEsp option:selected").each(function () {
+            arrEsp.push($(this).val());
+        });
+
+        $("#doctosF option:selected").each(function () {
+            arrDoc.push($(this).val());
+        });
+
+
+        var data = {
+            "op": $("#tipoRep").val(),
+            "h1": arrIni.toString(),
+            "h2": arrFin.toString(),
+            "es": $("#idEstatus").val(),
+            "pSap": $("#pSap").val(),
+            "idm": $("#numRegistro").val(),
+            "nombre": $("#nombre").val(),
+            "esp": arrEsp.toString(),
+            //"esp": $("#idEsp").val(),
+            "FechaRegIni": $("#fechaRegIni").val(),
+            "FechaRegFin": $("#fechaRegFin").val(),
+            "FechaSAPIni": $("#fechaSAPIni").val(),
+            "FechaSAPFin": $("#fechaSAPFin").val(),
+            "exp": $("#exp").val(),
+            "docF": arrDoc.toString(),
+            //"aseg":0,// $("#aseg").val(),
+            "aseg": $("#idAseg").val(),
+            "cred": $("#cred").val(),
+            "vencimiento": $("#vencimiento").val(),
+            "yearVence": $("#datepicker").val(),
+            "idAseg": $("#idAseg").val()
+        };
+           AjaxGenerico(0, '/ReporteMedicos/Consulta', data);
+    }
+
+    $("#filtrar").on("click", function () {
+        filtrarF();
+        setTimeout(function () {
+            SolicitudesTable.columns.adjust().draw();
+            SolicitudesTable.column('4').order('asc').draw();
+        },
+            10000
+        )
+    })
+
+    setTimeout(function () {
+        SolicitudesTable.columns.adjust().draw();
+
+    },
+        100000
+    )
+    function todas() {
+        var arr = $('select.idHospital').map(function () {
+            return this.value
+        }).get()
+        alert(arr);
+    }
+    function varias() {
+        $("#idHospital").attr('selectedIndex', '0').find("option:selected").removeAttr("selected");
+    }
+    var todas = 1;
+    $("#idHospital").on("change", function () {
+
+        var arr = []
+        $("#idHospital option:selected").each(function () {
+            arr.push($(this).val());
+        });
+        //alert(arr);
+        if (todas == 1) {
+            if (arr.length > 1) {
+                todas = 0;
+                $("#idHospital").attr('selectedIndex', '0').find("option:selected").removeAttr("selected");
+                $("#idHospital").trigger('click');
+            }
+        } else {
+            if (arr.find(element => element == 0)) {
+                todas = 1;
+                $("#idHospital option:selected").each(function () {
+                    if ($(this).val() != '0') {
+                        $("#idHospital").attr('selectedIndex', $(this).val()).find("option:selected").removeAttr("selected");
+                    }
+                });
+            }
+        }
+
+    });
+    //fin de busueda y filtros
+
+    $("#BtnBaja").on("click", function () {
+        if ($("#NoElimina").val()) {
+            var dataID = {
+                id: $("#NoElimina").val()
+            };
+            AjaxGenerico(3, "/ListGeneral/Elimina", dataID)
+        }
+    })
+
+    function statusSol(id) {
+
+        $("#NoElimina").val(id);
+        $("#mdlElimina").modal("show");
+    }
+
+    function Bitacora(r) {
+        console.log(r);
+        if (r) {
+            var dataID = {
+                id: r
+            };
+            AjaxGenerico(2, "/Consulta/ConsultaBit", dataID)
+        }
+    }
+
+    function ColorST(st) {
+        var color
+        switch (st) {
+            case 1:
+                color = "rgb(130, 175, 220)";
+                break;
+            case 2:
+                color = "rgb(198, 239, 206)";
+                break;
+            case 3:
+                color = "rgb(255, 199 ,206)";
+                break;
+            case 4:
+                color = "rgb(255 , 235 , 156)";
+                break;
+            case 5:
+                color = "rgb(237 , 237 , 237)";
+                break;
+            case 6:
+                color = "rgb(180 , 198 , 231)";
+                break;
+            case 7:
+                color = "rgb(192 , 0 , 0)";
+                break;
+            case 8:
+                color = "rgb(237 , 237 , 237)";
+                break;
+             case 9:
+                color = "rgb(165 , 165 , 165)";
+                break;
+            case 10:
+                color = "rgb(237, 125, 49)";
+                break;
+             case 11:
+                color = "rgb(180 , 198 , 231)";
+                break;
+             case 12:
+                color = "rgb(192 , 0 , 0)";
+                break;
+        }
+
+        return color;
+
+    }
+
+    function ConsultaRegistro(r) {
+
+        localStorage.setItem("_regId",r);
+        AbrirVista('/Alta/IndexP')
+       
+
+    }
+
+        function RespuestaAjax(Id, data) {
+            try {
+                switch (Id) {
+                    case 0:
+                        var Rows = [];
+                        //dt = JSON.parse(data.solicitudes);
+                        dt = data.solicitudes;
+                        var table = '';
+                        var TResumen = '';
+                        var h = [];
+                        var hac = "";
+                        var th = 0;
+                        if (data.op == 0) {
+
+                            Col = [{ "targets": [0], "width": "10%" }, { "targets": [1], "searchable": true, "width": "15%" }, { "targets": [2, 3], "searchable": true, "width": "10%" }, { "targets": [4], "searchable": true, "width": "15%" }, { "targets": [6, 7, 8, 9], "searchable": true, "width": "30%" }];
+                            
+                            table='<table class="table table-hover table-striped" id="SolicitudesTable"> ' +
+                                ' <thead class="LTT12B"><tr>' +
+                                '<th>Hospital dónde se hace registro</th><th>Hospital dónde se terminó registro</th><th>Estatus</th><th>Privilegios en SAP</th><th>Id Medico</th>' +
+                                ' <th>Medico</th><th>Especialidad</th><th>Certificados</th><th>Inicio Vigencia</th><th>Término Vigencia</th><th>Fecha Registro</th><th>Fecha Actualizado SAP</th><th>Cred Virtual Entregada</th><th>Días para vencer</th>  </tr> </thead >';
+
+                            //table = table + '<tbody class="LBT12"></tbody><tfoot><td>TOTAL</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tfoot></table >';
+                            table = table + '<tbody class="LBT12"></tbody></table >';
+                            $("#contenedorTabla").html(table);
+                            SolicitudesTable = DatatableInitialize("#SolicitudesTable", Col, "50vh");
+
+                            for (x = 0; x < dt.length; x++) {
+                                var inf = dt[x];
+                                if (hac == "") {
+                                    hac = inf.hfin;
+                                }
+                                if (hac != inf.hfin) {
+                                    h.push([hac,th]);
+                                    hac = inf.hfin;
+                                    th = 0;
+                                }
+                                var fnl = inf.dias;
+                                if (inf.dias < 0) {
+                                    fnl = "<label style='color:red;'>" + fnl+"</label>";
+                                }
+
+                                Rows.push([inf.hini, inf.hfin, inf.status, inf.priv, inf.idMedico, inf.Medico, inf.Especialidad, inf.ndoc, inf.inivig, inf.finvig, inf.FechaR, inf.FechaSap, inf.Crede, fnl]);
+                                if (inf.hfin != "") {
+                                    th = th + 1;
+                                }
+                            }
+                            h.push([hac, th]);
+                            SolicitudesTable.rows.add(Rows).draw();
+                            
+                            /*setTimeout(function () {
+                                SolicitudesTable.columns.adjust().draw();
+                                
+                            }, 1000);*/
+                            
+
+
+                        }
+                        if (data.op == 1) {
+
+                            Col = [{ "targets": [0], "width": "10%" }, { "targets": [1], "searchable": true, "width": "15%" }, { "targets": [2, 3], "searchable": true, "width": "10%" }, { "targets": [4], "searchable": true, "width": "15%" }, { "targets": [6, 7, 8, 9,10], "searchable": true, "width": "30%" }];
+                            table = '<table class="table table-hover table-striped" id="SolicitudesTable"> ' +
+                                ' <thead class="LTT12B"><tr>' +
+                                '<th>Hospital dónde se hace registro</th><th>Hospital dónde se terminó registro</th><th>Estatus</th><th>Privilegios en SAP</th><th>Id Medico</th>' +
+                                ' <th>Medico</th><th>Especialidad</th><th>Fecha Registro</th><th>Fecha Actualizado SAP</th><th>Cred Virtual Entregada</th> <th>Documentos pendientes</th> <th>Aseguradora</th><th>Días</th></tr> </thead >';
+
+                            //table = table + '<tbody class="LBT12"></tbody><tfoot><td>TOTAL</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tfoot></table >';
+                            table = table + '<tbody class="LBT12"></tbody></table >';
+                            $("#contenedorTabla").html(table);
+                            SolicitudesTable = DatatableInitialize("#SolicitudesTable", Col, "50vh");
+                            for (x = 0; x < dt.length; x++) {
+                                var inf = dt[x];
+                                if (hac == "") {
+                                    hac = inf.hfin;
+                                }
+                                if (hac != inf.hfin) {
+                                    h.push([hac, th]);
+                                    hac = inf.hfin;
+                                    th = 0;
+                                }
+
+                                /*
+                                var fs = inf.FechaSap.split('/');
+                                var d = new Date(fs[2], fs[1]-1,fs[0] );
+                                console.log(d);
+                                var year = d.getFullYear();
+                                var month = d.getMonth();
+                                var day = d.getDate();
+                                var add = $("#datepicker").val();
+                                var dn = new Date();
+                                var m2 = dn.getMonth();
+                                if (parseInt(m2) < 10)
+                                    m2 = "0" + m2;
+                                var d2 = dn.getDate();
+                                if (d2 < 10)
+                                    d2 = "0" + d2;
+
+                                var m1 = month;
+                                if (m1 < 10)
+                                    m1 = "0" + m1;
+                                var d1 = day;
+                                if (d1 < 10)
+                                    d1 = "0" + d1;
+
+                                console.log(dn.getFullYear() + '-' + m2 + '-' + d2 + 'T23:59:59')
+                                console.log(+year + +add + '-' + m1 + '-' + d1)
+
+                                var fecha1 = moment(dn.getFullYear() + '-' + m2 + '-' + d2 + 'T00:00:00');
+                                var fecha2 = moment(+year + +add + '-' + m1 + '-' + d1 + 'T23:59:59');
+
+
+
+                                var daux = fecha2.diff(fecha1, 'days');
+                                console.log(daux)*/
+                                
+                                
+                                Rows.push([inf.hini, inf.hfin, inf.status, inf.priv, inf.idMedico, inf.Medico, inf.Especialidad, inf.FechaR, inf.FechaSap, inf.Crede, inf.DocPen, inf.Aseg, inf.dias1]);
+                                if (inf.hfin != "") {
+                                    th = th + 1;
+                                }
+                            }
+                            h.push([hac, th]);
+                            SolicitudesTable.rows.add(Rows).draw();
+                        }
+                        if (data.op == 2) {
+
+                            Col = [{ "targets": [0], "width": "10%" }, { "targets": [1], "searchable": true, "width": "15%" }, { "targets": [2, 3], "searchable": true, "width": "10%" }, { "targets": [4], "searchable": true, "width": "15%" }, { "targets": [6, 7, 8, 9], "searchable": true, "width": "30%" }];
+                            table = '<table class="table table-hover table-striped" id="SolicitudesTable"> ' +
+                                ' <thead class="LTT12B"><tr>' +
+                                '<th>Hospital dónde se hace registro</th><th>Hospital dónde se terminó registro</th><th>Estatus</th><th>Privilegios en SAP</th><th>Id Medico</th>' +
+                                ' <th>Medico</th><th>Especialidad</th><th>Fecha Registro</th><th>Fecha Actualizado SAP</th><th>Cred Virtual Entregada</th> <th>Documentos pendientes</th> <th>Dias de ultimo movimeinto</th></tr> </thead >';
+
+                           // table = table + '<tbody class="LBT12"></tbody><tfoot><td>TOTAL</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tfoot></table >';
+                            table = table + '<tbody class="LBT12"></tbody></table >';
+                            $("#contenedorTabla").html(table);
+                            SolicitudesTable = DatatableInitialize("#SolicitudesTable", Col, "50vh");
+                            for (x = 0; x < dt.length; x++) {
+                                var inf = dt[x];
+                                if (hac == "") {
+                                    hac = inf.hfin;
+                                }
+                                if (hac != inf.hfin) {
+                                    h.push([hac, th]);
+                                    hac = inf.hfin;
+                                    th = 0;
+                                }
+
+                                Rows.push([inf.hini, inf.hfin, inf.status, inf.priv, inf.idMedico, inf.Medico, inf.Especialidad, inf.FechaR, inf.FechaSap, inf.Crede, inf.DocPen, inf.dias]);
+                                if (inf.hfin != "") {
+                                    th = th + 1;
+                                }
+                            }
+                            h.push([hac, th]);
+                            SolicitudesTable.rows.add(Rows).draw();
+                        }
+                        if (data.op == 3) {
+
+                            Col = [{ "targets": [0], "width": "10%" }, { "targets": [1], "searchable": true, "width": "15%" }, { "targets": [2, 3], "searchable": true, "width": "10%" }, { "targets": [4], "searchable": true, "width": "15%" }, { "targets": [6, 7, 8, 9], "searchable": true, "width": "30%" }];
+                            table = '<table class="table table-hover table-striped" id="SolicitudesTable"> ' +
+                                ' <thead class="LTT12B"><tr>' +
+                                '<th>Hospital dónde se hace registro</th><th>Hospital dónde se terminó registro</th><th>Estatus</th><th>Privilegios en SAP</th><th>Id Medico</th>' +
+                                ' <th>Medico</th><th>Especialidad</th><th>Fecha Registro</th><th>Fecha Actualizado SAP</th><th>Cred Virtual Entregada</th> <th>Documentos pendientes</th> <th>Aseguradora</th><th>Días</th></tr> </thead >';
+
+                           // table = table + '<tbody class="LBT12"></tbody><tfoot><td>TOTAL</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tfoot></table >';
+                            table = table + '<tbody class="LBT12"></tbody></table >';
+                            $("#contenedorTabla").html(table);
+                            SolicitudesTable = DatatableInitialize("#SolicitudesTable", Col, "50vh");
+                            for (x = 0; x < dt.length; x++) {
+                                var inf = dt[x];
+                                if (hac == "") {
+                                    hac = inf.hfin;
+                                }
+                                if (hac != inf.hfin) {
+                                    h.push([hac, th]);
+                                    hac = inf.hfin;
+                                    th = 0;
+                                }
+
+                                Rows.push([inf.hini, inf.hfin, inf.status, inf.priv, inf.idMedico, inf.Medico, inf.Especialidad, inf.FechaR, inf.FechaSap, inf.Crede, inf.DocPen, inf.Aseg,  inf.dias]);
+
+                                if (inf.hfin != "") {
+                                    th = th + 1;
+                                }
+                            }
+                            h.push([hac, th]);
+                            SolicitudesTable.rows.add(Rows).draw();
+                        }
+                        if (data.op == 4) {
+
+                            var Col3 = [{ "targets": [0], "width": "100" }, { "targets": [1], "searchable": true, "width": "150" }, { "targets": [2, 3], "searchable": true, "width": "100" }, { "targets": [4], "searchable": true, "width": "150" }, { "targets": [5,6,7,8,9,10,11,12,13,14,15], "searchable": true, "width": "450vh" }];
+                            table = '<table class="table table-hover table-striped" id="SolicitudesTable"> ' +
+                                ' <thead class="LTT12B"><tr>' +
+                                '<th>Hospital dónde se hace registro</th><th>Hospital dónde se terminó registro</th><th>Estatus</th><th>Privilegios en SAP</th><th>Id Medico</th>' +
+                                ' <th>Medico</th><th>Especialidad</th><th>Fecha Registro</th><th>Fecha Actualizado SAP</th><th>Cred Virtual Entregada</th> <th>Documentos pendientes</th><th>Correo</th><th>Teléfonos</th><th>CURP</th><th>RFC</th><th>Fecha Nacimiento</th><th>Aseguradora</th> </tr> </thead >';
+
+                            // table = table + '<tbody class="LBT12"></tbody><tfoot><td>TOTAL</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tfoot></table >';
+                            table = table + '<tbody class="LBT12"></tbody></table >';
+                            $("#contenedorTabla").html(table);
+                            SolicitudesTable = DatatableInitialize("#SolicitudesTable", Col3, "50vh");
+                            for (x = 0; x < dt.length; x++) {
+                                var inf = dt[x];
+                                if (hac == "") {
+                                    hac = inf.hfin;
+                                }
+                                if (hac != inf.hfin) {
+                                    h.push([hac, th]);
+                                 //   h.push([hac, th]);
+                                    hac = inf.hfin;
+                                    th = 0;
+                                }
+                                
+                                
+                                
+                                    
+                                
+                                Rows.push([inf.hini, inf.hfin, inf.status, inf.priv, inf.idMedico, inf.Medico, inf.Especialidad, inf.FechaR, inf.FechaSap, inf.Crede, inf.DocPen, inf.correo, inf.telefono, inf.rfc, inf.curp, inf.fechanac.substring(0, 10), inf.Aseg]);
+                                if (inf.hfin != "") {
+                                    th = th + 1;
+                                }
+                            }
+                            h.push([hac, th]);
+                            SolicitudesTable.rows.add(Rows).draw();
+                        }
+
+                        var sumG = 0;
+                        TResumen = '<div style="margin-right:30%;margin-left:30%;"><label>Totales</label><table class="table table-hover table-striped" id="SolTotTable"> ' +
+                            ' <thead class="LTT12B"><tr>' +
+                            '<th>Hospital dónde se terminó registro</th><th>Total</th></thead>';
+                        for (x = 0; x < h.length; x++) {
+                            TResumen = TResumen + '<tr><td>' + h[x][0] + '</td><td>' + h[x][1] + '</td></tr>';
+                            sumG = sumG + h[x][1];
+                        }
+                        TResumen = TResumen + '<tfoot><th>Total General</th><th>' + sumG + '</th></tr></tfoot></talbe></div>';
+                        $("#contenedorTabla").append(TResumen);
+                        var SolTotTable = DatatableInitialize("#SolTotTable", Col2, "30vh");
+                        $("#exportaEX").show();
+                        
+                        
+                       
+                        break;
+                    case 1:
+                        AbrirVista('/Alta/IndexP')
+                        break;
+
+                    case 3:
+                        if (data.r == 1) {
+                            $("#mdlElimina").modal("hide");
+                            MNotif("Solicitud elimnada con exito.", "alert");
+                            $("#filtrar").trigger('click');
+                        } else { MNotif("Ocurrió un error al eliminar la solicitud", "error")}
+                        break;
+                    case 4:
+                        if (data.R == 1) {
+                            var link = document.createElement('a');
+                            document.body.appendChild(link);
+                            link.href = data.URL;
+                            link.click();
+                        }
+
+                        break;
+                    case 5:
+                        if (data.r == 1) {
+                            //console.log("****"+data.conv);
+                            conv = JSON.parse(data.conv);
+                            $('#idAseg')
+                                .find('option')
+                                .remove()
+                                .end();
+
+                            $('#idAseg').append('<option value="">--Seleccione--</option>')
+                            for (var i = 0; i < conv.length; i++) {
+                                //var btn = '<button title = "Eliminar" class= "btn btn-danger" onclick = "borraEsp(' + conv[i]["EspecialidadesXSolicitud_ID"] + ',' + conv[i]["NumRegistro"] + ');" style = "width:auto !important" > <i class="fas fa-trash-alt"></i></button >';
+                                rData = [
+                                    conv[i]["Id"],
+                                    conv[i]["Rfc"],
+                                    conv[i]["Nombre"]
+                                ]
+                                var val = conv[i]["Rfc"];
+                                if (val == "null" || val == "" || val == null)
+                                    val = "";
+                                //var n = conv[i]["Rfc"] + ' - ' + conv[i]["Nombre"];
+                                var n = conv[i]["Nombre"];
+                                $('#idAseg').append('<option value="' + n + '">' + val + ' - ' + n + '</option>')
+
+                            }
+                        }
+                        
+
+                        
+                        break;
+
+
+                }
+            } catch (err) {
+                $("#DivLoader").hide(); MNotif("Ocurrió un error al recibir la respuesta del servidor, f:" + Id, "error")
+                console.log(err);
+            }
+            $("#DivLoader").hide();
+    }
+    
+
+        $(document).on("click", ".ClickSolicitud", function () {
+            $("#PanelRight").show();
+            Solicitud_ID = $(this).attr('id');
+
+
+            var div_cmp = document.getElementById('ContenedorRC');
+
+            var values = div_cmp.children;
+
+            for (x = 0; x < values.length; x++) {
+
+                 values[x].className = "ClickSolicitud";
+
+            }
+            $(this).addClass('bordeS');
+
+
+            console.log(Solicitud_ID);
+            if (Solicitud_ID) {
+                var dataID = {
+                    id: Solicitud_ID
+                };
+                AjaxGenerico(4, "/Consulta/Solicitud", dataID)
+            }
+        })
+
+    setTimeout(function () {
+        //tblConvenio.columns.adjust().draw();
+        llenaConvenio();
+    },
+        500
+    )
+
+    function llenaConvenio() {
+        var dt = {};
+        AjaxGenerico(5, '/ListGeneral/CosnultaConvenios', dt);
+    }
+
+    function invertir(cadena) {
+        var x = cadena.length;
+        var cadenaInvertida = "";
+
+        while (x >= 0) {
+            cadenaInvertida = cadenaInvertida + cadena.charAt(x);
+            x--;
+        }
+        return cadenaInvertida;
+    }
+
+
+
+</script>
