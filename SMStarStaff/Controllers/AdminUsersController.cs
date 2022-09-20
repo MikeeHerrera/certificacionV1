@@ -25,6 +25,7 @@ namespace SMStarStaff.Controllers
                 _userManager = value;
             }
         }
+
         // GET: AdminUsers
         private ApplicationDbContext db = new ApplicationDbContext();
         public ActionResult Index()
@@ -49,6 +50,9 @@ namespace SMStarStaff.Controllers
                 var UMPU = (from uni in db.UnidadesMedicas where uni.Ind_Activo == true select uni).ToList();
                 ViewBag.UniMed = UMPU;
             }
+
+            var Autorizaciones = (from au in db.Catalogo_Autorizacion select au).ToList();
+            ViewBag.Autorizaciones = Autorizaciones;
 
             var Usuarios = (from Us in db.Users
                                 /*join R in db.Roles on Us.Roles.FirstOrDefault().RoleId equals R.id*/
@@ -96,9 +100,12 @@ namespace SMStarStaff.Controllers
                 ViewBag.UniMed = UMPU;
             }
 
+            var Autorizaciones = (from au in db.Catalogo_Autorizacion select au).ToList();
+            ViewBag.Autorizaciones = Autorizaciones;
+
             var Usuarios = (from Us in db.Users
-                                /*join R in db.Roles on Us.Roles.FirstOrDefault().RoleId equals R.id*/
-                            select Us).ToArray();
+                            select Us).ToList();
+
             ViewBag.Usuarios = Usuarios;
             var Roles = (from a in db.Roles
                          select a
@@ -112,6 +119,7 @@ namespace SMStarStaff.Controllers
             FuncionesGenericas fn = new FuncionesGenericas();
             var U2 = fn.EjectQDt(sql);
             ViewBag.User2 = U2;
+
 
 
             ViewBag.Nombre = Session["Nombre"];
@@ -130,12 +138,14 @@ namespace SMStarStaff.Controllers
                              where User.Id == Id_User.ToString()
                              select new
                              {
+                                 Autorizacion=User.Catalogo_Autorizacion_ID,
                                  Id_Usuario = User.Id,
                                  nomcom = User.NombreCompleto,
                                  email = User.Email,
                                  username = User.UserName,
                                  Roles = (from r in db.Roles where r.Id == User.Roles.FirstOrDefault().RoleId select r.Name).FirstOrDefault()
                              }).FirstOrDefault();
+
                 var uniMed = (from Med in db.UsuarioxUmedica
                               join user in db.Users on Med.UserID equals user.Id
                               where Med.UserID == Id_User
@@ -152,7 +162,7 @@ namespace SMStarStaff.Controllers
 
         }
         // GET: AdminUsers/Create
-        public ActionResult Create(string Id, string NombreCompleto, string Email, string UserName, string CeSa, string RoleId, string Contraseña)
+        public ActionResult Create(string Id, string NombreCompleto, string Email, string UserName, string CeSa, string RoleId, string Contraseña, string Autorizacion)
         {
             try
             {
@@ -162,8 +172,7 @@ namespace SMStarStaff.Controllers
                 var userFac = new ApplicationUser();
                 var query = (from User in db.Users
                              where User.Id == Id
-
-                             select new { User.Id, User.UserName, User.Email }).ToList();
+                             select new { User.Id, User.UserName, User.Email, User.Catalogo_Autorizacion_ID}).ToList();
 
                 if (query.Count == 0)
                 {
@@ -183,6 +192,7 @@ namespace SMStarStaff.Controllers
                             UserName = UserName,
                             Email = Email,
                             IndAct = true,
+                            Catalogo_Autorizacion_ID = Autorizacion.ToString(),
 
                         };
                         if (Contraseña == null || Contraseña == "")
@@ -198,6 +208,7 @@ namespace SMStarStaff.Controllers
 
                         if (TodoOk.Succeeded)
                         {
+                            db.SaveChanges();
                             //new FuncionesGenericas().RBitacora("", Session["UserID"].ToString(), "Registro usuario");
                             string cesas = "";
                             if (cesa.Length > 0)
@@ -256,6 +267,8 @@ namespace SMStarStaff.Controllers
                         userFac = UserManager.FindById(query[0].Id);
                         userFac.NombreCompleto = NombreCompleto;
                         userFac.Email = Email;
+                        userFac.Catalogo_Autorizacion_ID = Autorizacion.ToString();
+                        
                         //userFac.UserName = UserName;
                         //if (Contraseña != "")
                         //{

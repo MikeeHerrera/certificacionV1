@@ -97,6 +97,25 @@ namespace SMStarStaff.Models
 
         public int UnidadTerminoRegistro{set;get;}
 
+        public int Pais_ID { get; set; }
+        [ForeignKey("Pais_ID")]
+        public virtual Paises Pais { get; set; }
+        public bool ListaNegra { get; set; }
+        public string NombreComercial { get; set; }
+        public string RazonSocial { get; set; }
+        public string GiroEmpresa { get; set; }
+        public string MontoAnual { get; set; }
+        public string DiasCredito { get; set; }
+        public bool DiasCheck { get; set; }
+        public DateTime Antiguedad { get; set; }
+        public int Tipo_Distribuidor { get; set; }
+        public bool CorreoAbierto { get; set; }
+        public string ProveedorGUID { get; set; }
+        public int Autorizacion { get; set;}
+        public DateTime? ExpiryDate { get; set; }
+        public string MontoEsperado { get; set; }
+        public string ProveedorSAP { get; set; }
+        public string AnioEjercicio { get; set; }
         public DatosGeneralesStarStaf() {
             EnvioDatos = 0;
         }

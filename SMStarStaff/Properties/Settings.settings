@@ -1,5 +1,15 @@
 ﻿<?xml version='1.0' encoding='utf-8'?>
-<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)">
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="SMStarStaff.Properties" GeneratedClassName="Settings">
   <Profiles />
-  <Settings />
+  <Settings>
+    <Setting Name="SMStarStaff_WSListaNegra_ZWS_VALIDA_RFC_LISTAN" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://QAS-ECC.starmed.com.mx:8002/sap/bc/srt/rfc/sap/zws_validacion_rfc_69b/500/z_ws_validacion_rfc_69b/z_ws_validacion_rfc_69b</Value>
+    </Setting>
+    <Setting Name="SMStarStaff_WSMontoAnualSAP_ZWS_IMPORTE_COMPA_RFC" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://QAS-ECC.starmed.com.mx:8002/sap/bc/srt/rfc/sap/zws_importe_compa_rfc/500/zws_importe_compa_rfc/zws_importe_compa_rfc</Value>
+    </Setting>
+    <Setting Name="SMStarStaff_WSCrearProveedorSAP_ZWSCREARPROVEEDOR" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://QAS-ECC.starmed.com.mx:8002/sap/bc/srt/rfc/sap/zfi_ws_crear_proveedor/500/zfi_ws_crear_proveedor/zfi_ws_crear_proveedor</Value>
+    </Setting>
+  </Settings>
 </SettingsFile>

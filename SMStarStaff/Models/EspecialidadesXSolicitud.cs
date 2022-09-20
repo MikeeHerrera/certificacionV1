@@ -19,5 +19,10 @@ namespace SMStarStaff.Models
         [ForeignKey("Especialidad_ID")]
         public virtual Especialidad Especialidad { get; set; }
 
+        public string ProveedorSAP_ID { get; set; }
+
+        public string MontoEsperado { get; set; }
+        public string MontoAnual { get; set; }
+
     }
 }

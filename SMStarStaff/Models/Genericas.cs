@@ -13,6 +13,11 @@ namespace SMStarStaff.Models
         public int SAP { set; get; } = 0;
     }
 
+    public class FechasFI_FF { 
+        public DateTime FI { get; set; }
+        public DateTime FF { get; set; }
+    }
+
     public class lista
     {
         public int id { set; get; }
@@ -39,6 +44,41 @@ namespace SMStarStaff.Models
         public string curp { set; get; }
         public string rfc { set; get; }
         public string fechanac { set; get; }
+        public string TipoPersona { set; get; }
+        public string NumCertificacion { set; get; }
+        public string TipoDeProveedor { set; get; }
+        public string CuentaAsociada { get; set; }
+        public string ProveedorSAP_ID { get; set; }
+    }
 
+    public class RespuestaCorreos { 
+        public List<MensajeCambioEstatus> Log { get; set; }
+        public bool Error { get; set; }
+
+    }
+
+    public class MensajeCambioEstatus { 
+        public string Receptor { get; set; }
+        public string Mensaje { get; set; }
+    }
+
+    public class CamposActualizacionSAP { 
+        public string RazonSocial { get; set; }
+        public string NombreComercial { get; set; }
+        public string RFC { get; set; }
+        public int Pais { get; set; }
+        public int Poblacion { get; set; }
+        public string CP { get; set; }
+        public string Distrito { get; set; }
+        public string Calle { get; set; }
+        public string Numero { get; set; }
+        public string Telefono { get; set; }
+        public string Email { get; set; }
+    }
+
+    public class CamposBancoActualizacionSAP { 
+        public string NumeroCuenta { get; set; }
+        public string NombreTitular { get; set; }
+        public string Banco { get; set; }
     }
 }

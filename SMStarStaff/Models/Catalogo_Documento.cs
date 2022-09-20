@@ -29,6 +29,8 @@ namespace SMStarStaff.Models
         public bool LugarVerifica { get; set; }
         public bool TipoVerifica { get; set; }
         public bool FechaVerifica { get; set; }
+
+        public bool Observaciones { get; set; }
         
     }
 }

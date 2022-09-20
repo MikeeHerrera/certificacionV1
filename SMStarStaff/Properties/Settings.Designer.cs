@@ -12,7 +12,7 @@ namespace SMStarStaff.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "15.9.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "16.10.0.0")]
     internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
         
         private static Settings defaultInstance = ((Settings)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new Settings())));
@@ -20,6 +20,39 @@ namespace SMStarStaff.Properties {
         public static Settings Default {
             get {
                 return defaultInstance;
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.WebServiceUrl)]
+        [global::System.Configuration.DefaultSettingValueAttribute("http://QAS-ECC.starmed.com.mx:8002/sap/bc/srt/rfc/sap/zws_validacion_rfc_69b/500/" +
+            "z_ws_validacion_rfc_69b/z_ws_validacion_rfc_69b")]
+        public string SMStarStaff_WSListaNegra_ZWS_VALIDA_RFC_LISTAN {
+            get {
+                return ((string)(this["SMStarStaff_WSListaNegra_ZWS_VALIDA_RFC_LISTAN"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.WebServiceUrl)]
+        [global::System.Configuration.DefaultSettingValueAttribute("http://QAS-ECC.starmed.com.mx:8002/sap/bc/srt/rfc/sap/zws_importe_compa_rfc/500/z" +
+            "ws_importe_compa_rfc/zws_importe_compa_rfc")]
+        public string SMStarStaff_WSMontoAnualSAP_ZWS_IMPORTE_COMPA_RFC {
+            get {
+                return ((string)(this["SMStarStaff_WSMontoAnualSAP_ZWS_IMPORTE_COMPA_RFC"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.WebServiceUrl)]
+        [global::System.Configuration.DefaultSettingValueAttribute("http://QAS-ECC.starmed.com.mx:8002/sap/bc/srt/rfc/sap/zfi_ws_crear_proveedor/500/" +
+            "zfi_ws_crear_proveedor/zfi_ws_crear_proveedor")]
+        public string SMStarStaff_WSCrearProveedorSAP_ZWSCREARPROVEEDOR {
+            get {
+                return ((string)(this["SMStarStaff_WSCrearProveedorSAP_ZWSCREARPROVEEDOR"]));
             }
         }
     }

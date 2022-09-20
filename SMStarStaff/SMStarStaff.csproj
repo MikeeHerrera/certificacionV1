@@ -77,6 +77,9 @@
     <Reference Include="System.IO.Packaging, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>packages\System.IO.Packaging.4.0.0\lib\net46\System.IO.Packaging.dll</HintPath>
     </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.WebApi.Client.5.2.7\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Security" />
     <Reference Include="System.ServiceModel" />
@@ -87,6 +90,12 @@
     <Reference Include="System.Web" />
     <Reference Include="System.Web.Abstractions" />
     <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Http, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.WebApi.Core.5.2.7\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.WebApi.WebHost.5.2.7\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
     <Reference Include="System.Web.Routing" />
     <Reference Include="System.Xml" />
     <Reference Include="System.Configuration" />
@@ -207,14 +216,18 @@
     <Compile Include="Controllers\AlertMenuController.cs" />
     <Compile Include="Controllers\AltaController.cs" />
     <Compile Include="Controllers\AutorizacionController.cs" />
+    <Compile Include="Controllers\AutorizacionesController.cs" />
     <Compile Include="Controllers\ConsultaController.cs" />
     <Compile Include="Controllers\CredencialvirtualController.cs" />
     <Compile Include="Controllers\CredenMenuController.cs" />
     <Compile Include="Controllers\DashboardController.cs" />
     <Compile Include="Controllers\DirecMenuController.cs" />
+    <Compile Include="Controllers\ProveedoresACertificarController.cs" />
+    <Compile Include="Controllers\ITextEvents .cs" />
     <Compile Include="Controllers\ExportarController.cs" />
     <Compile Include="Controllers\FuncionesGenericas.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\DocumentosProximosAVencerController.cs" />
     <Compile Include="Controllers\ListGeneralController.cs" />
     <Compile Include="Controllers\ManageController.cs" />
     <Compile Include="Controllers\ManteminientoCorreosAutorizadosController.cs" />
@@ -227,6 +240,11 @@
     <Compile Include="Controllers\MantenimientoEspController.cs" />
     <Compile Include="Controllers\RolesController.cs" />
     <Compile Include="Controllers\UtilMenuController.cs" />
+    <Compile Include="Controllers\ValidacionP.asmx.cs">
+      <DependentUpon>ValidacionP.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controllers\ValidacionProveedores.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -470,12 +488,215 @@
     <Compile Include="Migrations\202010011915081_ActivoJerarquia.Designer.cs">
       <DependentUpon>202010011915081_ActivoJerarquia.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202111182232598_nomComercialPaisesInDatosGenerales.cs" />
+    <Compile Include="Migrations\202111182232598_nomComercialPaisesInDatosGenerales.Designer.cs">
+      <DependentUpon>202111182232598_nomComercialPaisesInDatosGenerales.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202111241614534_Bancos.cs" />
+    <Compile Include="Migrations\202111241614534_Bancos.Designer.cs">
+      <DependentUpon>202111241614534_Bancos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202111261517275_Documento.cs" />
+    <Compile Include="Migrations\202111261517275_Documento.Designer.cs">
+      <DependentUpon>202111261517275_Documento.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202111261518090_Catalogo_Documento.cs" />
+    <Compile Include="Migrations\202111261518090_Catalogo_Documento.Designer.cs">
+      <DependentUpon>202111261518090_Catalogo_Documento.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202111261745269_GiroEmpresa.cs" />
+    <Compile Include="Migrations\202111261745269_GiroEmpresa.Designer.cs">
+      <DependentUpon>202111261745269_GiroEmpresa.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202111261757207_ActividadEconomicaTable.cs" />
+    <Compile Include="Migrations\202111261757207_ActividadEconomicaTable.Designer.cs">
+      <DependentUpon>202111261757207_ActividadEconomicaTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202111262347172_Catalogo_Actividad_Economica.cs" />
+    <Compile Include="Migrations\202111262347172_Catalogo_Actividad_Economica.Designer.cs">
+      <DependentUpon>202111262347172_Catalogo_Actividad_Economica.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202111270004422_Catalogo_Actividad_Economica1.cs" />
+    <Compile Include="Migrations\202111270004422_Catalogo_Actividad_Economica1.Designer.cs">
+      <DependentUpon>202111270004422_Catalogo_Actividad_Economica1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202111270013209_Catalogo_Actividad_Economica2.cs" />
+    <Compile Include="Migrations\202111270013209_Catalogo_Actividad_Economica2.Designer.cs">
+      <DependentUpon>202111270013209_Catalogo_Actividad_Economica2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202111291551033_Documento1.cs" />
+    <Compile Include="Migrations\202111291551033_Documento1.Designer.cs">
+      <DependentUpon>202111291551033_Documento1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202111291823063_Documento2.cs" />
+    <Compile Include="Migrations\202111291823063_Documento2.Designer.cs">
+      <DependentUpon>202111291823063_Documento2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202111302147587_clientesProveedor.cs" />
+    <Compile Include="Migrations\202111302147587_clientesProveedor.Designer.cs">
+      <DependentUpon>202111302147587_clientesProveedor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202111302154143_DatosGenerales.cs" />
+    <Compile Include="Migrations\202111302154143_DatosGenerales.Designer.cs">
+      <DependentUpon>202111302154143_DatosGenerales.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202111302203018_Datos_Generales.cs" />
+    <Compile Include="Migrations\202111302203018_Datos_Generales.Designer.cs">
+      <DependentUpon>202111302203018_Datos_Generales.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112072344399_banderaCorreoDatosGenerales.cs" />
+    <Compile Include="Migrations\202112072344399_banderaCorreoDatosGenerales.Designer.cs">
+      <DependentUpon>202112072344399_banderaCorreoDatosGenerales.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112081629496_ProveedorGUID.cs" />
+    <Compile Include="Migrations\202112081629496_ProveedorGUID.Designer.cs">
+      <DependentUpon>202112081629496_ProveedorGUID.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112082252254_Autorizacion.cs" />
+    <Compile Include="Migrations\202112082252254_Autorizacion.Designer.cs">
+      <DependentUpon>202112082252254_Autorizacion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112082329248_Catalogo_Estatus.cs" />
+    <Compile Include="Migrations\202112082329248_Catalogo_Estatus.Designer.cs">
+      <DependentUpon>202112082329248_Catalogo_Estatus.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112091450075_ExpiryDate.cs" />
+    <Compile Include="Migrations\202112091450075_ExpiryDate.Designer.cs">
+      <DependentUpon>202112091450075_ExpiryDate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112091955412_ListaNegra.cs" />
+    <Compile Include="Migrations\202112091955412_ListaNegra.Designer.cs">
+      <DependentUpon>202112091955412_ListaNegra.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112092236003_autorizacionUsersNet.cs" />
+    <Compile Include="Migrations\202112092236003_autorizacionUsersNet.Designer.cs">
+      <DependentUpon>202112092236003_autorizacionUsersNet.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112092359510_AutorizacionXProveedor.cs" />
+    <Compile Include="Migrations\202112092359510_AutorizacionXProveedor.Designer.cs">
+      <DependentUpon>202112092359510_AutorizacionXProveedor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112100001372_AutorizacionXProveedorDos.cs" />
+    <Compile Include="Migrations\202112100001372_AutorizacionXProveedorDos.Designer.cs">
+      <DependentUpon>202112100001372_AutorizacionXProveedorDos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112101526403_DatosGeneralesAutorizacion-Certificacion.cs" />
+    <Compile Include="Migrations\202112101526403_DatosGeneralesAutorizacion-Certificacion.Designer.cs">
+      <DependentUpon>202112101526403_DatosGeneralesAutorizacion-Certificacion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112101613429_AutorizacionXProveedor-Autorizacion.cs" />
+    <Compile Include="Migrations\202112101613429_AutorizacionXProveedor-Autorizacion.Designer.cs">
+      <DependentUpon>202112101613429_AutorizacionXProveedor-Autorizacion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112101616002_AutorizacionXProveedor-NumRegistro.cs" />
+    <Compile Include="Migrations\202112101616002_AutorizacionXProveedor-NumRegistro.Designer.cs">
+      <DependentUpon>202112101616002_AutorizacionXProveedor-NumRegistro.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112102133170_ASPNET-Users-CatalogoAutorizacion.cs" />
+    <Compile Include="Migrations\202112102133170_ASPNET-Users-CatalogoAutorizacion.Designer.cs">
+      <DependentUpon>202112102133170_ASPNET-Users-CatalogoAutorizacion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112291706440_Catalogo_Ramos.cs" />
+    <Compile Include="Migrations\202112291706440_Catalogo_Ramos.Designer.cs">
+      <DependentUpon>202112291706440_Catalogo_Ramos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112291833289_MontoEsperado.cs" />
+    <Compile Include="Migrations\202112291833289_MontoEsperado.Designer.cs">
+      <DependentUpon>202112291833289_MontoEsperado.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112301553562_GrupoCuentas.cs" />
+    <Compile Include="Migrations\202112301553562_GrupoCuentas.Designer.cs">
+      <DependentUpon>202112301553562_GrupoCuentas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112301646450_Catalogo_Dias_Credito.cs" />
+    <Compile Include="Migrations\202112301646450_Catalogo_Dias_Credito.Designer.cs">
+      <DependentUpon>202112301646450_Catalogo_Dias_Credito.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112302223221_ProveedorSAP.cs" />
+    <Compile Include="Migrations\202112302223221_ProveedorSAP.Designer.cs">
+      <DependentUpon>202112302223221_ProveedorSAP.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202201041500352_ProveedorSAP_EspecialidadXSolicitud.cs" />
+    <Compile Include="Migrations\202201041500352_ProveedorSAP_EspecialidadXSolicitud.Designer.cs">
+      <DependentUpon>202201041500352_ProveedorSAP_EspecialidadXSolicitud.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202201061622574_AnioEjercicio.cs" />
+    <Compile Include="Migrations\202201061622574_AnioEjercicio.Designer.cs">
+      <DependentUpon>202201061622574_AnioEjercicio.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202201072200513_ContratosXProveedor21.cs" />
+    <Compile Include="Migrations\202201072200513_ContratosXProveedor21.Designer.cs">
+      <DependentUpon>202201072200513_ContratosXProveedor21.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202201072328336_ContratosXProveedorNombreOriginal.cs" />
+    <Compile Include="Migrations\202201072328336_ContratosXProveedorNombreOriginal.Designer.cs">
+      <DependentUpon>202201072328336_ContratosXProveedorNombreOriginal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202201102247258_FinVigenciaContratos.cs" />
+    <Compile Include="Migrations\202201102247258_FinVigenciaContratos.Designer.cs">
+      <DependentUpon>202201102247258_FinVigenciaContratos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202201102338549_CompletoContratos.cs" />
+    <Compile Include="Migrations\202201102338549_CompletoContratos.Designer.cs">
+      <DependentUpon>202201102338549_CompletoContratos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202201142154157_tipoautorizacionesxproveedor.cs" />
+    <Compile Include="Migrations\202201142154157_tipoautorizacionesxproveedor.Designer.cs">
+      <DependentUpon>202201142154157_tipoautorizacionesxproveedor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202203141513034_MontoEsperadoPorCategoria.cs" />
+    <Compile Include="Migrations\202203141513034_MontoEsperadoPorCategoria.Designer.cs">
+      <DependentUpon>202203141513034_MontoEsperadoPorCategoria.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202203141848237_MontoAnualEspecialidadesXSolicitud.cs" />
+    <Compile Include="Migrations\202203141848237_MontoAnualEspecialidadesXSolicitud.Designer.cs">
+      <DependentUpon>202203141848237_MontoAnualEspecialidadesXSolicitud.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202203161541483_AnexosXProveedor.cs" />
+    <Compile Include="Migrations\202203161541483_AnexosXProveedor.Designer.cs">
+      <DependentUpon>202203161541483_AnexosXProveedor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202203161655548_anexos-sin-fechas.cs" />
+    <Compile Include="Migrations\202203161655548_anexos-sin-fechas.Designer.cs">
+      <DependentUpon>202203161655548_anexos-sin-fechas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202203231557141_EspecialidadMontoEsperado.cs" />
+    <Compile Include="Migrations\202203231557141_EspecialidadMontoEsperado.Designer.cs">
+      <DependentUpon>202203231557141_EspecialidadMontoEsperado.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202204012201266_CartasXProveedor.cs" />
+    <Compile Include="Migrations\202204012201266_CartasXProveedor.Designer.cs">
+      <DependentUpon>202204012201266_CartasXProveedor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202204042204086_DocumentosXActualizar.cs" />
+    <Compile Include="Migrations\202204042204086_DocumentosXActualizar.Designer.cs">
+      <DependentUpon>202204042204086_DocumentosXActualizar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202204042248335_DocumentosXActualizar2.cs" />
+    <Compile Include="Migrations\202204042248335_DocumentosXActualizar2.Designer.cs">
+      <DependentUpon>202204042248335_DocumentosXActualizar2.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\AccountViewModels.cs" />
+    <Compile Include="Models\ProveedorEspecialidad.cs" />
+    <Compile Include="Models\DocumentoXActualizar.cs" />
+    <Compile Include="Models\CartasXProveedor.cs" />
+    <Compile Include="Models\AutorizacionesXProveedor.cs" />
+    <Compile Include="Models\AnexosXProveedor.cs" />
+    <Compile Include="Models\Notificacion.cs" />
+    <Compile Include="Models\ContratosXProveedor.cs" />
+    <Compile Include="Models\Catalogo_Dias_Credito.cs" />
+    <Compile Include="Models\Catalgo_Ramos.cs" />
+    <Compile Include="Models\Catalgo_Actividad_Economica.cs" />
     <Compile Include="Models\ApplicationRole.cs" />
     <Compile Include="Models\Aseguradoras.cs" />
     <Compile Include="Models\auxjerarquia.cs" />
+    <Compile Include="Models\Catalogo_Autorizacion.cs" />
+    <Compile Include="Models\AutorizacionesXUsuario.cs" />
+    <Compile Include="Models\EstructuraAccionaria.cs" />
+    <Compile Include="Models\ActividadEconomica.cs" />
     <Compile Include="Models\Bitcomentarios.cs" />
+    <Compile Include="Models\Banco.cs" />
     <Compile Include="Models\Genericas.cs" />
     <Compile Include="Models\confcorreo.cs" />
     <Compile Include="Models\ConfigAlarmas.cs" />
@@ -490,6 +711,8 @@
     <Compile Include="Models\DocumentosXPerfil.cs" />
     <Compile Include="Models\MedicosCreden.cs" />
     <Compile Include="Models\MttmEsp.cs" />
+    <Compile Include="Models\ClientesProveedor.cs" />
+    <Compile Include="Models\Paises.cs" />
     <Compile Include="Models\PermisosHospital.cs" />
     <Compile Include="Models\Municipio.cs" />
     <Compile Include="Models\Funciones.cs" />
@@ -516,6 +739,21 @@
     </Compile>
     <Compile Include="SecurityAuthorize.cs" />
     <Compile Include="Startup.cs" />
+    <Compile Include="Web References\WSCrearProveedorSAP\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\WSListaNegra\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\WSMontoAnualSAP\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Include="Connected Services\Vlg\ValidaLogIn.disco" />
@@ -538,17 +776,33 @@
     <Content Include="ContentResp\select2.min.css" />
     <Content Include="ContentResp\Site.css" />
     <Content Include="ContentResp\style.css" />
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
     <Content Include="Content\bootstrap-select.css" />
     <Content Include="Content\bootstrap-select.min.css" />
     <Content Include="Content\bootstrap-theme.css" />
     <Content Include="Content\bootstrap-theme.css.map" />
     <Content Include="Content\bootstrap-theme.min.css" />
     <Content Include="Content\bootstrap-theme.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
     <Content Include="Content\bootstrap.css" />
     <Content Include="Content\bootstrap.css.map" />
     <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
     <Content Include="Content\buttons.dataTables.min.css" />
+    <Content Include="Content\datePicker.js" />
     <Content Include="Content\StView.css" />
+    <Content Include="Controllers\ValidacionP.asmx" />
     <Content Include="DBScripts\confoguraDocStarstaf.sql" />
     <Content Include="DBScripts\Municipios.sql" />
     <Content Include="DBScripts\starstafCAT.sql" />
@@ -576,11 +830,6 @@
     <Content Include="Content\style.css" />
     <Content Include="Content\tooltipster.bundle.min.css" />
     <Content Include="favicon.ico" />
-    <Content Include="fonts\glyphicons-halflings-regular.eot" />
-    <Content Include="fonts\glyphicons-halflings-regular.svg" />
-    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
-    <Content Include="fonts\glyphicons-halflings-regular.woff" />
-    <Content Include="fonts\glyphicons-halflings-regular.woff2" />
     <Content Include="fonts\helvetica-neue-light.svg" />
     <Content Include="fonts\helvetica-neue35thin.svg" />
     <Content Include="fonts\helvetica-neue37Cn.svg" />
@@ -594,6 +843,9 @@
     <Content Include="Images\002-agenda.png" />
     <Content Include="Images\adn2.jpg" />
     <Content Include="Images\adress.png" />
+    <Content Include="Images\Banner Login .png" />
+    <Content Include="Images\BannerBienvenida.png" />
+    <Content Include="Images\blue.png" />
     <Content Include="Images\btaseguradora.png" />
     <Content Include="Images\btnsegmentosComerciales.png" />
     <Content Include="Images\caduceus.png" />
@@ -602,12 +854,18 @@
     <Content Include="Images\datos.png" />
     <Content Include="Images\dot1.png" />
     <Content Include="Images\dot2.png" />
+    <Content Include="Images\dot3.png" />
+    <Content Include="Images\dot4.png" />
     <Content Include="Images\error.jpg" />
     <Content Include="Images\espacio-humano.png" />
+    <Content Include="Images\Footer.jpg" />
+    <Content Include="Images\Footer.png" />
     <Content Include="Images\gear.png" />
+    <Content Include="Images\Header.png" />
     <Content Include="Images\headerindex.jpg" />
     <Content Include="Images\header_login2-.jpg" />
     <Content Include="Images\header_login2.jpg" />
+    <Content Include="Images\home-prov.png" />
     <Content Include="Images\homeCred.jpg" />
     <Content Include="Images\home\a1.png" />
     <Content Include="Images\home\a2.png" />
@@ -635,16 +893,24 @@
     <Content Include="Images\im_gris2.png" />
     <Content Include="Images\im_gris2x.png" />
     <Content Include="Images\INFOiNE.png" />
+    <Content Include="Images\login-prov1.png" />
     <Content Include="Images\logo-small - copia.png" />
     <Content Include="Images\logo-small.png" />
     <Content Include="Images\logo-starmedica.png" />
     <Content Include="Images\logo-White.png" />
+    <Content Include="Images\logo.jpg" />
+    <Content Include="Images\logo.png" />
     <Content Include="Images\m1.png" />
     <Content Include="Images\m2.png" />
     <Content Include="Images\m3.png" />
     <Content Include="Images\m4.png" />
     <Content Include="Images\Passport_Number.jpg" />
+    <Content Include="Images\sort_both.png" />
     <Content Include="Scripts\bootstrap-toggle.min.css" />
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
     <Content Include="Scripts\buttons.bootstrap4.min.js" />
@@ -711,6 +977,21 @@
     <None Include="Connected Services\Vlg\ValidaLogIn3.xsd">
       <SubType>Designer</SubType>
     </None>
+    <Content Include="Documento\Dummy.pdf" />
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Properties\PublishProfiles\FolderProfile1.pubxml" />
     <None Include="Properties\PublishProfiles\FolderProfile2.pubxml" />
@@ -718,15 +999,20 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
     <None Include="Scripts\jquery-1.10.2.intellisense.js" />
     <Content Include="Scripts\jquery-1.10.2.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
-    <Content Include="Scripts\jquery-3.3.1.js" />
-    <Content Include="Scripts\jquery-3.3.1.min.js" />
-    <Content Include="Scripts\jquery-3.3.1.min.map" />
-    <Content Include="Scripts\jquery-3.3.1.slim.js" />
-    <Content Include="Scripts\jquery-3.3.1.slim.min.js" />
-    <Content Include="Scripts\jquery-3.3.1.slim.min.map" />
+    <None Include="Scripts\jquery-3.6.0.intellisense.js" />
+    <Content Include="Scripts\jquery-3.6.0.js" />
+    <Content Include="Scripts\jquery-3.6.0.min.js" />
+    <Content Include="Scripts\jquery-3.6.0.slim.js" />
+    <Content Include="Scripts\jquery-3.6.0.slim.min.js" />
     <Content Include="Scripts\jquery-ui.js" />
     <Content Include="Scripts\jquery-ui.min.js" />
     <Content Include="Scripts\jquery.contextMenu.js" />
@@ -3550,6 +3836,8 @@
     <Content Include="Scripts\pdfjs\cmaps\WP-Symbol.bcmap" />
     <Content Include="Scripts\pdfjs\image_decoders\pdf.image_decoders.js.map" />
     <Content Include="Scripts\pdfjs\web\pdf_viewer.js.map" />
+    <Content Include="Scripts\jquery-3.6.0.slim.min.map" />
+    <Content Include="Scripts\jquery-3.6.0.min.map" />
     <None Include="Scripts\Re\jquery-1.10.2.intellisense.js" />
     <Content Include="Scripts\Re\jquery-1.10.2.js" />
     <Content Include="Scripts\Re\jquery-1.10.2.min.js" />
@@ -3638,18 +3926,45 @@
     <Content Include="Views\MedicosC\index.cshtml" />
     <Content Include="Views\Dashboard\Index.cshtml" />
     <Content Include="Views\ReporteMedicos\Index.cshtml" />
+    <Content Include="Views\Autorizaciones\index.cshtml" />
+    <Content Include="Views\DocumentosProximosAVencer\Index.cshtml" />
+    <Content Include="Views\ProveedoresACertificar\Index.cshtml" />
+    <None Include="Web References\WSCrearProveedorSAP\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\WSCrearProveedorSAP\zfi_ws_crear_proveedor.wsdl" />
+    <Content Include="Web References\WSCrearProveedorSAP\ZFI_WS_CREAR_PROVEEDORResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <None Include="Web References\WSListaNegra\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Web References\WSListaNegra\ZmfWsValidaRfc69bResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <None Include="Web References\WSListaNegra\z_ws_validacion_rfc_69b.wsdl" />
+    <None Include="Web References\WSMontoAnualSAP\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Web References\WSMontoAnualSAP\ZmfWsImporteCompaRfcResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <None Include="Web References\WSMontoAnualSAP\zws_importe_compa_rfc.wsdl" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Scripts\esm\" />
     <Folder Include="Scripts\umd\" />
+    <Folder Include="Views\ValidacionProveedores\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
     <Content Include="Scripts\charts.js.map" />
     <Content Include="Scripts\colors.js.map" />
     <Content Include="Scripts\jquery-1.10.2.min.map" />
-    <None Include="Scripts\jquery-3.3.1.intellisense.js" />
     <None Include="Scripts\jquery.validate-vsdoc.js" />
     <Content Include="Scripts\main.js.map" />
     <Content Include="Scripts\node_modules\bootstrap-datepicker\build\build.less" />
@@ -4293,6 +4608,147 @@
     <EmbeddedResource Include="Migrations\202010011915081_ActivoJerarquia.resx">
       <DependentUpon>202010011915081_ActivoJerarquia.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202111182232598_nomComercialPaisesInDatosGenerales.resx">
+      <DependentUpon>202111182232598_nomComercialPaisesInDatosGenerales.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202111241614534_Bancos.resx">
+      <DependentUpon>202111241614534_Bancos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202111261517275_Documento.resx">
+      <DependentUpon>202111261517275_Documento.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202111261518090_Catalogo_Documento.resx">
+      <DependentUpon>202111261518090_Catalogo_Documento.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202111261745269_GiroEmpresa.resx">
+      <DependentUpon>202111261745269_GiroEmpresa.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202111261757207_ActividadEconomicaTable.resx">
+      <DependentUpon>202111261757207_ActividadEconomicaTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202111262347172_Catalogo_Actividad_Economica.resx">
+      <DependentUpon>202111262347172_Catalogo_Actividad_Economica.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202111270004422_Catalogo_Actividad_Economica1.resx">
+      <DependentUpon>202111270004422_Catalogo_Actividad_Economica1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202111270013209_Catalogo_Actividad_Economica2.resx">
+      <DependentUpon>202111270013209_Catalogo_Actividad_Economica2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202111291551033_Documento1.resx">
+      <DependentUpon>202111291551033_Documento1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202111291823063_Documento2.resx">
+      <DependentUpon>202111291823063_Documento2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202111302147587_clientesProveedor.resx">
+      <DependentUpon>202111302147587_clientesProveedor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202111302154143_DatosGenerales.resx">
+      <DependentUpon>202111302154143_DatosGenerales.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202111302203018_Datos_Generales.resx">
+      <DependentUpon>202111302203018_Datos_Generales.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112072344399_banderaCorreoDatosGenerales.resx">
+      <DependentUpon>202112072344399_banderaCorreoDatosGenerales.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112081629496_ProveedorGUID.resx">
+      <DependentUpon>202112081629496_ProveedorGUID.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112082252254_Autorizacion.resx">
+      <DependentUpon>202112082252254_Autorizacion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112082329248_Catalogo_Estatus.resx">
+      <DependentUpon>202112082329248_Catalogo_Estatus.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112091450075_ExpiryDate.resx">
+      <DependentUpon>202112091450075_ExpiryDate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112091955412_ListaNegra.resx">
+      <DependentUpon>202112091955412_ListaNegra.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112092236003_autorizacionUsersNet.resx">
+      <DependentUpon>202112092236003_autorizacionUsersNet.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112092359510_AutorizacionXProveedor.resx">
+      <DependentUpon>202112092359510_AutorizacionXProveedor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112100001372_AutorizacionXProveedorDos.resx">
+      <DependentUpon>202112100001372_AutorizacionXProveedorDos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112101526403_DatosGeneralesAutorizacion-Certificacion.resx">
+      <DependentUpon>202112101526403_DatosGeneralesAutorizacion-Certificacion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112101613429_AutorizacionXProveedor-Autorizacion.resx">
+      <DependentUpon>202112101613429_AutorizacionXProveedor-Autorizacion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112101616002_AutorizacionXProveedor-NumRegistro.resx">
+      <DependentUpon>202112101616002_AutorizacionXProveedor-NumRegistro.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112102133170_ASPNET-Users-CatalogoAutorizacion.resx">
+      <DependentUpon>202112102133170_ASPNET-Users-CatalogoAutorizacion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112291706440_Catalogo_Ramos.resx">
+      <DependentUpon>202112291706440_Catalogo_Ramos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112291833289_MontoEsperado.resx">
+      <DependentUpon>202112291833289_MontoEsperado.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112301553562_GrupoCuentas.resx">
+      <DependentUpon>202112301553562_GrupoCuentas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112301646450_Catalogo_Dias_Credito.resx">
+      <DependentUpon>202112301646450_Catalogo_Dias_Credito.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112302223221_ProveedorSAP.resx">
+      <DependentUpon>202112302223221_ProveedorSAP.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202201041500352_ProveedorSAP_EspecialidadXSolicitud.resx">
+      <DependentUpon>202201041500352_ProveedorSAP_EspecialidadXSolicitud.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202201061622574_AnioEjercicio.resx">
+      <DependentUpon>202201061622574_AnioEjercicio.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202201072200513_ContratosXProveedor21.resx">
+      <DependentUpon>202201072200513_ContratosXProveedor21.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202201072328336_ContratosXProveedorNombreOriginal.resx">
+      <DependentUpon>202201072328336_ContratosXProveedorNombreOriginal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202201102247258_FinVigenciaContratos.resx">
+      <DependentUpon>202201102247258_FinVigenciaContratos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202201102338549_CompletoContratos.resx">
+      <DependentUpon>202201102338549_CompletoContratos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202201142154157_tipoautorizacionesxproveedor.resx">
+      <DependentUpon>202201142154157_tipoautorizacionesxproveedor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202203141513034_MontoEsperadoPorCategoria.resx">
+      <DependentUpon>202203141513034_MontoEsperadoPorCategoria.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202203141848237_MontoAnualEspecialidadesXSolicitud.resx">
+      <DependentUpon>202203141848237_MontoAnualEspecialidadesXSolicitud.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202203161541483_AnexosXProveedor.resx">
+      <DependentUpon>202203161541483_AnexosXProveedor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202203161655548_anexos-sin-fechas.resx">
+      <DependentUpon>202203161655548_anexos-sin-fechas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202203231557141_EspecialidadMontoEsperado.resx">
+      <DependentUpon>202203231557141_EspecialidadMontoEsperado.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202204012201266_CartasXProveedor.resx">
+      <DependentUpon>202204012201266_CartasXProveedor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202204042204086_DocumentosXActualizar.resx">
+      <DependentUpon>202204042204086_DocumentosXActualizar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202204042248335_DocumentosXActualizar2.resx">
+      <DependentUpon>202204042248335_DocumentosXActualizar2.cs</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <TypeScriptCompile Include="Scripts\node_modules\perfect-scrollbar\types\perfect-scrollbar.d.ts" />
@@ -4306,6 +4762,41 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadataStorage Include="Connected Services\Vlg\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferenceUrl Include="http://qas-ecc.starmed.com.mx:8002/sap/bc/srt/wsdl/flv_10002A111AD1/srvc_url/sap/bc/srt/rfc/sap/zfi_ws_crear_proveedor/500/zfi_ws_crear_proveedor/zfi_ws_crear_proveedor%3fsap-client=500">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\WSCrearProveedorSAP\</RelPath>
+      <UpdateFromURL>http://qas-ecc.starmed.com.mx:8002/sap/bc/srt/wsdl/flv_10002A111AD1/srvc_url/sap/bc/srt/rfc/sap/zfi_ws_crear_proveedor/500/zfi_ws_crear_proveedor/zfi_ws_crear_proveedor%3fsap-client=500</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>SMStarStaff_WSCrearProveedorSAP_ZWSCREARPROVEEDOR</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://QAS-ECC.starmed.com.mx:8002/sap/bc/srt/wsdl/flv_10001A1011D1/bndg_url/sap/bc/srt/rfc/sap/zws_validacion_rfc_69b/500/z_ws_validacion_rfc_69b/z_ws_validacion_rfc_69b%3fsap-client=500">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\WSListaNegra\</RelPath>
+      <UpdateFromURL>http://QAS-ECC.starmed.com.mx:8002/sap/bc/srt/wsdl/flv_10001A1011D1/bndg_url/sap/bc/srt/rfc/sap/zws_validacion_rfc_69b/500/z_ws_validacion_rfc_69b/z_ws_validacion_rfc_69b%3fsap-client=500</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>SMStarStaff_WSListaNegra_ZWS_VALIDA_RFC_LISTAN</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://QAS-ECC.starmed.com.mx:8002/sap/bc/srt/wsdl/flv_10002A111AD1/bndg_url/sap/bc/srt/rfc/sap/zws_importe_compa_rfc/500/zws_importe_compa_rfc/zws_importe_compa_rfc%3fsap-client=500">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\WSMontoAnualSAP\</RelPath>
+      <UpdateFromURL>http://QAS-ECC.starmed.com.mx:8002/sap/bc/srt/wsdl/flv_10002A111AD1/bndg_url/sap/bc/srt/rfc/sap/zws_importe_compa_rfc/500/zws_importe_compa_rfc/zws_importe_compa_rfc%3fsap-client=500</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>SMStarStaff_WSMontoAnualSAP_ZWS_IMPORTE_COMPA_RFC</CachedSettingsPropName>
+    </WebReferenceUrl>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

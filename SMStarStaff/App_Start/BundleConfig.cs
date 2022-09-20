@@ -11,8 +11,8 @@ namespace SMStarStaff
                "~/Content/pnotify.custom.min.css",
                //"~/Scripts/node_modules/coreui/icons/css/coreui-icons.min.css",
                "~/Content/select2.min.css",
-               "~/Content/dataTables.bootstrap4.min.css",
-               "~/Content/responsive.bootstrap4.min.css",
+               "~/Content/dataTables.bootstrap5.min.css",
+               "~/Content/responsive.bootstrap5.min.css",
                "~/Content/pnotify.custom.min.css",
                "~/Content/responsive.dataTables.min.css",
                "~/Content/buttons.bootstrap4.min.css",
@@ -23,7 +23,7 @@ namespace SMStarStaff
                ));
 
             bundles.Add(new ScriptBundle("~/bundles/Scripts").Include(
-                       "~/Scripts/jquery-3.3.1.min.js",
+                       "~/Scripts/jquery-3.6.0.min.js",
                        "~/Scripts/node_modules/jquery/dist/jquery.min.js",
                        //"~/Scripts/popper.min.js",
 

@@ -101,11 +101,11 @@ namespace SMStarStaff.Controllers
 
                 var Condiciones = "";// " d.Estatus_ID in (1,2,5) ";
 
-                if (folio != "")
-                {
-                    if (Condiciones.Length > 0) { Condiciones += " and "; }
-                    Condiciones += " d.folio  like ('%" + folio + "%') ";
-                }
+                //if (folio != "")
+                //{
+                //    if (Condiciones.Length > 0) { Condiciones += " and "; }
+                //    Condiciones += " d.folio  like ('%" + folio + "%') ";
+                //}
                 if (noregistroIni != "")
                 {
                     if (Condiciones.Length > 0) { Condiciones += " and "; }
@@ -149,7 +149,7 @@ namespace SMStarStaff.Controllers
                 if (nombre != "")
                 {
                     if (Condiciones.Length > 0) { Condiciones += " and "; }
-                    Condiciones += " d.Nombre+' '+d.ApellidoPaterno+' '+d.ApellidoMaterno LIKE '%" + nombre + "%' COLLATE Latin1_General_CI_AI ";
+                    Condiciones += " d.Nombre+' '+d.ApellidoPaterno+' '+d.ApellidoMaterno+' '+d.RazonSocial  LIKE '%" + nombre + "%' COLLATE Latin1_General_CI_AI ";
                 }
                 var orderby = " order by NumRegistro ";
                 if (orden > 0)
@@ -163,7 +163,8 @@ namespace SMStarStaff.Controllers
 
 
 
-                var SelectQuery = "  select NumRegistro,folio ,CONCAT(d.Nombre, ' ', d.ApellidoPaterno, ' ', d.ApellidoMaterno) as Medico,FORMAT( d.FechaRegistro,'dd/MM/yyyy')as FechaRegistro,um.NombreUnidad," +
+                var SelectQuery = "  select NumRegistro,folio ,CONCAT(d.Nombre, ' ', d.ApellidoPaterno, ' ', d.ApellidoMaterno, ' ', d.RazonSocial)" + 
+                    " as Medico,FORMAT( d.FechaRegistro,'dd/MM/yyyy')as FechaRegistro, RFC, TipoPersona_id, Email, um.NombreUnidad," +
                     "p.Descripcion_Perfil, d.Estatus_ID ,es.Descripcion as estatus,j.ValorSAP as DescripcionJerarquia,um.Codigo, d.IdMedico," +
                     "isnull( STUFF((SELECT ', ' + NombreDocumento from documento  where NumRegistro=d.NumRegistro and Catalogo_Documento_ID=1 FOR XML PATH ('')),1,2, ''),'') as tit " +
                     ", umf.NombreUnidad as NombreUnidadT " +
@@ -238,6 +239,7 @@ namespace SMStarStaff.Controllers
 
                 var returl = subPath.Replace("~", "..") + fname;
                 Color azulStar2 = System.Drawing.ColorTranslator.FromHtml("#B7B5B5");
+                azulStar2 = System.Drawing.ColorTranslator.FromHtml("#1a9cdc");
 
                 using (var target = new OfficeOpenXml.ExcelPackage(new System.IO.FileInfo(RFisica)))
                 {
@@ -265,8 +267,9 @@ namespace SMStarStaff.Controllers
                                  ws.SetValue(rw, 2, h);//hospital
                                  ws.SetValue(rw, 3, count.ToString());//hospital
                             h = itm[4].ToString();
-                            using (var rng = ws.Cells["A" + rw + ":I" + rw])
+                            using (var rng = ws.Cells["A" + rw + ":J" + rw])
                                  {
+                                    rng.Style.Font.Color.SetColor(Color.White);
                                     rng.Style.Fill.PatternType = ExcelFillStyle.Solid;
                                     rng.Style.Fill.BackgroundColor.SetColor(azulStar2);
                                  }
@@ -279,11 +282,14 @@ namespace SMStarStaff.Controllers
                             ws.SetValue(rw, 3, itm[7].ToString());//estatus
                             ws.SetValue(rw, 4, itm[3].ToString());//fecha
                             ws.SetValue(rw, 5, itm[4].ToString());//hospital
-                        ws.SetValue(rw, 6, itm[12].ToString());//hospital
-                        ws.SetValue(rw, 7, itm[8].ToString());//hospital
-                        ws.SetValue(rw, 8, itm[10].ToString());//idmedico
-                            ws.SetValue(rw, 9, itm[2].ToString());//medico
-                            ws.SetValue(rw, 10, itm[5].ToString());
+                            //ws.SetValue(rw, 6, itm[12].ToString());//hospital
+                            //ws.SetValue(rw, 7, itm[8].ToString());//permisos en sap
+                            //ws.SetValue(rw, 6, itm[10].ToString());//idmedico
+                            ws.SetValue(rw, 6, (itm[2].ToString()).TrimStart());//medico
+                            ws.SetValue(rw, 7, itm[13].ToString());//RFC
+                            ws.SetValue(rw, 8, (itm[14].ToString()== "1" ? "Física" : "Moral"));//Tipo persona
+                            ws.SetValue(rw, 9, itm[15].ToString());//mail
+                            //ws.SetValue(rw, 10, itm[5].ToString());//titulos
 
                            
                             rw++;
@@ -296,12 +302,19 @@ namespace SMStarStaff.Controllers
                     ws.SetValue(rw+1, 3, TOTAL.ToString());//hospital
                     res2 = rw ;
 
-                       
-                     //   ws.InsertRow(rw, 1);
+                    //using (var rng = ws.Cells["B"+(rw + 1) + "B" + (rw + 1)])
+                    //{
+                    //    rng.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                    //    rng.Style.Fill.BackgroundColor.SetColor(azulStar2);
+                    //}
 
-                       
-                        using (var rng = ws.Cells["A" + rw + ":K" + rw])
+
+                    //   ws.InsertRow(rw, 1);
+
+
+                    using (var rng = ws.Cells["A" + rw + ":J" + rw])
                         {
+                            rng.Style.Font.Color.SetColor(Color.White);
                             rng.Style.Fill.PatternType = ExcelFillStyle.Solid;
                             rng.Style.Fill.BackgroundColor.SetColor(azulStar2);
                         }
@@ -312,20 +325,22 @@ namespace SMStarStaff.Controllers
 
                     //Write the headers and style them
 
-                    ws.Cells["B1"].Value = "Núm. Solicitud";
+                    ws.Cells["B1"].Value = "Núm. Certificación";
                     ws.Cells["C1"].Value = "Estatus";
                     ws.Cells["D1"].Value = "Fecha Solicitud";
-                    ws.Cells["E1"].Value = "Hospital dónde se hace registro";
-                    ws.Cells["F1"].Value = "Hospital dónde se terminó registro";
-                    ws.Cells["G1"].Value = "Permisos en SAP";
-                    ws.Cells["H1"].Value = "Id Medico";
-                    ws.Cells["I1"].Value = "Medico";
-                    ws.Cells["J1"].Value = "Titulos";
+                    ws.Cells["E1"].Value = "Centro dónde se hace registro";
+                    //ws.Cells["F1"].Value = "Hospital dónde se terminó registro";
+                    //ws.Cells["G1"].Value = "Permisos en SAP";
+                    ws.Cells["F1"].Value = "Proveedor";
+                    ws.Cells["G1"].Value = "RFC";
+                    ws.Cells["H1"].Value = "Tipo de persona";
+                    ws.Cells["I1"].Value = "E-mail";
+                    //ws.Cells["J1"].Value = "Titulos";
                    
                     ws.View.FreezePanes(2, 1);
 
-                    Color azulStar = System.Drawing.ColorTranslator.FromHtml("#B7B5B5");
-                    using (var rng = ws.Cells["A1:K1"])
+                    Color azulStar = System.Drawing.ColorTranslator.FromHtml("#1a9cdc");
+                    using (var rng = ws.Cells["A1:I1"])
                     {
                         rng.Style.Font.Bold = true;
                         rng.Style.Font.Color.SetColor(Color.White);
@@ -340,7 +355,7 @@ namespace SMStarStaff.Controllers
                         rng.Style.Fill.PatternType = ExcelFillStyle.Solid;
                         rng.Style.Fill.BackgroundColor.SetColor(azulStar);
                     }
-                    using (var rng = ws.Cells["K1:K" + res2])
+                    using (var rng = ws.Cells["J1:J" + res2])
                     {
                         rng.Style.Fill.PatternType = ExcelFillStyle.Solid;
                         rng.Style.Fill.BackgroundColor.SetColor(azulStar);

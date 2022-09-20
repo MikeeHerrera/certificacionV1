@@ -80,14 +80,30 @@ namespace SMStarStaff.Controllers
                 var query = "SELECT NumRegistro,Estatus_ID,Jerarquia_ID,FechaRegistro,Id_UnidadMed FROM DatosGeneralesStarStaf d " + con;
 
                 var re = FN.EjectQJson(query);
-                /*cont c = new cont();
-                c.VIN = db.DatosGeneralesStarStaf.Where(x => x.Estatus_ID == 1 ).Count();
-                c.DGO = db.DatosGeneralesStarStaf.Where(x => x.Estatus_ID == 4).Count();
-                c.SER = db.DatosGeneralesStarStaf.Where(x => x.Estatus_ID == 8).Count();
-                c.SAP = db.DatosGeneralesStarStaf.Where(x => x.Estatus_ID == 9).Count();*/
 
+                var registros = (from EP in db.DatosGeneralesStarStaf
+                                 where EP.Estatus_ID == 1
+                                 select EP).ToList();
 
-                var result = new { r = 1, DOC= re };
+                int EnProceso = db.DatosGeneralesStarStaf.Where(x => x.Estatus_ID == 1).Count();
+                int EnValidacion = db.DatosGeneralesStarStaf.Where(x => x.Estatus_ID == 12).Count();
+                int Certificacion = db.DatosGeneralesStarStaf.Where(x => x.Estatus_ID == 13).Count();
+                int Cancelado = db.DatosGeneralesStarStaf.Where(x => x.Estatus_ID == 14).Count();
+                int Preregistro = db.DatosGeneralesStarStaf.Where(x => x.Estatus_ID == 15).Count();
+                int Rechazado = db.DatosGeneralesStarStaf.Where(x => x.Estatus_ID == 16).Count();
+                int Alta = db.DatosGeneralesStarStaf.Where(x => x.Estatus_ID == 17).Count();
+
+                var result = new {
+                    r = 1, 
+                    DOC = re, 
+                    EnProceso = EnProceso,
+                    EnValidacion = EnValidacion,
+                    Certificacion = Certificacion,
+                    Rechazado = Rechazado, 
+                    Preregistro = Preregistro, 
+                    Alta = Alta,
+                    Cancelado = Cancelado
+                };
 
                 var RJs = Json(result, JsonRequestBehavior.AllowGet);
                 RJs.MaxJsonLength = 2147483644;
@@ -107,7 +123,39 @@ namespace SMStarStaff.Controllers
                 var query = "SELECT * FROM MedicosCreden d where convert(varchar, d.FechaSAP ,23) >='" + a+ "-01-01' and convert(varchar, d.FechaSAP ,23) <='" + a + "-12-31' and Estatus_ID=9";
                 var re = FN.EjectQJson(query);
 
-                var result = new { r = 1, DOC = re };
+                var registrosAlta = (from ra in db.DatosGeneralesStarStaf
+                                    where ra.Estatus_ID == 17
+                                    select ra).ToList();
+
+                var registrosCertificacion = (from ra in db.DatosGeneralesStarStaf
+                                              where ra.Estatus_ID == 13
+                                              select ra).ToList();
+
+                int anio = Convert.ToInt32(a);
+
+                List<FechasFI_FF> Fechas = new List<FechasFI_FF>();
+
+                for (int i = 1; i < 13; i++)
+                {
+                    FechasFI_FF fechas = new FechasFI_FF();
+                    int diasMes = DateTime.DaysInMonth(anio,i);
+                    fechas.FI = new DateTime(anio, i, 1, 0,0,0);
+                    fechas.FF = new DateTime(anio, i, diasMes, 23,59,59);
+                    Fechas.Add(fechas);
+                }
+
+                List<int> Alta = new List<int>();
+                List<int> Certificado = new List<int>();
+
+                foreach (FechasFI_FF fecha in Fechas) {
+                    int cantidadAlta = registrosAlta.Where(x => x.FechaModi >= fecha.FI && x.FechaModi <= fecha.FF).Count();
+                    int cantidadCertificacion = registrosCertificacion.Where(x => x.FechaModi >= fecha.FI && x.FechaModi <= fecha.FF).Count();
+
+                    Alta.Add(cantidadAlta);
+                    Certificado.Add(cantidadCertificacion);
+                }
+
+                var result = new { r = 1, DOC = re, Alta = Alta, Certificacion = Certificado};
 
                 var RJs = Json(result, JsonRequestBehavior.AllowGet);
 
@@ -1094,7 +1142,6 @@ namespace SMStarStaff.Controllers
                         Aseg = Aseg,
                         Crede = d.CredencialGenerada == 1?"Si":"No",
                         dias = "",
-
                     };
                     l.Add(aux);
                 }

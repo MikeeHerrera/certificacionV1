@@ -247,7 +247,16 @@ namespace SMStarStaff.Controllers
                     //var IdBit = new FuncionesGenericas().RBitacora("", Session["UserID"].ToString(), "Actualización rol");
                     Rol.Name = RN;
                     db.Entry(Rol).State = EntityState.Modified;
-                    db.SaveChanges();
+                    try
+                    {
+                        db.SaveChanges();
+                    }
+                    catch (Exception e)
+                    {
+                        var result2 = new { Resp = 2, RolId = 0 };
+                        var RJs2 = Json(result2, JsonRequestBehavior.AllowGet);
+                        return RJs2;
+                    }
                     RolId = Rol.Id;
                 }
 

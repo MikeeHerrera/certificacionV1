@@ -175,7 +175,7 @@ namespace SMStarStaff.Controllers
                 if (nombre != "")
                 {
                     if (Condiciones.Length > 0) { Condiciones += " and "; }
-                    Condiciones += " concat(m.nombre,' ',m.ApellidoPaterno,' ',m.ApellidoMaterno)  like '%" + nombre + "%' ";
+                    Condiciones += " concat(m.nombre,' ',m.ApellidoPaterno,' ',m.ApellidoMaterno, m.RazonSocial)  like '%" + nombre + "%' ";
                 }
 
                 if (FechaRegIni != "")
@@ -218,30 +218,51 @@ namespace SMStarStaff.Controllers
                 var SelectQuery = "";
                 if (op == 0)
                 {
-                    SelectQuery = " select m.NumRegistro,m.IdMedico as folio,concat(m.Nombre, ' ', m.ApellidoPaterno, ' ', m.ApellidoMaterno) as nombre,m.Jerarquia_ID,j.ValorSAP,e.Descripcion as especialidad,es.Descripcion as estatus, " +
-                        " h1.Abreviacion as inicia, isnull(h2.Abreviacion, '') as termina,isnull(d.FinVigencia, '') as FinVigencia,ISNULL(d.InicioVigencia, '') AS InicioVigencia,isnull(d.NombreDocumento, '') as NombreDocumento,isnull(m.FechaSAP,'') as FechaSAP,isnull(m.FechaRegistro,'') as FechaRegistro,m.CredencialGenerada,DATEDIFF(day, getdate(),isnull(d.FinVigencia,getdate()) ) as DiasMod , " +
+                    SelectQuery = "select CXP.Concepto as NombreDocumento, CXP.NumRegistro,CXP.NumRegistro as folio, " +
+                        "LTRIM(concat(dg.Nombre, ' ', dg.ApellidoPaterno, ' ', dg.ApellidoMaterno, ' ', dg.RazonSocial)) as nombre, " +
+                        "dg.TipoPersona_id, dg.folio as NumCert, dg.Jerarquia_ID,  j.ValorSAP, dg.IdMedico as especialidad, " +
+                        "es.Descripcion as estatus, h1.Abreviacion as inicia, h1.Abreviacion as termina, " +
+                        "CXP.FinVigencia, CXP.InicioVigencia, isnull(dg.FechaSAP, '1900-01-01')as FechaSAP, dg.FechaRegistro, " +
+                        "dg.CredencialGenerada, DATEDIFF(day, GETDATE(), CXP.FinVigencia) as DiasMod, dg.RFC as RFCProv,  " +
+                        "dg.IdMedico as rfc, dg.IdMedico as curp, CONCAT(dg.TelCelular, ',', dg.TelCasa) as telefono, dg.Email, dg.FechaNacimiento, " +
+                        "isnull(( SELECT STUFF( (select  ', ' + descripcion from EspecialidadesXSolicitud as a  inner join especialidad as b on a.especialidad_id = b.especialidad_id  where NumRegistro = dg.NumRegistro FOR XML PATH('')),1,2, '')),'') as esp " +
+                        "from ContratosXProveedor as CXP " +
+                        "inner join DatosGeneralesStarStaf as dg on CXP.NumRegistro = dg.NumRegistro " +
+                        "inner join Estatus as es on dg.Estatus_ID = es.Estatus_ID " +
+                        "inner join UnidadesMedicas as h1 on dg.Id_UnidadMed = h1.Id_UnidadMed " +
+                        "inner join Jerarquia as j on j.Jerarquia_ID = dg.Jerarquia_ID " +
+                        "UNION "+
+                        "select CD.Documento as NombreDocumento, m.NumRegistro,m.NumRegistro as folio,LTRIM(concat(m.Nombre, ' ', m.ApellidoPaterno, ' ', m.ApellidoMaterno, ' ', m.RazonSocial)) as nombre,m.TipoPersona_id,m.folio as NumCert,m.Jerarquia_ID,j.ValorSAP,e.Descripcion as especialidad,es.Descripcion as estatus, " + " h1.Abreviacion as inicia, isnull(h2.Abreviacion, '') as termina,isnull(d.FinVigencia, '') as FinVigencia,ISNULL(d.InicioVigencia, '') AS InicioVigencia,isnull(m.FechaSAP,'') as FechaSAP,isnull(m.FechaRegistro,'') as FechaRegistro,m.CredencialGenerada, DATEDIFF(day, GETDATE(),  d.FinVigencia) as DiasMod , " +
+                        " m.rfc as RFCProv, " +
                         "(select top 1 isnull(NombreDocumento,'') from documento as d1 where d1.NumRegistro=m.NumRegistro and Catalogo_Documento_ID=11 ) as rfc," +
                         "(select top 1 isnull(NombreDocumento, '') from documento as d1 where d1.NumRegistro = m.NumRegistro and Catalogo_Documento_ID = 12) as curp," +
-                        " CONCAT(m.TelCasa,', ',m.TelCelular,', ',m.TelConsultorio1,', ',m.TelConsultorio2) as telefono, m.Email,m.FechaNacimiento , " +
+                        " CONCAT(m.TelCelular, ',', m.TelCasa) as telefono, m.Email,m.FechaNacimiento , " +
                         " isnull(( SELECT STUFF( (select  ', ' + descripcion from EspecialidadesXSolicitud as a  inner join especialidad as b on a.especialidad_id = b.especialidad_id " +
                         " where NumRegistro = m.NumRegistro FOR XML PATH('')),1,2, '')),'') as esp  " +
                         "from DatosGeneralesStarStaf as m " +
-                        "inner join ( select max(FechaModi)as FechaModi ,idmedico from DatosGeneralesStarStaf group by idmedico) as b on b.FechaModi=m.FechaModi and b.idmedico= m.IdMedico  " +
                         "inner join Estatus as es on m.Estatus_ID=es.Estatus_ID " +
                         "inner join UnidadesMedicas as h1 on m.Id_UnidadMed = h1.Id_UnidadMed " +
                         "inner join Jerarquia as j on j.Jerarquia_ID = m.Jerarquia_ID " +
                         "left join UnidadesMedicas as h2 on m.UnidadTerminoRegistro = h2.Id_UnidadMed " +
-                        "left join documento as d on d.NumRegistro = m.NumRegistro and d.Catalogo_Documento_ID = 4 " +
-                        "left join Especialidad as e on e.Especialidad_ID = d.idEspecialidad ";
-                        // " left join EspecialidadesXSolicitud exs on exs.NumRegistro = m.NumRegistro " +
-                        w=" WhErE d.NombreDocumento!=''";
+                        "left join documento as d on d.NumRegistro = m.NumRegistro " +
+                        "inner join Catalogo_Documento as CD on d.Catalogo_Documento_ID = CD.Catalogo_Documento_ID " +
+                        "left join Especialidad as e on e.Especialidad_ID = d.idEspecialidad "; 
+                        
+                        w= " WhErE  CD.FechaInicioVig = 1 and  es.Estatus_ID NOT IN(12,15,17) AND CD.Catalogo_Documento_ID NOT IN(59,55) ";
 
+                        // " left join EspecialidadesXSolicitud exs on exs.NumRegistro = m.NumRegistro " +
+                        //"inner join ( select max(FechaModi)as FechaModi ,idmedico from DatosGeneralesStarStaf group by idmedico) as b on b.FechaModi=m.FechaModi and b.idmedico= m.IdMedico  " +
+                        //"left join EspecialidadesXSolicitud exs on exs.NumRegistro = m.NumRegistro "+
+                        //"left join Especialidad as ED on ED.Especialidad_ID = EXS.Especialidad_ID ";
+                        //ABS(DATEDIFF(day, getdate(),d.InicioVigencia)) >= 45 and 
                 }
 
                 if (op == 1)
                 {
-                    SelectQuery = " select m.NumRegistro,m.IdMedico as folio,concat(m.Nombre, ' ', m.ApellidoPaterno, ' ', m.ApellidoMaterno) as nombre,m.Jerarquia_ID,j.ValorSAP," +
-                            // +"e.Descripcion as especialidad,"+
+                    SelectQuery = " select m.NumRegistro,m.NumRegistro as folio, LTRIM(concat(m.Nombre, ' ', m.ApellidoPaterno, ' ', m.ApellidoMaterno, ' ', m.RazonSocial)) as nombre,m.TipoPersona_id,m.Jerarquia_ID,j.ValorSAP," +
+                        // +"e.Descripcion as especialidad,"+
+                        " m.rfc as RFCProv, " +
+                        " m.folio as NumCert, " +
                             "es.Descripcion as estatus, " +
                         " h1.Abreviacion as inicia, isnull(h2.Abreviacion, '') as termina," +
                         //"isnull(d.FinVigencia, '') as FinVigencia,isnull(d.NombreDocumento, '') as NombreDocumento,"+
@@ -249,7 +270,7 @@ namespace SMStarStaff.Controllers
                         " ''as NombreDocumento,''as  InicioVigencia,'' as FinVigencia , " +
                         "(select top 1 isnull(NombreDocumento,'') from documento as d1 where d1.NumRegistro=m.NumRegistro and Catalogo_Documento_ID=11 ) as rfc," +
                         "(select top 1 isnull(NombreDocumento, '') from documento as d1 where d1.NumRegistro = m.NumRegistro and Catalogo_Documento_ID = 12) as curp," +
-                        " CONCAT(m.TelCasa,', ',m.TelCelular,', ',m.TelConsultorio1,', ',m.TelConsultorio2) as telefono, m.Email,m.FechaNacimiento  , " +
+                        " CONCAT(m.TelCelular, ',', m.TelCasa) as telefono, m.Email,m.FechaNacimiento  , " +
                         " isnull(( SELECT STUFF( (select  ', ' + descripcion from EspecialidadesXSolicitud as a  inner join especialidad as b on a.especialidad_id = b.especialidad_id " +
                         " where NumRegistro = m.NumRegistro FOR XML PATH('')),1,2, '')),'') as esp  " +
                         "from DatosGeneralesStarStaf as m " +
@@ -257,7 +278,9 @@ namespace SMStarStaff.Controllers
                         "inner join Estatus as es on m.Estatus_ID=es.Estatus_ID " +
                         "inner join UnidadesMedicas as h1 on m.Id_UnidadMed = h1.Id_UnidadMed " +
                         "inner join Jerarquia as j on j.Jerarquia_ID = m.Jerarquia_ID " +
-                        "left join UnidadesMedicas as h2 on m.UnidadTerminoRegistro = h2.Id_UnidadMed ";// +
+                        "left join UnidadesMedicas as h2 on m.UnidadTerminoRegistro = h2.Id_UnidadMed "+
+                        "left join EspecialidadesXSolicitud exs on exs.NumRegistro = m.NumRegistro "+
+                        "left join Especialidad as ED on ED.Especialidad_ID = EXS.Especialidad_ID ";// +
                                                                                                         //"left join documento as d on d.NumRegistro = m.NumRegistro  " +
                                                                                                         //   "left join EspecialidadesXSolicitud exs on exs.NumRegistro = m.NumRegistro ";// +
                                                                                                         //"left join Especialidad as e on e.Especialidad_ID = d.idEspecialidad "+
@@ -266,8 +289,10 @@ namespace SMStarStaff.Controllers
                 }
                 if (op == 2)
                 {
-                    SelectQuery = " select m.NumRegistro,m.IdMedico as folio,concat(m.Nombre, ' ', m.ApellidoPaterno, ' ', m.ApellidoMaterno) as nombre,m.Jerarquia_ID,j.ValorSAP," +
-                            //"e.Descripcion as especialidad,"+
+                    SelectQuery = " select m.NumRegistro,m.NumRegistro as folio,m.TipoPersona_id,concat(m.Nombre, ' ', m.ApellidoPaterno, ' ', m.ApellidoMaterno, ' ', m.RazonSocial) as nombre,m.Jerarquia_ID,j.ValorSAP," +
+                        //"e.Descripcion as especialidad,"+
+                        " m.rfc as RFCProv, exs.ProveedorSAP_ID, ED.CuentaAsociada, " +
+                        " m.folio as NumCert, " +
                             "es.Descripcion as estatus, " +
                         " h1.Abreviacion as inicia, isnull(h2.Abreviacion, '') as termina," +
                         //"isnull(d.FinVigencia, '') as FinVigencia,isnull(d.NombreDocumento, '') as NombreDocumento,"+
@@ -275,30 +300,35 @@ namespace SMStarStaff.Controllers
                         " ''as NombreDocumento,''as  InicioVigencia,'' as FinVigencia, " +
                         "(select top 1 isnull(NombreDocumento,'') from documento as d1 where d1.NumRegistro=m.NumRegistro and Catalogo_Documento_ID=11 ) as rfc," +
                         "(select top 1 isnull(NombreDocumento, '') from documento as d1 where d1.NumRegistro = m.NumRegistro and Catalogo_Documento_ID = 12) as curp," +
-                        " CONCAT(m.TelCasa,', ',m.TelCelular,', ',m.TelConsultorio1,', ',m.TelConsultorio2) as telefono, m.Email,m.FechaNacimiento , " +
+                        " CONCAT(m.TelCelular, ',', m.TelCasa) as telefono, m.Email,m.FechaNacimiento , " +
                         " isnull(( SELECT STUFF( (select  ', ' + descripcion from EspecialidadesXSolicitud as a  inner join especialidad as b on a.especialidad_id = b.especialidad_id " +
                         " where NumRegistro = m.NumRegistro FOR XML PATH('')),1,2, '')),'') as esp  " +
                         "from DatosGeneralesStarStaf as m " +
-                        "inner join ( select max(FechaModi)as FechaModi ,idmedico from DatosGeneralesStarStaf group by idmedico) as b on b.FechaModi=m.FechaModi and b.idmedico= m.IdMedico  " +
+                        //"inner join ( select max(FechaModi)as FechaModi,idmedico from DatosGeneralesStarStaf group by idmedico) as b on b.FechaModi=m.FechaModi and b.idmedico= m.IdMedico  " +
                         "inner join Estatus as es on m.Estatus_ID=es.Estatus_ID " +
                         "inner join UnidadesMedicas as h1 on m.Id_UnidadMed = h1.Id_UnidadMed " +
                         "inner join Jerarquia as j on j.Jerarquia_ID = m.Jerarquia_ID " +
-                        "left join UnidadesMedicas as h2 on m.UnidadTerminoRegistro = h2.Id_UnidadMed ";
-                        //  "left join documento as d on d.NumRegistro = m.NumRegistro  " +
-                        // "left join EspecialidadesXSolicitud exs on exs.NumRegistro = m.NumRegistro " + 
-                        //"left join Especialidad as e on e.Especialidad_ID = d.idEspecialidad"+
-                       w= " WhErE DATEDIFF(day,m.FechaModi, getdate() )>=30 ";
+                        "left join UnidadesMedicas as h2 on m.UnidadTerminoRegistro = h2.Id_UnidadMed "+
+                        "left join EspecialidadesXSolicitud exs on exs.NumRegistro = m.NumRegistro "+
+                        "left join Especialidad as ED on ED.Especialidad_ID = EXS.Especialidad_ID ";
+                    
+                    //  "left join documento as d on d.NumRegistro = m.NumRegistro  " +
+                    // "left join EspecialidadesXSolicitud exs on exs.NumRegistro = m.NumRegistro " + 
+                    //"left join Especialidad as e on e.Especialidad_ID = d.idEspecialidad"+
+                    w = " WhErE DATEDIFF(day,m.FechaModi, getdate() )>=30 and (m.Estatus_ID != 17 and m.Estatus_ID != 13) "; //No se muestran las solicitures en estado de alta y certificación dentro de las solicitudes con mas de 30 dias de inactividad
 
                 }
                 if (op == 3)
                 {
-                    SelectQuery = " select m.NumRegistro,m.IdMedico as folio,concat(m.Nombre, ' ', m.ApellidoPaterno, ' ', m.ApellidoMaterno) as nombre,m.Jerarquia_ID,j.ValorSAP,e.Descripcion as especialidad,es.Descripcion as estatus, " +
+                    SelectQuery = " select m.NumRegistro,m.NumRegistro as folio,m.TipoPersona_id,concat(m.Nombre, ' ', m.ApellidoPaterno, ' ', m.ApellidoMaterno, ' ', m.RazonSocial) as nombre,m.Jerarquia_ID,j.ValorSAP,e.Descripcion as especialidad,es.Descripcion as estatus, " +
                         " h1.Abreviacion as inicia, isnull(h2.Abreviacion, '') as termina,isnull(d.InicioVigencia, '') as FinVigencia,isnull(d.NombreDocumento, '') as NombreDocumento,isnull(m.FechaSAP,'') as FechaSAP,isnull(m.FechaRegistro,'') as FechaRegistro,m.CredencialGenerada ,DATEDIFF(day, getdate(),isnull(d.InicioVigencia,getdate()) ) as DiasMod, " +
+                        " m.rfc as RFCProv, exs.ProveedorSAP_ID, ED.CuentaAsociada, " +
+                        " m.folio as NumCert, " +
                         " ''as  InicioVigencia, " +
                         " ''as NombreDocumento,''as  InicioVigencia,'' as FinVigencia , " +
                         "(select top 1 isnull(NombreDocumento,'') from documento as d1 where d1.NumRegistro=m.NumRegistro and Catalogo_Documento_ID=11 ) as rfc," +
                         "(select top 1 isnull(NombreDocumento, '') from documento as d1 where d1.NumRegistro = m.NumRegistro and Catalogo_Documento_ID = 12) as curp," +
-                        " CONCAT(m.TelCasa,', ',m.TelCelular,', ',m.TelConsultorio1,', ',m.TelConsultorio2) as telefono, m.Email,m.FechaNacimiento , " +
+                        " CONCAT(m.TelCelular, ',', m.TelCasa) as telefono, m.Email,m.FechaNacimiento , " +
                         " isnull(( SELECT STUFF( (select  ', ' + descripcion from EspecialidadesXSolicitud as a  inner join especialidad as b on a.especialidad_id = b.especialidad_id " +
                         " where NumRegistro = m.NumRegistro FOR XML PATH('')),1,2, '')),'') as esp  " +
                         "from DatosGeneralesStarStaf as m " +
@@ -307,7 +337,7 @@ namespace SMStarStaff.Controllers
                         "inner join UnidadesMedicas as h1 on m.Id_UnidadMed = h1.Id_UnidadMed " +
                         "inner join Jerarquia as j on j.Jerarquia_ID = m.Jerarquia_ID " +
                         "left join UnidadesMedicas as h2 on m.UnidadTerminoRegistro = h2.Id_UnidadMed " +
-                        "left join documento as d on d.NumRegistro = m.NumRegistro and d.Catalogo_Documento_ID = 10 " +
+                        "left join documento as d on d.NumRegistro = m.NumRegistro " +
                         "left join Especialidad as e on e.Especialidad_ID = d.idEspecialidad  ";
                         // "left join EspecialidadesXSolicitud exs on exs.NumRegistro = m.NumRegistro " + 
                         w=" WhErE d.NombreOriginal!=''  and year(d.InicioVigencia)!=1900  ";
@@ -315,8 +345,10 @@ namespace SMStarStaff.Controllers
                 }
                 if (op == 4)
                 {
-                    SelectQuery = " select m.NumRegistro,m.IdMedico as folio,concat(m.Nombre, ' ', m.ApellidoPaterno, ' ', m.ApellidoMaterno) as nombre,m.Jerarquia_ID,j.ValorSAP," +
+                    SelectQuery = " select m.NumRegistro,m.NumRegistro as folio,m.TipoPersona_id,concat(m.Nombre, ' ', m.ApellidoPaterno, ' ', m.ApellidoMaterno, ' ', m.RazonSocial) as nombre,m.Jerarquia_ID,j.ValorSAP," +
                         //"e.Descripcion as especialidad,"+
+                        " m.folio as NumCert, exs.ProveedorSAP_ID, ED.CuentaAsociada, " +
+                        " m.rfc as RFCProv, " +
                         "es.Descripcion as estatus, " +
                         " h1.Abreviacion as inicia, isnull(h2.Abreviacion, '') as termina," +
                         //"isnull(d.InicioVigencia, '') as FinVigencia,isnull(d.NombreDocumento, '') as NombreDocumento,"+
@@ -324,18 +356,20 @@ namespace SMStarStaff.Controllers
                         "''as NombreDocumento,''as  InicioVigencia,'' as FinVigencia, " +
                         "(select top 1 isnull(NombreDocumento,'') from documento as d1 where d1.NumRegistro=m.NumRegistro and Catalogo_Documento_ID=11 ) as rfc,"+
                         "(select top 1 isnull(NombreDocumento, '') from documento as d1 where d1.NumRegistro = m.NumRegistro and Catalogo_Documento_ID = 12) as curp,"+
-                        " CONCAT(m.TelCasa,', ',m.TelCelular,', ',m.TelConsultorio1,', ',m.TelConsultorio2) as telefono, m.Email,m.FechaNacimiento, "+
+                        " CONCAT(m.TelCelular, ',', m.TelCasa) as telefono, m.Email,m.FechaNacimiento, " +
                         " isnull(( SELECT STUFF( (select  ', ' + descripcion from EspecialidadesXSolicitud as a  inner join especialidad as b on a.especialidad_id = b.especialidad_id "+
                         " where NumRegistro = m.NumRegistro FOR XML PATH('')),1,2, '')),'') as esp  " +
                         " from DatosGeneralesStarStaf as m " +
-                    "inner join ( select max(FechaModi)as FechaModi ,idmedico from DatosGeneralesStarStaf group by idmedico) as b on b.FechaModi=m.FechaModi and b.idmedico= m.IdMedico " +
+                    "inner join ( select max(FechaModi)as FechaModi ,NumRegistro from DatosGeneralesStarStaf group by NumRegistro) as b on b.FechaModi=m.FechaModi and b.NumRegistro= m.NumRegistro " +
                     "inner join Estatus as es on m.Estatus_ID=es.Estatus_ID " +
                         "inner join UnidadesMedicas as h1 on m.Id_UnidadMed = h1.Id_UnidadMed " +
                         "inner join Jerarquia as j on j.Jerarquia_ID = m.Jerarquia_ID " +
-                        "left join UnidadesMedicas as h2 on m.UnidadTerminoRegistro = h2.Id_UnidadMed ";// +
-                                                                                                        //    "left join documento as d on d.NumRegistro = m.NumRegistro and d.Catalogo_Documento_ID = 10 " +
-                                                                                                        //     "left join Especialidad as e on e.Especialidad_ID = d.idEspecialidad  ";
-                                                                                                        // " left join EspecialidadesXSolicitud exs on exs.NumRegistro = m.NumRegistro ";
+                        "left join UnidadesMedicas as h2 on m.UnidadTerminoRegistro = h2.Id_UnidadMed "+
+                        "left join EspecialidadesXSolicitud exs on exs.NumRegistro = m.NumRegistro "+
+                        "left join Especialidad as ED on ED.Especialidad_ID = EXS.Especialidad_ID ";// +
+                                                                                                  //    "left join documento as d on d.NumRegistro = m.NumRegistro and d.Catalogo_Documento_ID = 10 " +
+                                                                                                  //     "left join Especialidad as e on e.Especialidad_ID = d.idEspecialidad  ";
+                                                                                                  // " left join EspecialidadesXSolicitud exs on exs.NumRegistro = m.NumRegistro ";
 
                 }
 
@@ -352,7 +386,7 @@ namespace SMStarStaff.Controllers
                     }
                 }
                 var Query = " ep.Codigo";
-                Query = SelectQuery+w + Condiciones + " order by termina, Nombre ";
+                Query = SelectQuery+w + Condiciones + "  order by termina, Nombre "; 
 
                 var solicitudes = fn.EjectQDt(Query);
                 var solicitudes2 = new DataTable();
@@ -419,8 +453,14 @@ namespace SMStarStaff.Controllers
             List<lista> l = new List<lista>();
             foreach (DataRow r in solicitudes.Rows)
             {
-                var fal = fn.DocFaltantesXid(Int32.Parse(r[0].ToString()));
-                    var idaux = Int32.Parse(r[0].ToString());
+                    //var sql = "select c.Documento, d.completo, c.TipoDocumento_ID from Catalogo_Documento c left join Documento d on d.Catalogo_Documento_ID = c.Catalogo_Documento_ID and d.NumRegistro =" + id + " ";
+
+                    //var ad1 = fn.EjectQJson(sql);
+
+
+
+                    var fal = fn.DocFaltantesXid(Int32.Parse(r["NumRegistro"].ToString()));
+                    var idaux = Int32.Parse(r["NumRegistro"].ToString());
                     //var dg = db.DatosGeneralesStarStaf.Find(idaux);
                     //var telefono = "";
                     //telefono = telefono + dg.TelCasa;
@@ -444,6 +484,7 @@ namespace SMStarStaff.Controllers
 
                     var df = Convert.ToInt32(dias(dn, dh));
                     var final = df + "";
+
                     //if (df == 0)
                     //{
                     //    final = "Vence hoy";
@@ -452,10 +493,10 @@ namespace SMStarStaff.Controllers
                     //{
                     //    final = "Vencidos";
                     //}
-                    
-                        
 
-                    var Aseg = fn.AsegxId(Int32.Parse(r[0].ToString()));
+
+
+                    var Aseg = fn.AsegxId(Int32.Parse(r["NumRegistro"].ToString()));
                     if (vencimiento > 0) {
                         var agrega = false;
                         switch (vencimiento) {
@@ -506,10 +547,12 @@ namespace SMStarStaff.Controllers
                         if (agrega) {
                             var aux = new lista()
                             {
-                                id = Int32.Parse(r[0].ToString()),
+                                id = Int32.Parse(r["NumRegistro"].ToString()),
                                 hini = r["inicia"].ToString(),// db.UnidadesMedicas.Where(y => y.Id_UnidadMed == d.Id_UnidadMed).Select(y => y.NombreUnidad).FirstOrDefault(),
                                 hfin = r["termina"].ToString(),
                                 status = r["estatus"].ToString(),
+                                NumCertificacion = r["NumCert"].ToString(),
+                                TipoPersona = r["TipoPersona_id"].ToString() == "1" ? "FISICA" : "MORAL",
                                 priv = r["ValorSAP"].ToString(),
                                 idMedico = r["folio"].ToString(),
                                 Medico = r["nombre"].ToString(),
@@ -526,10 +569,12 @@ namespace SMStarStaff.Controllers
                                 inivig = (r["InicioVigencia"].ToString().Length > 0 ? r["InicioVigencia"].ToString().Substring(0, 10) : ""),
                                 finvig = (r["FinVigencia"].ToString().Length > 0 ? r["FinVigencia"].ToString().Substring(0, 10) : ""),
                                 correo = r["Email"].ToString(),
-                                telefono = r["telefono"].ToString(),
-                                rfc = r["rfc"].ToString(),// db.Documento.Where(k=> k.NumRegistro == idaux && k.Catalogo_Documento_ID== 11).Select( k => k.NombreDocumento).FirstOrDefault(),
+                                telefono = r["telefono"].ToString().TrimEnd(','),
+                                rfc = r["RFCProv"].ToString(),// db.Documento.Where(k=> k.NumRegistro == idaux && k.Catalogo_Documento_ID== 11).Select( k => k.NombreDocumento).FirstOrDefault(),
                                 curp = r["curp"].ToString(),//     db.Documento.Where(k => k.NumRegistro == idaux && k.Catalogo_Documento_ID == 12).Select(k => k.NombreDocumento).FirstOrDefault(),
                                 fechanac = r["FechaNacimiento"].ToString(),
+                                ProveedorSAP_ID = r["ProveedorSAP_ID"].ToString(),
+                                CuentaAsociada = r["CuentaAsociada"].ToString(),
                             };
                             l.Add(aux);
                         }
@@ -539,10 +584,12 @@ namespace SMStarStaff.Controllers
                         if ( Aseg.Contains(aseg)) {
                             var aux = new lista()
                             {
-                                id = Int32.Parse(r[0].ToString()),
+                                id = Int32.Parse(r["NumRegistro"].ToString()),
                                 hini = r["inicia"].ToString(),// db.UnidadesMedicas.Where(y => y.Id_UnidadMed == d.Id_UnidadMed).Select(y => y.NombreUnidad).FirstOrDefault(),
                                 hfin = r["termina"].ToString(),
                                 status = r["estatus"].ToString(),
+                                NumCertificacion = r["NumCert"].ToString(),
+                                TipoPersona = r["TipoPersona_id"].ToString() == "1" ? "FISICA" : "MORAL",
                                 priv = r["ValorSAP"].ToString(),
                                 idMedico = r["folio"].ToString(),
                                 Medico = r["nombre"].ToString(),
@@ -559,10 +606,12 @@ namespace SMStarStaff.Controllers
                                 inivig = (r["InicioVigencia"].ToString().Length > 0 ? r["InicioVigencia"].ToString().Substring(0, 10) : ""),
                                 finvig = (r["FinVigencia"].ToString().Length > 0 ? r["FinVigencia"].ToString().Substring(0, 10) : ""),
                                 correo = r["Email"].ToString(),
-                                telefono = r["telefono"].ToString(),
-                                rfc = r["rfc"].ToString(),// db.Documento.Where(k=> k.NumRegistro == idaux && k.Catalogo_Documento_ID== 11).Select( k => k.NombreDocumento).FirstOrDefault(),
+                                telefono = r["telefono"].ToString().TrimEnd(','),
+                                rfc = r["RFCProv"].ToString(),// db.Documento.Where(k=> k.NumRegistro == idaux && k.Catalogo_Documento_ID== 11).Select( k => k.NombreDocumento).FirstOrDefault(),
                                 curp = r["curp"].ToString(),//     db.Documento.Where(k => k.NumRegistro == idaux && k.Catalogo_Documento_ID == 12).Select(k => k.NombreDocumento).FirstOrDefault(),
                                 fechanac = r["FechaNacimiento"].ToString(),
+                                ProveedorSAP_ID = r["ProveedorSAP_ID"].ToString(),
+                                CuentaAsociada = r["CuentaAsociada"].ToString(),
                             };
                             l.Add(aux);
                         }
@@ -570,10 +619,12 @@ namespace SMStarStaff.Controllers
                     else {
                         var aux = new lista()
                         {
-                            id = Int32.Parse(r[0].ToString()),
+                            id = Int32.Parse(r["NumRegistro"].ToString()),
                             hini = r["inicia"].ToString(),// db.UnidadesMedicas.Where(y => y.Id_UnidadMed == d.Id_UnidadMed).Select(y => y.NombreUnidad).FirstOrDefault(),
                             hfin = r["termina"].ToString(),
                             status = r["estatus"].ToString(),
+                            NumCertificacion = r["NumCert"].ToString(),
+                            TipoPersona = r["TipoPersona_id"].ToString() == "1" ? "FISICA" : "MORAL",
                             priv = r["ValorSAP"].ToString(),
                             idMedico = r["folio"].ToString(),
                             Medico = r["nombre"].ToString(),
@@ -590,11 +641,22 @@ namespace SMStarStaff.Controllers
                             inivig = (r["InicioVigencia"].ToString().Length > 0 ? r["InicioVigencia"].ToString().Substring(0, 10) : ""),
                             finvig = (r["FinVigencia"].ToString().Length > 0 ? r["FinVigencia"].ToString().Substring(0, 10) : ""),
                             correo = r["Email"].ToString(),
-                            telefono = r["telefono"].ToString(),
-                            rfc = r["rfc"].ToString(),// db.Documento.Where(k=> k.NumRegistro == idaux && k.Catalogo_Documento_ID== 11).Select( k => k.NombreDocumento).FirstOrDefault(),
+                            telefono = r["telefono"].ToString().TrimEnd(','),
+                            rfc = r["RFCProv"].ToString(),// db.Documento.Where(k=> k.NumRegistro == idaux && k.Catalogo_Documento_ID== 11).Select( k => k.NombreDocumento).FirstOrDefault(),
                             curp = r["curp"].ToString(),//     db.Documento.Where(k => k.NumRegistro == idaux && k.Catalogo_Documento_ID == 12).Select(k => k.NombreDocumento).FirstOrDefault(),
                             fechanac = r["FechaNacimiento"].ToString(),
                         };
+
+                        try {
+                            aux.ProveedorSAP_ID = (r["ProveedorSAP_ID"] != null && r["ProveedorSAP_ID"].ToString() != "undefined") ? r["ProveedorSAP_ID"].ToString() : "";
+                            aux.CuentaAsociada = r["CuentaAsociada"].ToString();
+                        }
+                        catch (Exception) {
+                            aux.ProveedorSAP_ID = "";
+                            aux.CuentaAsociada = "";
+                        }
+
+
                         l.Add(aux);
                     }
                 }
@@ -617,7 +679,7 @@ namespace SMStarStaff.Controllers
             {
                 var name = "";
 
-                if (op == 0) { name = "Certificados de Especialidad próximos a vencer"; }
+                if (op == 0) { name = "Documentos próximos a vencer"; }
                 else if (op == 1) { name = "Médicos próximos a vencer sus permisos temporales en SAP"; }
                 else if (op == 2) { name = "Solicitudes con más de 30 días sin movimiento"; }
                 else if (op == 3) { name = "Documentos IFE o Pasaporte próximos a vencer"; }
@@ -642,7 +704,7 @@ namespace SMStarStaff.Controllers
                 var RFisica = Path.Combine(Server.MapPath(subPath), fname);
 
                 var returl = subPath.Replace("~", "..") + fname;
-                Color azulStar2 = System.Drawing.ColorTranslator.FromHtml("#B7B5B5");
+                Color azulStar2 = System.Drawing.ColorTranslator.FromHtml("#1a9cdc");
 
                 using (var target = new OfficeOpenXml.ExcelPackage(new System.IO.FileInfo(RFisica)))
                 {
@@ -679,21 +741,58 @@ namespace SMStarStaff.Controllers
                         }
                         TOTAL = TOTAL + 1;
                         count = count + 1;
-                        if (op == 0) { 
+                        if (op == 0) {
+
+                            //string Opinion = "OPINIÓN DE CUMPLIMIENTO DE OBLIGACIONES FISCALES (NO MAYOR A 1 MES)";
+                            //int OpiDays = 30;
+
+                            //string Comprobante = "COMPROBANTE DE DOMICILIO FISCAL (NO MAYOR A TRES MESES)";
+                            //int ComDays = 90;
+
+                            //string Edo = "ESTADO DE CUENTA BANCARIO, DONDE SE VISUALICE CUENTA Y CLABE (NO MAYOR A 3 MESES)";
+                            //int EdoDays = 90;
+
+                            //if (itm.ndoc.Equals(Opinion))
+                            //{
+                            //    itm.dias = (OpiDays - Convert.ToInt32(itm.dias)).ToString();
+                            //}
+
+                            //else if (itm.ndoc.Equals(Comprobante))
+                            //{
+                            //    itm.dias = (ComDays - Convert.ToInt32(itm.dias)).ToString();
+
+                            //}
+
+                            //else if (itm.ndoc.Equals(Edo))
+                            //{
+                            //    itm.dias = (EdoDays - Convert.ToInt32(itm.dias)).ToString();
+
+                            //}
+
+                            //else {
+                            //    itm.dias = (90 - Convert.ToInt32(itm.dias)).ToString();
+                            //}
+
+
+
+                            if (Convert.ToInt32(itm.dias) < 0) {
+                                itm.dias = "0";
+                            }
+
                             ws.SetValue(rw, 2, itm.hini);
-                            ws.SetValue(rw, 3, itm.hfin);
-                            ws.SetValue(rw, 4, itm.status);
-                            ws.SetValue(rw, 5, itm.priv);
-                            ws.SetValue(rw, 6, itm.idMedico);
-                            ws.SetValue(rw, 7, itm.Medico);
-                            ws.SetValue(rw, 8, itm.Especialidad);
-                            ws.SetValue(rw, 9, itm.ndoc);
-                            ws.SetValue(rw, 10, itm.inivig);
-                            ws.SetValue(rw, 11, itm.finvig);
-                            ws.SetValue(rw, 12, itm.FechaR);
-                            ws.SetValue(rw, 13, itm.FechaSap);
-                            ws.SetValue(rw, 14, itm.Crede);                            
-                            ws.SetValue(rw, 15, itm.dias);
+                            ws.SetValue(rw, 3, itm.status);
+                            ws.SetValue(rw, 4, itm.Medico);
+                            ws.SetValue(rw, 5, itm.Especialidad);
+                            ws.SetValue(rw, 6, itm.ndoc);
+                            ws.SetValue(rw, 7, itm.inivig);
+                            ws.SetValue(rw, 8, itm.dias);
+                            //ws.SetValue(rw, 9, itm.ndoc.TrimEnd(','));
+                            //ws.SetValue(rw, 10, itm.inivig);
+                            //ws.SetValue(rw, 11, itm.finvig);
+                            //ws.SetValue(rw, 12, itm.FechaR);
+                            //ws.SetValue(rw, 13, itm.FechaSap);
+                            //ws.SetValue(rw, 14, itm.Crede);                            
+                            //ws.SetValue(rw, 15, itm.dias);
                         }
                        
                         if (op == 1)
@@ -725,18 +824,24 @@ namespace SMStarStaff.Controllers
 
                         if (op == 2)
                         {
-                            ws.SetValue(rw, 2, itm.hini);
-                            ws.SetValue(rw, 3, itm.hfin);
+                            ws.SetValue(rw, 2, itm.NumCertificacion);
+                            ws.SetValue(rw, 3, itm.hini);
+                            //ws.SetValue(rw, 3, itm.hfin);
                             ws.SetValue(rw, 4, itm.status);
-                            ws.SetValue(rw, 5, itm.priv);
-                            ws.SetValue(rw, 6, itm.idMedico);
-                            ws.SetValue(rw, 7, itm.Medico);
-                            ws.SetValue(rw, 8, itm.Especialidad);
+                            //ws.SetValue(rw, 5, itm.priv);
+                            //ws.SetValue(rw, 6, itm.idMedico);
+                            ws.SetValue(rw, 5, itm.Medico);
+                            ws.SetValue(rw, 6, itm.Especialidad);
+                            ws.SetValue(rw, 7, itm.ProveedorSAP_ID);
+                            ws.SetValue(rw, 8, itm.CuentaAsociada);
                             ws.SetValue(rw, 9, itm.FechaR);
-                            ws.SetValue(rw, 10, itm.FechaSap);
-                            ws.SetValue(rw, 11, itm.Crede);
+                            //ws.SetValue(rw, 10, itm.FechaSap);
+                            //ws.SetValue(rw, 11, itm.Crede);
+                            ws.SetValue(rw, 10, itm.correo);
+                            ws.SetValue(rw, 11, itm.dias);
                             ws.SetValue(rw, 12, itm.DocPen);
-                            ws.SetValue(rw, 13, itm.dias);
+
+
                         }
 
                       
@@ -747,7 +852,7 @@ namespace SMStarStaff.Controllers
                             ws.SetValue(rw, 4, itm.status);
                             ws.SetValue(rw, 5, itm.priv);
                             ws.SetValue(rw, 6, itm.idMedico);
-                            ws.SetValue(rw, 7, itm.Medico);
+                            ws.SetValue(rw, 7, itm.Medico.TrimStart());
                             ws.SetValue(rw, 8, itm.Especialidad);
                             ws.SetValue(rw, 9, itm.FechaR);
                             ws.SetValue(rw, 10, itm.FechaSap);
@@ -758,23 +863,26 @@ namespace SMStarStaff.Controllers
                         }
                         if (op == 4)
                         {
-                            ws.SetValue(rw, 2, itm.hini);
-                            ws.SetValue(rw, 3, itm.hfin);
+                            ws.SetValue(rw, 2, itm.NumCertificacion);
+                            ws.SetValue(rw, 3, itm.hini);
                             ws.SetValue(rw, 4, itm.status);
-                            ws.SetValue(rw, 5, itm.priv);
-                            ws.SetValue(rw, 6, itm.idMedico);
-                            ws.SetValue(rw, 7, itm.Medico);
-                            ws.SetValue(rw, 8, itm.Especialidad);
+                            ws.SetValue(rw, 5, itm.Medico.TrimStart());
+                            ws.SetValue(rw, 6, itm.Especialidad);
+                            ws.SetValue(rw, 7, itm.ProveedorSAP_ID);
+                            ws.SetValue(rw, 8, itm.CuentaAsociada);
                             ws.SetValue(rw, 9, itm.FechaR);
-                            ws.SetValue(rw, 10, itm.FechaSap);
-                            ws.SetValue(rw, 11, itm.Crede);                            
-                            ws.SetValue(rw, 12, itm.DocPen);
-                            ws.SetValue(rw, 13, itm.correo);
-                            ws.SetValue(rw, 14, itm.telefono);
-                            ws.SetValue(rw, 15, itm.rfc);
-                            ws.SetValue(rw, 16, itm.curp);
-                            ws.SetValue(rw, 17, itm.fechanac.Substring(0,10));
-                            ws.SetValue(rw, 18, itm.Aseg);
+                            ws.SetValue(rw, 10, itm.correo);
+                            ws.SetValue(rw, 11, itm.telefono);                            
+                            ws.SetValue(rw, 12, itm.rfc);
+                            ws.SetValue(rw, 13, itm.TipoPersona);
+                            ws.SetValue(rw, 14, itm.DocPen);
+
+                            //ws.SetValue(rw, 6, itm.idMedico);
+                            //ws.SetValue(rw, 14, itm.telefono);
+                            //ws.SetValue(rw, 15, itm.rfc);
+                            //ws.SetValue(rw, 16, itm.curp);
+                            //ws.SetValue(rw, 17, itm.fechanac.Substring(0,10));
+                            //ws.SetValue(rw, 18, itm.Aseg);
                             //ws.SetValue(rw, 13, itm.dias);
                         }
                         rw++;
@@ -792,19 +900,40 @@ namespace SMStarStaff.Controllers
 
                     //   ws.InsertRow(rw, 1);
 
-                    if (op > 0 && op < 4)
+                    if (op > 0 && op < 4 && op !=2)
                     {
                         using (var rng = ws.Cells["A" + rw + ":N" + rw])
                         {
                             rng.Style.Fill.PatternType = ExcelFillStyle.Solid;
                             rng.Style.Fill.BackgroundColor.SetColor(azulStar2);
+                            rng.Style.Font.Color.SetColor(Color.White);
                         }
                     }
                     else if (op == 4)
                     {
-                        using (var rng = ws.Cells["A" + rw + ":R" + rw])
+                        using (var rng = ws.Cells["A" + rw + ":L" + rw])
                         {
                             rng.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                            rng.Style.Font.Color.SetColor(Color.White);
+                            rng.Style.Fill.BackgroundColor.SetColor(azulStar2);
+                        }
+                    }
+
+                    else if (op == 2)
+                    {
+                        using (var rng = ws.Cells["A" + rw + ":J" + rw])
+                        {
+                            rng.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                            rng.Style.Font.Color.SetColor(Color.White);
+                            rng.Style.Fill.BackgroundColor.SetColor(azulStar2);
+                        }
+                    }
+                    else if (op == 0)
+                    {
+                        using (var rng = ws.Cells["A" + rw + ":H" + rw])
+                        {
+                            rng.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                            rng.Style.Font.Color.SetColor(Color.White);
                             rng.Style.Fill.BackgroundColor.SetColor(azulStar2);
                         }
                     }
@@ -812,33 +941,31 @@ namespace SMStarStaff.Controllers
                         using (var rng = ws.Cells["A" + rw + ":O" + rw])
                         {
                             rng.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                            rng.Style.Font.Color.SetColor(Color.White);
                             rng.Style.Fill.BackgroundColor.SetColor(azulStar2);
                         }
                     }
                     
                     rw++;
 
-
-
-
                     //Write the headers and style them
                 
 
                     if (op == 0) {
-                        ws.Cells["B1"].Value = "Hospital dónde se hace registro";
-                        ws.Cells["C1"].Value = "Hospital dónde se terminó registro";
-                        ws.Cells["D1"].Value = "Estatus";
-                        ws.Cells["E1"].Value = "Privilegios SAP";
-                        ws.Cells["F1"].Value = "Id Medico";
-                        ws.Cells["G1"].Value = "Medico";
-                        ws.Cells["H1"].Value = "Especialidad";
-                        ws.Cells["I1"].Value = "Certificado";
-                        ws.Cells["J1"].Value = "Inicio vigencia";
-                        ws.Cells["K1"].Value = "Término vigencia";
-                        ws.Cells["L1"].Value = "Fecha Registro";
-                        ws.Cells["M1"].Value = "Fecha SAP";
-                        ws.Cells["N1"].Value = "Cred Virtual Entragada";                        
-                        ws.Cells["O1"].Value = "Días";
+                        ws.Cells["B1"].Value = "Centro de registro";
+                        ws.Cells["C1"].Value = "Estatus";
+                        ws.Cells["D1"].Value = "Proveedor";
+                        ws.Cells["E1"].Value = "Tipo de Proveedor";
+                        ws.Cells["F1"].Value = "Documento";
+                        ws.Cells["G1"].Value = "Fin Vigencia";
+                        ws.Cells["H1"].Value = "Días para vencer";
+                        //ws.Cells["I1"].Value = "Certificado";
+                        //ws.Cells["J1"].Value = "Inicio vigencia";
+                        //ws.Cells["K1"].Value = "Término vigencia";
+                        //ws.Cells["L1"].Value = "Fecha Registro";
+                        //ws.Cells["M1"].Value = "Fecha SAP";
+                        //ws.Cells["N1"].Value = "Cred Virtual Entragada";                        
+                        //ws.Cells["O1"].Value = "Días";
                     }
                     if (op == 1)
                     {
@@ -858,18 +985,26 @@ namespace SMStarStaff.Controllers
                     }
                     if (op == 2)
                     {
-                        ws.Cells["B1"].Value = "Hospital dónde se hace registro";
-                        ws.Cells["C1"].Value = "Hospital dónde se terminó registro";
+                        ws.Cells["B1"].Value = "Número de certificación";
+                        ws.Cells["C1"].Value = "Hospital dónde se hace registro";
                         ws.Cells["D1"].Value = "Estatus";
-                        ws.Cells["E1"].Value = "Privilegios SAP";
-                        ws.Cells["F1"].Value = "Id Medico";
-                        ws.Cells["G1"].Value = "Medico";
-                        ws.Cells["H1"].Value = "Especialidad";
+                        ws.Cells["E1"].Value = "Proveedor";
+                        ws.Cells["F1"].Value = "Tipo Proveedor";
+
+                        ws.Cells["G1"].Value = "Proveedor SAP ID";
+                        ws.Cells["H1"].Value = "Cuenta Asociada";
+
                         ws.Cells["I1"].Value = "Fecha Registro";
-                        ws.Cells["J1"].Value = "Fecha SAP";
-                        ws.Cells["K1"].Value = "Cred Virtual Entragada";
+                        ws.Cells["J1"].Value = "Correo";
+                        ws.Cells["K1"].Value = "Dias sin Movimiento";
                         ws.Cells["L1"].Value = "Documentos Pendientes";
-                        ws.Cells["M1"].Value = "Dias sin Movimiento";
+
+
+                        //ws.Cells["C1"].Value = "Hospital dónde se terminó registro";
+                        //ws.Cells["E1"].Value = "Privilegios SAP";
+                        //ws.Cells["F1"].Value = "Id Medico";
+                        //ws.Cells["J1"].Value = "Fecha SAP";
+                        //ws.Cells["K1"].Value = "Cred Virtual Entragada";
                     }
                     if (op == 3)
                     {
@@ -889,32 +1024,36 @@ namespace SMStarStaff.Controllers
                     }
                     if (op == 4)
                     {
-                        ws.Cells["B1"].Value = "Hospital dónde se hace registro";
-                        ws.Cells["C1"].Value = "Hospital dónde se terminó registro";
+                        ws.Cells["B1"].Value = "Número de Certificación";
+                        ws.Cells["C1"].Value = "Centro de registro";
                         ws.Cells["D1"].Value = "Estatus";
-                        ws.Cells["E1"].Value = "Privilegios SAP";
-                        ws.Cells["F1"].Value = "Id Medico";
-                        ws.Cells["G1"].Value = "Medico";
-                        ws.Cells["H1"].Value = "Especialidad";
+                        ws.Cells["E1"].Value = "Proveedor";
+                        //ws.Cells["F1"].Value = "Id Proveedor";
+                        ws.Cells["F1"].Value = "Tipo de Proveedor";
+                        ws.Cells["G1"].Value = "Proveedor SAP ID";
+                        ws.Cells["H1"].Value = "Cuenta Asociada";
+
                         ws.Cells["I1"].Value = "Fecha Registro";
-                        ws.Cells["J1"].Value = "Fecha SAP";
-                        ws.Cells["K1"].Value = "Cred Virtual Entragada";
-                        ws.Cells["L1"].Value = "Documentos Pendientes";
-                        ws.Cells["M1"].Value = "Correo";
-                        ws.Cells["N1"].Value = "Telefonos";
-                        ws.Cells["O1"].Value = "CURP";
-                        ws.Cells["P1"].Value = "RFC";
-                        ws.Cells["Q1"].Value = "Fecha de nacimiento";
-                        ws.Cells["R1"].Value = "Aseguradora";
+                        ws.Cells["J1"].Value = "Correo";
+                        ws.Cells["K1"].Value = "Teléfonos";
+                        ws.Cells["L1"].Value = "RFC";
+                        ws.Cells["M1"].Value = "Tipo Persona";
+                        ws.Cells["N1"].Value = "Documentos pendientes";
+                        ws.Column(9).Width = 200;
+                        //ws.Cells["N1"].Value = "Telefonos";
+                        //ws.Cells["O1"].Value = "CURP";
+                        //ws.Cells["P1"].Value = "RFC";
+                        //ws.Cells["Q1"].Value = "Fecha de nacimiento";
+                        //ws.Cells["R1"].Value = "Aseguradora";
                         //ws.Cells["M1"].Value = "Dias sin Movimiento";
                     }
 
 
                     ws.View.FreezePanes(2, 1);
 
-                    if (op > 0 && op < 4)
+                    if (op > 0 && op < 4 && op != 2)
                     {
-                        Color azulStar = System.Drawing.ColorTranslator.FromHtml("#B7B5B5");
+                        Color azulStar = System.Drawing.ColorTranslator.FromHtml("#1a9cdc");
                         using (var rng = ws.Cells["A1:N1"])
                         {
                             rng.Style.Font.Bold = true;
@@ -927,8 +1066,36 @@ namespace SMStarStaff.Controllers
                         }
                     }
                     else if (op == 4) {
-                        Color azulStar = System.Drawing.ColorTranslator.FromHtml("#B7B5B5");
-                        using (var rng = ws.Cells["A1:R1"])
+                        Color azulStar = System.Drawing.ColorTranslator.FromHtml("#1a9cdc");
+                        using (var rng = ws.Cells["A1:N1"])
+                        {
+                            rng.Style.Font.Bold = true;
+                            rng.Style.Font.Color.SetColor(Color.White);
+                            rng.Style.WrapText = true;
+                            rng.Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                            rng.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                            rng.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                            rng.Style.Fill.BackgroundColor.SetColor(azulStar);
+                        }
+                    }
+                    else if (op == 0)
+                    {
+                        Color azulStar = System.Drawing.ColorTranslator.FromHtml("#1a9cdc");
+                        using (var rng = ws.Cells["A1:H1"])
+                        {
+                            rng.Style.Font.Bold = true;
+                            rng.Style.Font.Color.SetColor(Color.White);
+                            rng.Style.WrapText = true;
+                            rng.Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                            rng.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                            rng.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                            rng.Style.Fill.BackgroundColor.SetColor(azulStar);
+                        }
+                    }
+                    else if (op == 2)
+                    {
+                        Color azulStar = System.Drawing.ColorTranslator.FromHtml("#1a9cdc");
+                        using (var rng = ws.Cells["A1:J1"])
                         {
                             rng.Style.Font.Bold = true;
                             rng.Style.Font.Color.SetColor(Color.White);
@@ -967,10 +1134,15 @@ namespace SMStarStaff.Controllers
 
                     //Console.WriteLine("{0:HH.mm.ss}
                     ws.Cells[1, 1, res2, 12].AutoFitColumns(30); //Autofit columns and lock and format cells...", DateTime.Now);
+                    if (op == 4)
+                    {
+                        //ws.Column(12).Width = 150;
+
+                    }
                     var ro = res2 + 1;
-                    ws.Column(1).Width = 5;
-                    ws.Column(2).Width = 20;
-                    ws.Column(12).Width = 70;
+                    //ws.Column(1).Width = 5;
+                    //ws.Column(2).Width = 20;
+                    //ws.Column(12).Width = 70;
 
                     Console.WriteLine("{0:HH.mm.ss}\tSaving...", DateTime.Now);
                     target.Compression = CompressionLevel.BestSpeed;

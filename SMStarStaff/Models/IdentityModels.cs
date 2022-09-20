@@ -12,6 +12,8 @@ namespace SMStarStaff.Models
         public string UltimoIngreso { get; set; }
         public string NombreCompleto { get; set; }
         public bool IndAct { get; set; }
+
+        public string Catalogo_Autorizacion_ID { get; set; }
         public async Task<ClaimsIdentity> GenerateUserIdentityAsync(UserManager<ApplicationUser> manager)
         {
             // Tenga en cuenta que el valor de authenticationType debe coincidir con el definido en CookieAuthenticationOptions.AuthenticationType
@@ -35,13 +37,23 @@ namespace SMStarStaff.Models
         public DbSet<Funciones> Funciones { get; set; }
         public DbSet<FuncionesXRol> FuncionesXRol { get; set; }
 
+        public DbSet<AutorizacionesXProveedor> AutorizacionesXProveedor { get; set; }
+
         public DbSet<DatosGeneralesStarStaf> DatosGeneralesStarStaf { get; set; }
 
         public DbSet<Documento> Documento { get; set; }
 
+        public DbSet<Catalogo_Autorizacion> Catalogo_Autorizacion { get; set; }
+
+        public DbSet<Catalogo_Ramos> Catalogo_Ramos { get; set; }
+
+        public DbSet<AutorizacionesXUsuario> AutorizacionesXUsuario { get; set; }
+
         public DbSet<Especialidad> Especialidad { get; set; }
 
         public DbSet<Jerarquia> Jerarquia { get; set; }
+        public DbSet<Catalogo_Actividad_Economica> Catalogo_Actividad_Economica { get; set; }
+        public DbSet<Catalogo_Dias_Credito> Catalogo_Dias_Credito { get; set; }
 
         public DbSet<Perfiles> Perfiles { get; set; }
 
@@ -52,10 +64,13 @@ namespace SMStarStaff.Models
         public DbSet<TipoPersona> TipoPersonas { get; set; }
 
         public DbSet<ConsejoEspecialidad> ConsejoEspecialidad { get; set; }
-
         public DbSet<Catalogo_Documento> Catalogo_Documento { get; set; }
-
+        public DbSet<ContratosXProveedor> ContratosXProveedor { get; set; }
+        public DbSet<AnexosXProveedor> AnexosXProveedor { get; set; }
+        public DbSet<CartasXProveedor> CartasXProveedor { get; set; }
+        public DbSet<DocumentoXActualizar> DocumentoXActualizar{ get; set; }
         public DbSet<Estado> Estado { get; set; }
+        public DbSet<Paises> Paises { get; set; }
         public DbSet<Municipio> Municipio { get; set; }
         public DbSet<PermisosHospital> PermisosHospital { get; set; }
         public DbSet<Estatus> Estatus { get; set; }
@@ -70,6 +85,10 @@ namespace SMStarStaff.Models
         public DbSet<MensajesCorreos> MensajesCorreos { get; set; }
         public DbSet<Configuracion> Configuracion { get; set; }
         public DbSet<ConfigAlarmas> ConfigAlarmas { get; set; }
+        public DbSet<Banco> Banco { get; set; }
+        public DbSet<ActividadEconomica> ActividadEconomica { get; set; }
+        public DbSet<EstructuraAccionaria> EstructuraAccionaria { get; set; }
+        public DbSet<ClientesProveedor> ClientesProveedor { get; set; }
         public static ApplicationDbContext Create()
         {
 

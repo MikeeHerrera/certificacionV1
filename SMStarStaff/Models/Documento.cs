@@ -55,5 +55,9 @@ namespace SMStarStaff.Models
         public Nullable<DateTime> FechaVerifica { get; set; }
         public string NombreOriginalVerifica { get; set; }
         public int ifePass { get; set; }
+
+        public string Observaciones { get; set; }
+
+        public bool Validacion { get; set; }
     }
 }

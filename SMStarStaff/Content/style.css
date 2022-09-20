@@ -5732,7 +5732,7 @@ button.close {
 .modal-title {
     margin-bottom: 0;
     line-height: 1.5;
-    color: #8b752e !important;
+    color: white !important;
 }
 
 .modal-body {
@@ -12395,7 +12395,7 @@ canvas {
             width: 1.09375rem;
             margin: 0 0.5rem 0 0;
             font-size: 0.875rem;
-            color: #dadada;
+            color: #1a9cdc;
             text-align: center;
         }
 
@@ -12415,7 +12415,7 @@ canvas {
 
         .sidebar .nav-link:hover {
             color: #fff;
-            background: #696A6C;
+            background: #898A8C;
         }
 
             .sidebar .nav-link:hover .nav-icon {
@@ -15091,11 +15091,15 @@ body {
 
 .select2-selection {
     border-radius: 0px !important;
+    width:92%;
 }
 
+.select2-container {
+    
+}
 .modal-header {
     /*background-color: #e0dede !important;*/
-    background-color: #d2c5a8 !important;
+    background-color: #32658F !important;
 }
 
 .modal-content {
@@ -15111,8 +15115,8 @@ body {
     border-color: #00a4bf;
 }
 .btn-primary {
-    background-color: #0097b6 !important;
-    border-color: #0097b6 !important;
+    background-color: #32568F !important;
+    border-color: #32568F !important;
 }
 .btn-success {
     background-color: #009482 !important;
@@ -15140,3 +15144,61 @@ body {
     color: #dc3545;
 }
 /*# sourceMappingURL=style.css.map */
+table.dataTable thead > tr > th.sorting_asc, th.sorting_disabled, table.dataTable thead > tr > th.sorting_desc, table.dataTable thead > tr > th.sorting, table.dataTable thead > tr > td.sorting_asc, table.dataTable thead > tr > td.sorting_desc, table.dataTable thead > tr > td.sorting {
+    background-color: #1a9cdc;
+    color: white;
+}
+
+.dtrg-group {
+    background-color: #1a9cdc!important;
+    color: white;
+}
+
+.text-overflow-dynamic-container {
+    position: relative;
+    max-width: 100%;
+    padding: 0 !important;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: flex;
+    vertical-align: text-bottom !important;
+}
+
+.text-overflow-dynamic-ellipsis {
+    position: absolute;
+    white-space: nowrap;
+    overflow-y: visible;
+    overflow-x: hidden;
+    text-overflow: ellipsis;
+    -ms-text-overflow: ellipsis;
+    -o-text-overflow: ellipsis;
+    max-width: 100%;
+    min-width: 0;
+    width: 100%;
+    top: 0;
+    left: 0;
+}
+
+    .text-overflow-dynamic-container:after, .text-overflow-dynamic-ellipsis:after {
+        content: '-';
+        display: inline;
+        visibility: hidden;
+        width: 0;
+    }
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    color: white !important;
+    border: 0px solid #111 !important;
+    background-color: #585858;
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #585858), color-stop(100%, #111));
+    background: -webkit-linear-gradient(top, #585858 0%, #111 100%);
+    background: -moz-linear-gradient(top, #585858 0%, #111 100%);
+    background: -ms-linear-gradient(top, #585858 0%, #111 100%);
+    background: -o-linear-gradient(top, #585858 0%, #111 100%);
+    background: linear-gradient(to bottom, #ffffff 0%, #e1e1e1 100%)!important;
+}
+
+.page-link:hover {
+    background-color:transparent!important;
+}
+
