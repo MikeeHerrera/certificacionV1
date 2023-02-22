@@ -1,0 +1,979 @@
+﻿
+
+<style>
+
+    input[type=date]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        display: none;
+    }
+
+    .kv-file-remove {
+        visibility: hidden;
+    }
+
+    .Labelcabecero {
+        color: #999999;
+        /*font-weight: 700;*/
+    }
+
+    .LabelStatus {
+        color: black !important;
+        /*font-size: 14px;*/
+        /*font-weight: 700*/
+    }
+
+    .DivSec {
+        background-color: #ebe9e9;
+    }
+
+    .margencen {
+        padding: 0px;
+        margin-top: 3px;
+        margin-bottom: 3px;
+    }
+
+    .LabelBlack {
+        color: #4b4e53;
+        /*font-weight: 700;*/
+    }
+
+    .colorBtnsResp {
+        background-color: orange;
+        border-radius: 20px;
+        color: white;
+        /*width: 20px;
+        height:20px;*/
+        font-size: 8px;
+    }
+
+    .colorBtnsRespSuc {
+        background-color: green;
+        border-radius: 20px;
+        color: white;
+        /*width: 20px;
+        height:20px;*/
+        font-size: 8px;
+    }
+
+    .file-drop-zone {
+        height: 45vh !important;
+        overflow: auto;
+    }
+
+    .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+        color: white !important;
+        background: #889bbd;
+        background-color: #889bbd !important;
+    }
+
+    .nav-rpsif .nav-link.active, .nav-rpsif .show > .nav-link {
+        color: white !important;
+        background: #889bbd;
+        background-color: #889bbd !important;
+    }
+
+    .nav-link {
+        padding: 0.5rem 0.5rem;
+    }
+
+        .nav-link.active, .nav-rpsif .show > .nav-link {
+            color: white !important;
+            background: #6680ab;
+            background-color: #6680ab !important;
+        }
+
+    a:hover, a {
+        color: #4b4e53;
+    }
+
+    input[type=number] {
+        border-radius: 50px;
+    }
+
+    .dataTables_scrollHeadInner {
+        width: 100% !important;
+    }
+
+    div.dataTables_scrollHead table.dataTable {
+        width: 100% !important;
+    }
+
+    input[type=date]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        display: none;
+    }
+
+
+    .kv-file-remove {
+        visibility: hidden;
+    }
+
+    .Labelcabecero {
+        color: #999999;
+        /*font-weight: 700;*/
+    }
+
+    .LabelStatus {
+        color: white;
+        /*font-size: 14px;*/
+        /*font-weight: 700*/
+    }
+
+    .DivSec {
+        background-color: #ebe9e9;
+    }
+
+    .LabelBlack {
+        color: #4b4e53;
+        /*font-weight: 700;*/
+    }
+
+    .colorBtnsResp {
+        background-color: orange;
+        border-radius: 20px;
+        color: white;
+        /*width: 20px;
+        height:20px;*/
+        font-size: 8px;
+    }
+
+    .colorBtnsRespSuc {
+        background-color: green;
+        border-radius: 20px;
+        color: white;
+        /*width: 20px;
+        height:20px;*/
+        font-size: 8px;
+    }
+
+    .file-drop-zone {
+        height: 45vh !important;
+        overflow: auto;
+    }
+
+    .control-label {
+        font-family: HelveticaNeue !important;
+    }
+
+    .align-left {
+        display: flex !important;
+        justify-content: flex-start !important;
+        align-items: flex-end !important;
+    }
+
+    .align-right {
+        display: flex !important;
+        justify-content: flex-end !important;
+        align-items: flex-end !important;
+    }
+
+    .label-left {
+        justify-content: flex-start !important;
+    }
+
+    .bold {
+        font-weight: bold;
+    }
+
+    /*.row {
+        align-items: flex-end !important;
+    }*/
+
+
+    .form-control {
+        height: 28px !important;
+        width: 100% !important;
+    }
+
+    .md-textarea {
+        height: 60px !important;
+    }
+
+    div.dataTables_wrapper div.dataTables_length select {
+        width: 100px !important;
+    }
+
+    div.dataTables_wrapper div.dataTables_filter input {
+        width: 100px !important;
+    }
+
+    #ModalCIe .modal-body {
+        max-height: 90vh !important;
+    }
+
+    #ModalCIE .modal-content {
+        height: 610px !important;
+    }
+
+    .file-drop-zone {
+        height: 45vh !important;
+        overflow: auto;
+    }
+
+    .kv-file-remove {
+        visibility: hidden;
+    }
+
+    .card {
+        -webkit-box-shadow: none !important;
+        box-shadow: none !important;
+        border: 0;
+        border: none !important;
+    }
+
+    .dataTables_scrollHeadInner {
+        width: 100% !important;
+    }
+
+    .table-striped {
+        width: 100% !important;
+    }
+
+    div.dataTables_wrapper div.dataTables_filter label {
+        justify-content: flex-end !important;
+    }
+
+    div.dataTables_wrapper div.dataTables_length label {
+        justify-content: flex-start !important;
+    }
+
+    .bootstrap-switch {
+        width: 68px !important;
+    }
+
+        .bootstrap-switch .bootstrap-switch-container {
+            width: 99px !important;
+        }
+
+    .form-inline .form-control {
+        width: 100px;
+    }
+
+    .sw {
+        width: 100px;
+        position: absolute;
+        z-index: 3;
+        top: 50px;
+        right: 10px;
+    }
+
+    .imp {
+        float: right;
+        margin-top: 5px;
+        margin-right: 10px;
+    }
+
+    .imp2 {
+        position: absolute;
+        z-index: 3;
+        top: 73px;
+        right: 77px;
+    }
+
+    .bordeS {
+        border: 2px solid grey;
+    }
+
+    .clum-center {
+    }
+
+    .modal-header {
+        background-color: #32658F !important;
+    }
+
+    .modal-title {
+        color: white !important;
+    }
+
+    .close {
+        color: white !important;
+    }
+
+    .modal-content {
+        border: 0px !important;
+    }
+</style>
+
+<div id="PanelPrimary">
+    <div class="form-group">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div id="accordion">
+                        <div class="card" style="margin-bottom:0.5rem;">
+                            <div class="card-header" style="text-align:center;">
+                                <div style="float:right;">
+                                    <button type="button" id="collapse" style=" color: white!important;height: 26px;padding:2px;margin-left:10px;background-color: #346094;" class="btn btn-starmedica" data-toggle="collapse" data-target="#collapseOne">
+                                        <i class="nav-icon fas fa-filter"></i> Filtros
+                                    </button>
+                                </div>
+
+                                @*<div style="float:right;padding-right:10px;"><button type="button" style=" color: white!important;height: 26px;padding:2px;margin-left:10px;background-color: #A2A3A4;"  class="btn btn-starmedica" onclick=" AbrirVista('/Consulta/IndexP');"><i class= "nav-icon fas fa-arrow-left"></i> Atrás</button></div>*@
+
+                                <div style=" "><h3 style="font-size:20px">Documentos Proximos a Vencer</h3></div>
+
+                            </div>
+
+                            <div id="collapseOne" class="collapse show" data-parent="#accordion" style="border: 1px solid #A2A3A4;padding-bottom: 10px;  margin-top: 2px;">
+                                <div class="card-body">
+                                    <div class="row" style="padding-top:10px">
+                                        <div class="col-12 row">
+                                            <div class="col-12" style="padding-top:10px;">
+                                                <div class="row">
+                                                    <div class="col-1">Núm. Solicitud</div>
+                                                    <div class="col-2">Nombre</div>
+                                                    <div class="col-2">Centro donde se hace el Registro</div>
+                                                    <div class="col-2">Estatus</div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12">
+                                                <div class="row">
+                                                    <div class="col-1">
+                                                        <input class="form-control" id="folio" />
+                                                    </div>
+                                                    <div class="col-2">
+                                                        <input class="form-control" id="nombre" type="text" />
+                                                    </div>
+                                                    <div class="col-2">
+                                                        <select class="selectpicker form-control " id="idHospital" style="width:100%">
+                                                            @if (ViewBag.UniMed.Count > 1)
+                                                            {
+                                                                <option value="0" selected id="admin" onclick="todas();">Unidades médicas</option>
+                                                                foreach (var str in ViewBag.UniMed)
+                                                                {
+                                                                    <option onclick="varias();" value="@str.Id_UnidadMed">@str.NombreUnidad</option>
+                                                                }
+                                                            }
+                                                            else
+                                                            {
+
+                                                                foreach (var str in ViewBag.UniMed)
+                                                                {
+                                                                    <option onclick="varias();" selected value="@str.Id_UnidadMed">@str.NombreUnidad</option>
+                                                                }
+                                                            }
+                                                        </select>
+                                                    </div>
+
+
+                                                    <div class="col-2">
+                                                        <select class="form-control selectpicker" id="status" style="width:100%">
+                                                            <option selected value="0" id="">Todos</option>
+                                                            <option value="1" id="">Vencidos</option>
+                                                            <option value="2" id="">Por Vencer</option>
+                                                        </select>
+                                                    </div>
+
+                                                    <div class="col-1" style="text-align:center">
+                                                        <div title="Buscar" style="padding-right:15px; cursor:pointer;float:left" id="filtrar" class="col-1" onclick="filtrarF()"><i style="margin-left:90%" class="fas fa-search fa-2x"></i></div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12">
+                                                <div class="row">
+                                                    <div hidden class="col-2">
+                                                        <select class="selectpicker form-control " id="idHospitalT" style="width:100%" multiple="multiple">
+                                                            @if (ViewBag.UniMed.Count > 1)
+                                                            {
+                                                                <option value="0" id="admin2" onclick="">Unidades médicas</option>
+                                                                foreach (var str in ViewBag.UniMed)
+                                                                {
+                                                                    <option onclick="" value="@str.Id_UnidadMed">@str.NombreUnidad</option>
+                                                                }
+                                                            }
+                                                            else
+                                                            {
+
+                                                                foreach (var str in ViewBag.UniMed)
+                                                                {
+                                                                    <option onclick="" selected value="@str.Id_UnidadMed">@str.NombreUnidad</option>
+                                                                }
+                                                            }
+                                                        </select>
+                                                    </div>
+
+
+
+
+                                                    <div hidden class="col-1">
+                                                        <button class="btn btn-primary" onclick="reprrEx()" tabindex="0" aria-controls="" type="button" title="Exportar a excel" style="background-color: #32568F !important;"><span><i class="nav-icon fas fa-file-excel"></i> Excel</span></button>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-12" style="overflow:auto;">
+                            <table class="table table-hover table-striped" id="SolicitudesTable">
+                                <thead class="LTT12B">
+                                    <tr>
+                                        <th>Estatus</th>
+                                        <th>Núm. Solicitud</th>
+                                        <th>RFC</th>
+                                        <th>Tipo de persona</th>
+                                        <th>Proveedor</th>
+                                        <th>Tipo de proveedor</th>
+                                        <th>Documento</th>
+                                        <th>Fecha Vencimiento</th>
+                                        <th>Funciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="LBT12"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="mdlElimina">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"> <label id="RemTitle">Eliminar solicitud</label> </h5>
+                <input hidden id="NoElimina" />
+            </div>
+            <div class="modal-body">
+                Ya no será posible recuperar la información capturada,ni los documentos cargados al expediente de este proveedor.
+                <br />
+                ¿Está completamente seguro que quiere continuar con la baja?
+                <br />
+                <label style="color:#ea4949"> NOTA: SE ELIMNARAN PERMANENTEMENTE DATOS, ARCHIVOS Y BITÁCORA.</label>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" id="BtnBaja">Continuar</button>
+                <button type="button" class="btn btn-link" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="mdlEnviar">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"> <label id="RemTitle">Enviar enlace a cliente</label> </h5>
+                <input hidden id="EnviarID" />
+            </div>
+            <div class="modal-body">
+                Al prsionar el botón de Enviar se mandará un enlace a la página de registro al correo electrónico del cliente.
+                <br /><br />
+                ¿Está seguro que quiere enviar el correo?
+                <br />
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="BtnEnviar">Enviar</button>
+                <button type="button" class="btn btn-link" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="mdlDoc">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="max-width:700px !important">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"> <label id="RemTitle">Documentos faltantes</label> </h5>
+
+            </div>
+            <div class="modal-body">
+                <div class="row" style="padding:10px; height:100%">
+                    <div class="col-6" style="overflow:auto;">
+                        <div style="text-align:center"><button class="btn btn-starmedica-success btn-sm" style="background-color:white !important"><i class="fas fa-check-circle fa-3x"></i></button></div>
+                        <table class="table table-hover table-striped" id="tableDocEnt">
+                            <thead class="LTT12B">
+                                <tr>
+                                    <th>Documentos Completos</th>
+                                </tr>
+                            </thead>
+                            <tbody class="LBT12"></tbody>
+                        </table>
+                    </div>
+                    <div class="col-6">
+                        <div style="text-align:center"><button class="btn btn-starmedica-danger btn-sm" style="background-color:white"><i class="fas fa-times-circle fa-3x"></i></button></div>
+                        <table class="table table-hover table-striped" id="tableDocFal">
+                            <thead class="LTT12B">
+                                <tr>
+                                    <th>Documentos faltantes</th>
+                                </tr>
+                            </thead>
+                            <tbody class="LBT12"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-link" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="mdlNew">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="max-width:700px !important">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"> <label id="RemTitle">Registro de nuevas solicitudes</label> </h5>
+
+            </div>
+            <div class="modal-body">
+                <div class="row" style="padding:10px; height:100%">
+                    <div class="col-12" style="overflow:auto;">
+                        <div class="row" style="border-bottom: 2px solid #ACADAE; padding-top: 10px;  margin-top: 2px;">
+                            <div class="col-8" style="padding-left:0;">
+                                <h5> Registro de nuevos Proveedores</h5>
+                            </div>
+
+                        </div>
+                        <div class="row" style="  margin-top: 10px; margin-bottom:10px;">
+                            <div class="col-9" style="padding-left:0;"></div>
+                            <div class="col-3" style="padding-left:0;">
+                                <button class="btn btn-primary" type="button" title="Nuevo Registro" onclick="ConsultaRegistro(0)" data-dismiss="modal" style="height:26px;padding:2px"><i class="fas fa-address-card "></i> Registro de nuevo proveedor</button>
+                            </div>
+                        </div>
+                        <div hidden style="   padding-top: 30px;">
+                            <div class="row">
+
+                                <div class="col-12" style="padding-left:0;">
+                                    <h5>Modificaciones a proveedores credencializados</h5>
+                                </div>
+                            </div>
+                            <div style="border-top: 2px solid #ACADAE;padding-top:10px;" class="row">
+                                <div class="col-3" style="padding-left:0px">Buscar por</div>
+                                <div class="col-4" style="padding-left:0px">
+                                    <input type="text" id="idMedC" placeholder="Nombre Proveedor" style="width:100%" />
+                                </div>
+                                <div class="col-4" style="padding-left:0;">
+                                    <input type="text" id="idMed1" placeholder="ID Proveedor" style="width:100%" />
+
+                                </div>
+                                <div class="col-1">
+                                    <div class="" id="buscaMeDC" onclick="llenaTablaC();" style="padding-right:15px;cursor:pointer;">
+                                        <i class="fas fa-search "></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <table hi class="table table-hover table-striped" id="tableMedCre">
+                                <thead class="LTT12B">
+                                    <tr>
+                                        <th>ID Proveedoraa</th>
+                                        <th>Nombre Proveedor</th>
+                                        <th>Seleccionar</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="LBT12"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-link" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    history.pushState('', '', '/DocumentosProximosAVencer/Index');
+    $("select").select2();
+    var Solicitud_ID;
+    var datos;
+    var limite = 200;
+    var actual = 0;
+    var dini = new Date();
+    var filtrar = 0;
+    var auxC = "";
+    var auxC2 = "";
+    var Notificaciones = {};
+
+    var Col = [{ "targets": [0, 1, 2, 4], "width": "10%" }, { "targets": [0,1,2,3,4,5,6,7,8], "searchable": true, "width": "6%" }];
+    var SolicitudesTable = DatatableInitialize("#SolicitudesTable", Col, "50vh");
+
+    function LimpiarCampos() {
+        $("#tpers").val("1")
+        $("#Vnumreg").val("")
+        $("#tpers").trigger("change");
+
+        $("#fnombre").val("")
+        $("#apa").val("")
+        $("#ama").val("")
+
+        $("#rsoci").val("")
+        $("#ncomer").val("")
+
+        $("#rfc").val("")
+        $("#email").val("")
+    }
+
+    if ("@Session["Fnombre"].ToString()" != "") {
+        $("#nombre").val("@Session["Fnombre"].ToString()");
+        filtrar = 1;
+    }
+
+    if ("@Session["folio"].ToString()" !="") {
+        $("#folio").val("@Session["folio"].ToString()");
+        filtrar = 1;
+    }
+    if ("@Session["Fhospital"].ToString()" !="") {
+        $("#idHospital").val("@Session["Fhospital"].ToString()").trigger('change');
+        filtrar = 1;
+    }
+    if ("@Session["FhospitalT"].ToString()" !="") {
+        $("#idHospitalT").val("@Session["FhospitalT"].ToString()").trigger('change');
+        filtrar = 1;
+    }
+    if ("@Session["Fpermisos"].ToString()" !="") {
+        $("#jerarquia").val("@Session["Fpermisos"].ToString()");
+        filtrar = 1;
+    }
+
+    if ("@Session["FnoIni"].ToString()" != "") {
+        $("#numRegistroIni").val("@Session["FnoIni"].ToString()");
+        filtrar = 1;
+    }
+
+    if ("@Session["FnoIni"].ToString()" != "") {
+        $("#numRegistroFin").val("@Session["FnoFin"].ToString()");
+        filtrar = 1;
+    }
+    if ("@Session["FfIni"].ToString()"!= "") {
+         $("#fechaIni").val("@Session["FfIni"].ToString()");
+         filtrar = 1;
+    }
+
+    if ("@Session["FfFni"].ToString()" != "") {
+        $("#fechaFin").val("@Session["FfFni"].ToString()");
+        filtrar = 1;
+    }
+    if ("@Session["Forden"].ToString()" != "") {
+        $("#orden").val("@Session["Forden"].ToString()").trigger('change');
+        filtrar = 1;
+    }
+    if ("@Session["status"].ToString()" != "") {
+        $("#status").val("@Session["status"].ToString()").trigger('change');
+        filtrar = 1;
+    }
+
+    if (filtrar == 1) {
+        filtrarF();
+    }
+    else {
+        $("#orden").val(2);
+        filtrarF();
+    }
+
+    function filtrarF() {
+           
+        var data = {
+            "nombre": $("#nombre").val(),
+            "hospital": $("#idHospital").val(),
+            "folio": $("#folio").val(),
+            "estatus": $("#status").val(),
+            };
+        AjaxGenerico(0, '/DocumentosProximosAVencer/Consulta', data);
+
+    }
+
+    $("#filtrar").on("click", function () {
+        auxC2 = "";
+        filtrarF();
+    })
+
+    function todas() {
+        var arr = $('select.idHospital').map(function () {
+            return this.value
+        }).get()
+        alert(arr);
+    }
+    function varias() {
+        $("#idHospital").attr('selectedIndex', '0').find("option:selected").removeAttr("selected");
+    }
+    var todas = 1;
+    $("#idHospital").on("change", function () {
+
+        var arr = []
+        $("#idHospital option:selected").each(function () {
+            arr.push($(this).val());
+        });
+        //alert(arr);
+        if (todas == 1) {
+            if (arr.length > 1) {
+                todas = 0;
+                $("#idHospital").attr('selectedIndex', '0').find("option:selected").removeAttr("selected");
+                $("#idHospital").trigger('click');
+            }
+        } else {
+            if (arr.find(element => element == 0)) {
+                todas = 1;
+                $("#idHospital option:selected").each(function () {
+                    if ($(this).val() != '0') {
+                        $("#idHospital").attr('selectedIndex', $(this).val()).find("option:selected").removeAttr("selected");
+                    }
+                });
+            }
+        }
+
+    });
+
+    function OpenMailModal(id) {
+        $("#EnviarID").val(id);
+        $("#mdlEnviar").modal("show");
+    }
+
+    function ColorST(st) {
+        var color
+        switch (st) {
+            case 1:
+                color = "rgb(130, 175, 220)";
+                break;
+            case 2:
+                color = "rgb(198, 239, 206)";
+                break;
+            case 3:
+                color = "rgb(255, 199 ,206)";
+                break;
+            case 4:
+                color = "rgb(255 , 235 , 156)";
+                break;
+            case 5:
+                color = "rgb(237 , 237 , 237)";
+                break;
+            case 6:
+                color = "rgb(180 , 198 , 231)";
+                break;
+            case 7:
+                color = "rgb(192 , 0 , 0)";
+                break;
+            case 8:
+                color = "rgb(237 , 237 , 237)";
+                break;
+             case 9:
+                color = "rgb(165 , 165 , 165)";
+                break;
+            case 10:
+                color = "rgb(237, 125, 49)";
+                break;
+             case 11:
+                color = "rgb(180 , 198 , 231)";
+                break;
+             case 12:
+                color = "rgb(192 , 0 , 0)";
+                break;
+        }
+
+        return color;
+
+    }
+
+    function ConsultaRegistro(r) {
+        $("#mdlNew").modal("hide");
+        setTimeout(function () {
+            localStorage.setItem("ruta", 2);
+            localStorage.setItem("_regId", r);
+            localStorage.setItem("_mod", 0);
+            AbrirVista('/Alta/IndexP')
+        },
+            500
+        )
+
+        //var data = {
+        //    "id": r,
+
+        //};
+        //AjaxGenerico(1, '/ListGeneral/ConsultaRegistro', data);
+
+    }
+
+    function reprrEx() {
+        if ($("#numRegistroIni").val() != "" && $("#numRegistroFin").val() != "") {
+            if ($("#numRegistroIni").val() > $("#numRegistroFin").val()) {
+                MNotif("El registro incial no puede ser mayor al final.", "alert")
+                return false;
+            }
+        }
+
+        var d1 = new Date($("#fechaIni").val());
+        var d2 = new Date($("#fechaFin").val());
+        if (d1 > d2) {
+            MNotif("La fecha incial no puede ser mayor a la final.", "alert")
+            return false;
+        }
+        if ($("#idHospital").val() == "") {
+            $("#idHospital").val(0);
+            $("#idHospital").trigger('change');
+        }
+        if ($("#idHospital").val() == "") {
+            MNotif("Seleccione una unidad medica.", "alert")
+            return false;
+        }
+        var arr = []
+        $("#idHospital option:selected").each(function () {
+            arr.push($(this).val());
+        });
+        var arrc = [];
+        $("#c1 option:selected").each(function () {
+            arrc.push("'" + $(this).val() + "'");
+        });
+
+        var arrT = []
+        $("#idHospitalT option:selected").each(function () {
+            arrT.push($(this).val());
+        });
+
+        var conv = "";
+        var aux = 0;
+        TablaConvenio.rows().eq(0).each(function (index) {
+            var row = TablaConvenio.row(index);
+
+            var data = row.data();
+            if (aux > 0)
+                conv += ","
+            conv += " '" + data[0] + "' ";
+            aux++;
+        });
+        var envio = arrc.toString();
+        if (auxC2 != "")
+            envio = auxC2;
+
+        var data = {
+            "nombre": $("#nombre").val(),
+            "hospital": arr.toString(),// $("#idHospital").val(),
+            "folio": $("#folio").val(),
+            "idmedico": $("#numRegistroIni").val(),//IDMEDICO
+            "titulos": $("#numRegistroFin").val(),//TITULOS
+            "FechaIni": $("#fechaIni").val(),
+            "FechaFin": $("#fechaFin").val(),
+            "orden": $("#orden").val(),
+            "status": $("#status").val(),
+            "conv": conv,
+            "c1": envio,
+            "hospitalT": arrT.toString(),
+            "permisos": $("#jerarquia").val()
+        };
+
+        AjaxGenerico(-1, '/ListGeneral/generaXcel', data);
+    }
+
+    function RespuestaAjax(Id, data) {
+        try {
+            switch (Id) {
+
+                case 0:
+
+                    if (data.r == 1) {
+                        SolicitudesTable.clear().draw();
+                        Notificaciones = data.Notificaciones;
+
+                        for (let i = 0; i < Notificaciones.length; i++) {
+
+                            let row = [
+                                (Notificaciones[i].vencido) ? "Vencido" : "Por Vencer",
+                                Notificaciones[i].Folio,
+                                Notificaciones[i].RFC,
+                                Notificaciones[i].tipo,
+                                Notificaciones[i].nombreProveedor,
+                                TemplateTipoProvedor(Notificaciones[i].TipoProveedor),
+                                Notificaciones[i].Documento,
+                                ConvEFDate(Notificaciones[i].FechaVigecia, "dd / MM / yyyy"),
+                                templateAcciones(Notificaciones[i].Correo, Notificaciones[i].Documento)
+                            ];
+                            SolicitudesTable.row.add(row);
+                        }
+                        SolicitudesTable.draw();
+                    }
+
+                    else {
+                        MNotif("Ocurrió un error:" + data.error, "error");
+                    }
+
+                    break;
+                case 1:
+                    if (data.r == 1) {
+                        if (data.Error == "Correcto") {
+                            MNotif("Correo enviado con éxito", "success");
+                        }
+                        else {
+                            MNotif("Ocurrió un error:" + data.Error, "error");
+                        }
+                    }
+                    else {
+                        MNotif("Ocurrió un error:" + data.Error, "error");
+                    }
+                    break;
+                default:
+
+                    break;
+
+            }
+        } catch (err) {
+            $("#DivLoader").hide(); MNotif("Ocurrió un error al recibir la respuesta del servidor, f:" + Id, "error")
+            console.log(err);
+        }
+        $("#DivLoader").hide();
+    }
+
+    function TemplateTipoProvedor(TipoProveedor) {
+        let div = "";
+        div = `
+            <span class="text-overflow-dynamic-container">
+                <span class="text-overflow-dynamic-ellipsis" title="`+ TipoProveedor+ `">
+                    `+ TipoProveedor + `
+                </span>
+            </span>
+        `;
+
+        return div;
+    }
+
+    function templateAcciones(correo, nombreDocumento) {
+        let div = `
+            <div class="text-center">
+                <button type="button" class="btn btn-info" onclick="EnviarCorreo('`+ correo +`', '`+nombreDocumento+`')">
+                    <i class="fas fa-envelope"></i>
+                </button>
+            </div>
+
+        `;
+        return div;
+    }
+
+    function EnviarCorreo(correo) {
+        if (correo != "S/N") {
+            if (confirm("¿Desea solicitar el documento?")) {
+
+                let documentos = Notificaciones.filter(obj => {
+                    return obj.Correo === correo
+                });
+
+
+                let data = {
+                    Documentos: documentos
+                };
+
+                AjaxGenerico(1, "/DocumentosProximosAVencer/SolicitarActualizacion", data);
+            }
+        }
+        else {
+            MNotif("El proveedor no tiene correo en la DB", "error");
+        }
+    }
+
+</script>

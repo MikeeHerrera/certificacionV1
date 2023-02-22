@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DiscoveryClientResultsFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Results>
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.ContractReference" url="http://qas-ecc.starmed.com.mx:8002/sap/bc/srt/wsdl/flv_10002A111AD1/srvc_url/sap/bc/srt/rfc/sap/zfi_ws_crear_proveedor/500/zfi_ws_crear_proveedor/zfi_ws_crear_proveedor?sap-client=500" filename="zfi_ws_crear_proveedor.wsdl" />
+  </Results>
+</DiscoveryClientResultsFile>

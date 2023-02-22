@@ -1,0 +1,2164 @@
+﻿
+
+<style>
+
+    input[type=date]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        display: none;
+    }
+
+
+
+    .kv-file-remove {
+        visibility: hidden;
+    }
+
+    .Labelcabecero {
+        color: #999999;
+        /*font-weight: 700;*/
+    }
+
+    .LabelStatus {
+        color: black !important;
+        /*font-size: 14px;*/
+        /*font-weight: 700*/
+    }
+
+    .DivSec {
+        background-color: #ebe9e9;
+    }
+
+    .margencen {
+        padding: 0px;
+        margin-top: 3px;
+        margin-bottom: 3px;
+    }
+
+    .LabelBlack {
+        color: #4b4e53;
+        /*font-weight: 700;*/
+    }
+
+    .colorBtnsResp {
+        background-color: orange;
+        border-radius: 20px;
+        color: white;
+        /*width: 20px;
+        height:20px;*/
+        font-size: 8px;
+    }
+
+    .colorBtnsRespSuc {
+        background-color: green;
+        border-radius: 20px;
+        color: white;
+        /*width: 20px;
+        height:20px;*/
+        font-size: 8px;
+    }
+
+    .file-drop-zone {
+        height: 45vh !important;
+        overflow: auto;
+    }
+
+    .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+        color: white !important;
+        background: #889bbd;
+        background-color: #889bbd !important;
+    }
+
+    .nav-rpsif .nav-link.active, .nav-rpsif .show > .nav-link {
+        color: white !important;
+        background: #889bbd;
+        background-color: #889bbd !important;
+    }
+
+    .nav-link {
+        padding: 0.5rem 0.5rem;
+    }
+
+        .nav-link.active, .nav-rpsif .show > .nav-link {
+            color: white !important;
+            background: #6680ab;
+            background-color: #6680ab !important;
+        }
+
+    a:hover, a {
+        color: #4b4e53;
+    }
+
+    input[type=number] {
+        border-radius: 50px;
+    }
+
+    .dataTables_scrollHeadInner {
+        width: 100% !important;
+    }
+
+    div.dataTables_scrollHead table.dataTable {
+        width: 100% !important;
+    }
+
+    input[type=date]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        display: none;
+    }
+
+
+    .kv-file-remove {
+        visibility: hidden;
+    }
+
+    .Labelcabecero {
+        color: #999999;
+        /*font-weight: 700;*/
+    }
+
+    .LabelStatus {
+        color: white;
+        /*font-size: 14px;*/
+        /*font-weight: 700*/
+    }
+
+    .DivSec {
+        background-color: #ebe9e9;
+    }
+
+    .LabelBlack {
+        color: #4b4e53;
+        /*font-weight: 700;*/
+    }
+
+    .colorBtnsResp {
+        background-color: orange;
+        border-radius: 20px;
+        color: white;
+        /*width: 20px;
+        height:20px;*/
+        font-size: 8px;
+    }
+
+    .colorBtnsRespSuc {
+        background-color: green;
+        border-radius: 20px;
+        color: white;
+        /*width: 20px;
+        height:20px;*/
+        font-size: 8px;
+    }
+
+    .file-drop-zone {
+        height: 45vh !important;
+        overflow: auto;
+    }
+
+    .control-label {
+        font-family: HelveticaNeue !important;
+    }
+
+    .align-left {
+        display: flex !important;
+        justify-content: flex-start !important;
+        align-items: flex-end !important;
+    }
+
+    .align-right {
+        display: flex !important;
+        justify-content: flex-end !important;
+        align-items: flex-end !important;
+    }
+
+    .label-left {
+        justify-content: flex-start !important;
+    }
+
+    .bold {
+        font-weight: bold;
+    }
+
+    /*.row {
+        align-items: flex-end !important;
+    }*/
+
+
+    .form-control {
+        height: 28px !important;
+        width: 100% !important;
+    }
+
+    .md-textarea {
+        height: 60px !important;
+    }
+
+    div.dataTables_wrapper div.dataTables_length select {
+        width: 100px !important;
+    }
+
+    div.dataTables_wrapper div.dataTables_filter input {
+        width: 100px !important;
+    }
+
+    #ModalCIe .modal-body {
+        max-height: 90vh !important;
+    }
+
+    #ModalCIE .modal-content {
+        height: 610px !important;
+    }
+
+    .file-drop-zone {
+        height: 45vh !important;
+        overflow: auto;
+    }
+
+    .kv-file-remove {
+        visibility: hidden;
+    }
+
+    .card {
+        -webkit-box-shadow: none !important;
+        box-shadow: none !important;
+        border: 0;
+        border: none !important;
+    }
+
+    .dataTables_scrollHeadInner {
+        width: 100% !important;
+    }
+
+    .table-striped {
+        width: 100% !important;
+    }
+
+    
+
+
+    div.dataTables_wrapper div.dataTables_filter label {
+        justify-content: flex-end !important;
+    }
+
+    div.dataTables_wrapper div.dataTables_length label {
+        justify-content: flex-start !important;
+    }
+
+    .bootstrap-switch {
+        width: 68px !important;
+    }
+
+        .bootstrap-switch .bootstrap-switch-container {
+            width: 99px !important;
+        }
+
+    .form-inline .form-control {
+        width: 100px;
+    }
+
+    .sw {
+        width: 100px;
+        position: absolute;
+        z-index: 3;
+        top: 50px;
+        right: 10px;
+    }
+
+    .imp {
+        float: right;
+        margin-top: 5px;
+        margin-right: 10px;
+    }
+
+    .imp2 {
+        position: absolute;
+        z-index: 3;
+        top: 73px;
+        right: 77px;
+    }
+
+    .bordeS {
+        border: 2px solid grey;
+    }
+
+    .clum-center {
+    }
+
+    .modal-header {
+        background-color: #32658F !important;
+    }
+
+    .modal-title {
+        color: white !important;
+    }
+
+    .close {
+        color: white !important;
+    }
+
+    .modal-content {
+        border: 0px !important;
+    }
+
+</style>
+
+<div id="PanelPrimary">
+    <div class="form-group">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div id="accordion">
+                        <div class="card" style="margin-bottom:0.5rem;">
+                            <div class="card-header" style="text-align:center;">
+                                <div style="float:right;"><button type="button" id="collapse" style=" color: white!important;height: 26px;padding:2px;margin-left:10px;background-color: #346094;" class="btn btn-starmedica" data-toggle="collapse" data-target="#collapseOne"><i class="nav-icon fas fa-filter"></i> Filtros</button></div>
+
+                                @if (Session["F1"].ToString() == "1")
+                                {
+                                    <button type="button" class="btn" title="Nuevo" onclick="ConsultaRegistro(0);" style="float: right;  color:white!important;  top: 5px;
+                        right:63px;width: auto !important;padding: 2px;    height: 26px; background-color:#32568F !important;" id="nuevoReg">
+                                        <i class="fas fa-user fa-1x"></i>&nbsp;&nbsp;Nueva solicitud
+                                    </button><div style="padding-right:2px"></div>
+                                }
+                                <div style="float:right;"><button type="button" id="btnPre" onclick="ShowPreregistro()" style=" color: white!important;height: 26px;padding:2px;margin-right:10px;background-color: #346094;" class="btn btn-starmedica"><i class="nav-icon fas fa-clipboard-list"></i> Preregistro</button></div>
+
+                                @*<div style="float:right;padding-right:10px;"><button type="button" style=" color: white!important;height: 26px;padding:2px;margin-left:10px;background-color: #A2A3A4;"  class="btn btn-starmedica" onclick=" AbrirVista('/Consulta/IndexP');"><i class= "nav-icon fas fa-arrow-left"></i> Atrás</button></div>*@
+
+                                <div style=" "><h3 style="font-size:20px">ABC de Solicitudes</h3></div>
+
+                            </div>
+
+                            <div id="collapseOne" class="collapse show" data-parent="#accordion" style="border: 1px solid #A2A3A4;padding-bottom: 10px;  margin-top: 2px;">
+                                <div class="card-body">
+                                    <div class="row" style="padding-top:10px">
+                                        <div class="col-12 row">
+                                            <div class="col-12" style="padding-top:10px;">
+                                                <div class="row">
+                                                    <div class="col-2">Centro donde se hace el Registro</div>
+                                                    <div class="col-1">Núm. Solicitud</div>
+                                                    <div hidden class="col-1">ID proveedor@*Médico*@</div>
+                                                    <div class="col-2" style="display:none">Títulos</div>
+                                                    <div class="col-2">Nombre</div>
+                                                    <div class="col-2">Fecha inicial</div>
+                                                    <div class="col-2">Fecha final</div>
+                                                    <div class="col-2">Ordenar Por</div>
+                                                    <div></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12">
+                                                <div class="row">
+                                                    <div class="col-2">
+                                                        <select class="selectpicker form-control " id="idHospital" style="width:100%" multiple="multiple">
+                                                            @if (ViewBag.UniMed.Count > 1)
+                                                            {
+                                                                <option value="0" selected id="admin" onclick="todas();">Unidades médicas</option>
+                                                                foreach (var str in ViewBag.UniMed)
+                                                                {
+                                                                    <option onclick="varias();" value="@str.Id_UnidadMed">@str.NombreUnidad</option>
+                                                                }
+                                                            }
+                                                            else
+                                                            {
+
+                                                                foreach (var str in ViewBag.UniMed)
+                                                                {
+                                                                    <option onclick="varias();" selected value="@str.Id_UnidadMed">@str.NombreUnidad</option>
+                                                                }
+                                                            }
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-1">
+                                                        <input class="form-control" id="folio" />
+                                                    </div>
+                                                    <div hidden class="col-1">
+                                                        <input class="form-control" id="numRegistroIni" type="number" onKeyPress="return soloNumeros(event)" step="1" min="0" max="99999999" />
+                                                    </div>
+                                                    <div hidden class="col-2">
+                                                        <input class="form-control" id="numRegistroFin" type="text" value=" " style="display:none" />
+                                                    </div>
+                                                    <div class="col-2">
+                                                        <input class="form-control" id="nombre" type="text" />
+                                                    </div>
+                                                    <div class="col-2"> <input type="date" class="form-control " style="    padding: 2px;" id="fechaIni" /></div>
+                                                    <div class="col-2"><input type="date" id="fechaFin" style="    padding: 2px;" class="form-control " /></div>
+
+                                                    <div class="col-2">
+                                                        <select class="form-control selectpicker" id="orden" style="width:100%">
+                                                            <option value="0" id="">Todos</option>
+                                                            <option value="1" id="">Unidad Medica</option>
+                                                            <option value="2" id="">Solicitud</option>
+                                                            <option value="3" id="">Id Proveedor</option>
+                                                            <option value="4" selected id="">Fecha Última modificación</option>
+                                                            <option value="6" selected id="">Estatus</option>
+                                                            @*<option value="5" selected id="">Títulos</option>*@
+
+                                                        </select>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12">
+                                                <div class="row">
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12">
+                                                <div class="row">
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12">
+                                                <div class="row">
+                                                    <div hidden class="col-2">Centro donde se hace el Registro</div>
+                                                    <div class="col-2">Estatus</div>
+                                                    <div hidden class="col-4">Convenios</div>
+                                                    <div hidden class="col-2">Permisos en SAP</div>
+
+                                                    <div class="col-1"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12">
+                                                <div class="row">
+                                                    <div hidden class="col-2">
+                                                        <select class="selectpicker form-control " id="idHospitalT" style="width:100%" multiple="multiple">
+                                                            @if (ViewBag.UniMed.Count > 1)
+                                                            {
+                                                                <option value="0" id="admin2" onclick="">Unidades médicas</option>
+                                                                foreach (var str in ViewBag.UniMed)
+                                                                {
+                                                                    <option onclick="" value="@str.Id_UnidadMed">@str.NombreUnidad</option>
+                                                                }
+                                                            }
+                                                            else
+                                                            {
+
+                                                                foreach (var str in ViewBag.UniMed)
+                                                                {
+                                                                    <option onclick="" selected value="@str.Id_UnidadMed">@str.NombreUnidad</option>
+                                                                }
+                                                            }
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-2">
+                                                        <select class="form-control selectpicker" id="status" style="width:100%">
+                                                            <option value="0" id="">Todos</option>
+                                                            @foreach (var str in ViewBag.est)
+                                                            {
+                                                                <option value="@str.Estatus_ID">@str.Descripcion</option>
+                                                            }
+
+                                                        </select>
+                                                    </div>
+
+                                                    <div hidden class="col-4">
+                                                        <select class="selectpicker form-control" id="c1" style="width:100%" multiple="multiple"></select>
+                                                    </div>
+                                                    <div hidden class="col-2">
+                                                        <select class="form-class" style="width:100%" id="jerarquia">
+                                                            <option value="0">Seleccione...</option>
+                                                            @foreach (var str in ViewBag.Jerarquia)
+                                                            {
+                                                                <option value="@str.Jerarquia_ID">@str.ValorSAP</option>
+                                                            }
+                                                        </select>
+                                                    </div>
+
+                                                    <div class="col-1" style="text-align:center">
+                                                        <div title="Buscar" style="padding-right:15px; cursor:pointer;float:left" id="filtrar" class="col-1"><i style="margin-left:90%" class="fas fa-search fa-2x"></i></div>
+                                                    </div>
+                                                    <div class="col-1">
+                                                        <button class="btn btn-primary" onclick="reprrEx()" tabindex="0" aria-controls="" type="button" title="Exportar a excel" style="background-color: #32568F !important;"><span><i class="nav-icon fas fa-file-excel"></i> Excel</span></button>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row col-6" style="display:none">
+
+                                            <div class="col-12">
+                                                <div class="row" style="align-items:flex-end">
+                                                    <div class="col-8">Busqueda por Convenio</div>
+                                                    <div class="col-4">
+                                                        <button type="button" class="btn btn-primary espe" id="BConvenio" style="width:auto !important;height:26px;padding:4px;float:right">Agregar <i class="nav-icon fas fa-plus"></i></button>
+                                                    </div>
+
+
+                                                </div>
+
+                                                <br />
+                                                <table id="TablaConvenio" class="table table-striped" style="width:100%;">
+                                                    <thead class="LTT12B">
+                                                        <tr>
+                                                            <th style="display:none">id</th>
+                                                            <th>RFC</th>
+                                                            <th>Nombre</th>
+                                                            <th>Acciones</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody class="LBT12"></tbody>
+                                                </table>
+                                            </div>
+
+
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-11">
+                        </div>
+                    </div>
+                    <div class="row">
+
+                        <div class="col-12" style="overflow:auto;">
+                            <table class="table table-hover table-striped" id="SolicitudesTable">
+                                <thead class="LTT12B">
+                                    <tr>
+                                        <th style="display:none">Centro dónde se hace registro</th>
+                                        <th style="display:none">Centro dónde se terminó registro</th>
+                                        <th style="display:none">Permisos en SAP</th>
+                                        <th>Estatus</th>
+                                        <th>ID Proveedor@*Medico*@</th>
+                                        <th>Núm. Solicitud</th>
+
+                                        <th>RFC</th>
+                                        <th>Tipo de persona</th>
+
+
+                                        <th>Proveedor@*Medico*@</th>
+                                        <th hidden>Titulos</th>
+                                        <th>Tipo de proveedor@*Especialidades*@</th>
+
+                                        <th>Última Modificación</th>
+                                        <th>Funciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="LBT12"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="mdlBitacora">
+    <div class="modal-dialog " role="document" style="max-width:700px !important">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"> <label id="RemTitle">Bitácora</label> </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row" style="padding:10px; height:100%">
+                    <div class="col-12" style="overflow:auto;">
+                        <table class="table table-hover table-striped" id="BitacoraTable">
+                            <thead class="LTT12B">
+                                <tr>
+                                    <th>Estatus</th>
+                                    <th>Fecha</th>
+                                    <th>Fecha</th>
+                                    <th>Hora</th>
+                                    <th>Jerarquia</th>
+                                    <th>Usuario</th>
+                                    <th>Comentario</th>
+                                </tr>
+                            </thead>
+                            <tbody class="LBT12"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+
+                <button type="button" class="btn btn-link" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="mdlElimina">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"> <label id="RemTitle">Eliminar solicitud</label> </h5>
+                <input hidden id="NoElimina" />
+            </div>
+            <div class="modal-body">
+                Ya no será posible recuperar la información capturada,ni los documentos cargados al expediente de este proveedor.
+                <br />
+                ¿Está completamente seguro que quiere continuar con la baja?
+                <br />
+                <label style="color:#ea4949"> NOTA: SE ELIMNARAN PERMANENTEMENTE DATOS, ARCHIVOS Y BITÁCORA.</label>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" id="BtnBaja">Continuar</button>
+                <button type="button" class="btn btn-link" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="mdlEnviar">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"> <label id="RemTitle">Enviar enlace a cliente</label> </h5>
+                <input hidden id="EnviarID" />
+            </div>
+            <div class="modal-body">
+                Al prsionar el botón de Enviar se mandará un enlace a la página de registro al correo electrónico del cliente.
+                <br /><br />
+                ¿Está seguro que quiere enviar el correo?
+                <br />
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="BtnEnviar">Enviar</button>
+                <button type="button" class="btn btn-link" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="mdlDoc">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="max-width:700px !important">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"> <label id="RemTitle">Documentos faltantes</label> </h5>
+
+            </div>
+            <div class="modal-body">
+                <div class="row" style="padding:10px; height:100%">
+                    <div class="col-6" style="overflow:auto;">
+                        <div style="text-align:center"><button class="btn btn-starmedica-success btn-sm" style="background-color:white !important"><i class="fas fa-check-circle fa-3x"></i></button></div>
+                        <table class="table table-hover table-striped" id="tableDocEnt">
+                            <thead class="LTT12B">
+                                <tr>
+                                    <th>Documentos Completos</th>
+                                </tr>
+                            </thead>
+                            <tbody class="LBT12"></tbody>
+                        </table>
+                    </div>
+                    <div class="col-6">
+                        <div style="text-align:center"><button class="btn btn-starmedica-danger btn-sm" style="background-color:white"><i class="fas fa-times-circle fa-3x"></i></button></div>
+                        <table class="table table-hover table-striped" id="tableDocFal">
+                            <thead class="LTT12B">
+                                <tr>
+                                    <th>Documentos faltantes</th>
+                                </tr>
+                            </thead>
+                            <tbody class="LBT12"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-link" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="mdlNew">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="max-width:700px !important">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"> <label id="RemTitle">Registro de nuevas solicitudes</label> </h5>
+
+            </div>
+            <div class="modal-body">
+                <div class="row" style="padding:10px; height:100%">
+                    <div class="col-12" style="overflow:auto;">
+                        <div class="row" style="border-bottom: 2px solid #ACADAE; padding-top: 10px;  margin-top: 2px;">
+                            <div class="col-8" style="padding-left:0;">
+                                <h5> Registro de nuevos Proveedores</h5>
+                            </div>
+
+                        </div>
+                        <div class="row" style="  margin-top: 10px; margin-bottom:10px;">
+                            <div class="col-9" style="padding-left:0;"></div>
+                            <div class="col-3" style="padding-left:0;">
+                                <button class="btn btn-primary" type="button" title="Nuevo Registro" onclick="ConsultaRegistro(0)" data-dismiss="modal" style="height:26px;padding:2px"><i class="fas fa-address-card "></i> Registro de nuevo proveedor</button>
+                            </div>
+                        </div>
+                        <div hidden style="   padding-top: 30px;">
+                            <div class="row">
+
+                                <div class="col-12" style="padding-left:0;">
+                                    <h5>Modificaciones a proveedores credencializados</h5>
+                                </div>
+                            </div>
+                            <div style="border-top: 2px solid #ACADAE;padding-top:10px;" class="row">
+                                <div class="col-3" style="padding-left:0px">Buscar por</div>
+                                <div class="col-4" style="padding-left:0px">
+                                    <input type="text" id="idMedC" placeholder="Nombre Proveedor" style="width:100%" />
+                                </div>
+                                <div class="col-4" style="padding-left:0;">
+                                    <input type="text" id="idMed1" placeholder="ID Proveedor" style="width:100%" />
+
+                                </div>
+                                <div class="col-1">
+                                    <div class="" id="buscaMeDC" onclick="llenaTablaC();" style="padding-right:15px;cursor:pointer;">
+                                        <i class="fas fa-search "></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <table hi class="table table-hover table-striped" id="tableMedCre">
+                                <thead class="LTT12B">
+                                    <tr>
+                                        <th>ID Proveedoraa</th>
+                                        <th>Nombre Proveedor</th>
+                                        <th>Seleccionar</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="LBT12"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-link" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--modal para Convenio-->
+<div class="modal fade" id="ModalConvenio" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="margin-top:-15px">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 60%!important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle">Convenios</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <div id="formConvenio">
+                    <div class="row">
+                        <div class="col-12" style="padding-top:10px">
+                            <table id="tblConvenio" class="table table-striped table-hover" style="width:100%">
+                                <thead class="LTT12B">
+                                    <tr style="background-color:lightgrey">
+                                        <th>id</th>
+                                        <th>RFC</th>
+                                        <th>Nombre</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="LBT12"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer" style="padding-bottom:0;">
+                    <button type="button" class="btn btn-link" data-dismiss="modal">Cancelar</button>
+
+                    <button type="button" class="btn btn-success" id="btn-selec" onclick="">Seleccionar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Modal para preregistro-->
+<div class="modal fade" id="ModalPre" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="margin-top:-15px">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 40%!important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle">Preregistro</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="col-12 row">
+                    <!--Tipo persona-->
+                    <div class="col-4 margencen">
+                        <label class="control-label">Tipo de Persona</label>
+                    </div>
+
+                    <div class="col-8" style=" padding-left: 8px !important; padding-right: 2px !important">
+                        <select id="tpers" class="form-control" onchange="CambiosTipoPersona()" style="width:100% !important;">
+                            <option value="1">FISICA</option>
+                            <option value="2">MORAL</option>
+                        </select>
+                        <input type="text" hidden id="Vtpers" />
+                    </div>
+                </div>
+                <br />
+
+                <div class="col-12 row">
+                    <!--Categoria-->
+                    <div class="col-4 margencen">
+                        <label class="control-label">Categoria Proveedor</label>
+                    </div>
+
+                    <div class="col-8" style=" padding-left: 8px !important; padding-right: 2px !important" id="divinpgiro">
+                        @*<input oninput="this.value = this.value.toUpperCase()" type="text" class="control-label form-control" id="gempr" onkeypress="return isLetter(event)" placeholder="Giro de la Empresa" maxlength="50" onchange="" />*@
+                        <select data-width="auto" data-live-search-normalize="true" data-live-search="true" id="cprove" class="form-control" onchange="" style="width:100%;">
+                            <option value="0">SELECCIONAR...</option>
+                            @foreach (var x in ViewBag.CR)
+                            {
+                                <option value="@x.Descripcion">@x.CodigoSAP</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <br />
+
+
+                <!--Fisica-->
+                <div class="col-12 row" id="divFisica">
+                    <!--Nombre-->
+                    <div class="col-4 margencen">
+                        <label class="control-label">Nombre</label>
+                    </div>
+
+                    <div class="col-8" style=" padding-left: 8px !important; padding-right: 2px !important">
+                        <input type="text" style="margin-bottom: 2vh; text-transform: uppercase" class="control-label form-control" id="fnombre" placeholder="Nombre" maxlength="50" onchange="" />
+                    </div>
+
+                    <div class="col-12"></div>
+                    <!--Apellido Paterno-->
+                    <div class="col-4 margencen">
+                        <label class="control-label">Apellido Paterno</label>
+                    </div>
+
+                    <div class="col-8" style=" padding-left: 8px !important; padding-right: 2px !important">
+                        <input type="text" style="margin-bottom: 2vh; text-transform: uppercase" class="control-label form-control " id="apa" placeholder="Apellido Paterno" maxlength="50" onchange="" />
+                    </div>
+                    <div class="col-12"></div>
+
+                    <!--Apellido Materno-->
+                    <div class="col-4 margencen">
+                        <label class="control-label">Apellido Materno</label>
+                    </div>
+
+                    <div class="col-8" style=" padding-left: 8px !important; padding-right: 2px !important">
+                        <input type="text" style="margin-bottom: 2vh; text-transform: uppercase" class="control-label form-control " id="ama" placeholder="Apellido Materno" maxlength="50" onchange="" />
+                    </div>
+                    <div class="col-12"></div>
+
+                </div>
+
+                <!--Moral-->
+                <div class="col-12 row" id="divMoral" hidden>
+                    <!--Nombre Comercial-->
+                    <div class="col-4 margencen">
+                        <label class="control-label">Nombre Comercial</label>
+                    </div>
+
+                    <div class="col-8" style=" padding-left: 8px !important; padding-right: 2px !important">
+                        <input type="text" style="margin-bottom: 2vh; text-transform: uppercase"  class="control-label form-control " id="ncomer" placeholder="Nombre Comercial" maxlength="50" onchange="" />
+                    </div>
+                    <div class="col-12"></div>
+
+
+                    <!--Razon social-->
+                    <div class="col-4 margencen">
+                        <label class="control-label">Razón Social</label>
+                    </div>
+
+                    <div class="col-8" style=" padding-left: 8px !important; padding-right: 2px !important">
+                        <input type="text" style="margin-bottom: 2vh; text-transform: uppercase"  class="control-label form-control " id="rsoci" placeholder="Razón Social" maxlength="50" onchange="" />
+                    </div>
+                    <div class="col-12"></div>
+
+
+                </div>
+
+                <!--Campos generales-->
+                <div class="col-12 row">
+
+                    <!--RFC-->
+                    <div class="col-4 margencen">
+                        <label class="control-label">RFC</label>
+                    </div>
+
+                    <div class="col-8" style=" padding-left: 8px !important; padding-right: 2px !important">
+                        <input type="text" style="margin-bottom: 2vh; text-transform: uppercase" class="control-label form-control " id="rfc" placeholder="RFC" maxlength="13" onchange="" />
+                    </div>
+                    <div class="col-12"></div>
+
+
+                    <!--Correo-->
+                    <div class="col-4 margencen">
+                        <label class="control-label">Email</label>
+                    </div>
+
+                    <div class="col-8" style=" padding-left: 8px !important; padding-right: 2px !important">
+                        <input type="text" style="margin-bottom: 2vh; text-transform: uppercase" class="control-label form-control" id="email" placeholder="Email" maxlength="90" onchange="" />
+                        <div id="V-email"></div>
+                    </div>
+
+
+                    <!--Importe Compra-->
+                    <div class="col-4 margencen">
+                        <label class="control-label">Importe Compra</label>
+                    </div>
+
+                    <div class="col-8" style=" padding-left: 8px !important; padding-right: 2px !important">
+                        <input type="text" data-type="currency" style="margin-bottom:2vh" oninput="this.value = this.value.toUpperCase()" class="control-label form-control " id="icompr" placeholder="Importe Compra" onchange="" />
+                    </div>
+                    <div class="col-12"></div>
+
+
+
+
+                </div>
+
+                <!--Footer-->
+                <div class="modal-footer" style="padding-bottom:0;">
+                    <button type="button" class="btn btn-link" data-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-success" id="btn-selec" onclick="ValidacionPreregistro()">Enviar</button>
+                    <input hidden type="text" id="Vnumreg" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@*<script src="~/Scripts/select2.min.js"></script>
+    <script src="~/Scripts/jquery.dataTables.min.js"></script>
+    <script src="~/Scripts/dataTables.bootstrap4.min.js"></script>
+    <script src="~/Scripts/dataTables.responsive.min.js"></script>
+    <script src="~/Scripts/pnotify.custom.min.js"></script>
+    <script src="~/Scripts/fnFindCellRowIndexes.js"></script>
+    <script src="~/Scripts/dataTables.rowGroup.min.js"></script>
+    <script src="~/Scripts/buttons.html5.min.js"></script>
+    <script src="~/Scripts/dataTables.buttons.min.js"></script>
+    <script src="~/Scripts/buttons.flash.min.js"></script>
+    <script src="~/Scripts/jszip.min.js"></script>
+    <script src="~/Scripts/buttons.html5.min.js"></script>
+    <script src="~/Scripts/buttons.print.min.js"></script>
+    <script src="~/Scripts/vfs_fonts.js"></script>*@
+<script>
+
+    //Formato de dineros
+    $("input[data-type='currency']").on({
+        input: function () {
+            formatCurrency($(this));
+        },
+        blur: function () {
+            formatCurrency($(this), "blur");
+        }
+    });
+
+    function formatNumber(n) {
+        // format number 1000000 to 1,234,567
+        return n.replace(/\D/g, "").replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+    }
+
+
+    function formatCurrency(input, blur) {
+        // appends $ to value, validates decimal side
+        // and puts cursor back in right position.
+
+        // get input value
+        var input_val = input.val();
+
+        // don't validate empty input
+        if (input_val === "") { return; }
+
+        // original length
+        var original_len = input_val.length;
+
+        // initial caret position 
+        var caret_pos = input.prop("selectionStart");
+
+        // check for decimal
+        if (input_val.indexOf(".") >= 0) {
+
+            // get position of first decimal
+            // this prevents multiple decimals from
+            // being entered
+            var decimal_pos = input_val.indexOf(".");
+
+            // split number by decimal point
+            var left_side = input_val.substring(0, decimal_pos);
+            var right_side = input_val.substring(decimal_pos);
+
+            // add commas to left side of number
+            left_side = formatNumber(left_side);
+
+            // validate right side
+            right_side = formatNumber(right_side);
+
+            // On blur make sure 2 numbers after decimal
+            if (blur === "blur") {
+                right_side += "00";
+            }
+
+            // Limit decimal to only 2 digits
+            right_side = right_side.substring(0, 2);
+
+            // join number by .
+            input_val = "$" + left_side + "." + right_side;
+
+        } else {
+            // no decimal entered
+            // add commas to number
+            // remove all non-digits
+            input_val = formatNumber(input_val);
+            input_val = "$" + input_val;
+
+            // final formatting
+            if (blur === "blur") {
+                input_val += ".00";
+            }
+        }
+
+        // send updated string to input
+        input.val(input_val);
+
+        // put caret back in the right position
+        var updated_len = input_val.length;
+        caret_pos = updated_len - original_len + caret_pos;
+        input[0].setSelectionRange(caret_pos, caret_pos);
+    }
+
+    $('#TablaConvenio').on('click', 'tr', function () {
+        console.log("hola- "+ $(this))
+        TablaConvenio.row(this).remove();
+        TablaConvenio.draw();
+    });
+
+    function ShowPreregistro() {
+        LimpiarCampos()
+        $("#ModalPre").modal("show")
+    }
+
+    function CambiosTipoPersona(){
+        let val = parseInt($("#tpers").val());
+        $("#rfc").remove('maxlength');
+        //Fisica
+        if (val == 1) {
+
+            //Limpia los campos de las personas morales
+            $("#ncomer").val("");
+            $("#rsoci").val("");
+
+
+            $("#divFisica").removeAttr("hidden");
+            $("#divMoral").attr("hidden", true);
+            $("#rfc").attr('maxlength', '13');
+        }
+
+        //Moral
+        else if (val == 2) {
+
+            //Limpia los campos de las personas fisicas
+            $("#fnombre").val("");
+            $("#ama").val("");
+            $("#apa").val("");
+
+
+            $("#divMoral").removeAttr("hidden");
+            $("#divFisica").attr("hidden", true);
+            $("#rfc").attr('maxlength', '12');
+        }
+    }
+
+    function LimpiarCampos() {
+        $("#tpers").val("1")
+        $("#Vnumreg").val("")
+        $("#tpers").trigger("change");
+
+        $("#fnombre").val("")
+        $("#apa").val("")
+        $("#ama").val("")
+
+        $("#rsoci").val("")
+        $("#ncomer").val("")
+
+        $("#rfc").val("")
+        $("#email").val("")
+    }
+
+    function ValidacionPreregistro() {
+        let tipo = parseInt($("#tpers").val());
+        let numReg = $("#Vnumreg").val() == "" ? 0 : parseInt($("#Vnumreg").val());
+        let nombre = $("#fnombre").val();
+        let apa = $("#apa").val();
+        let ama = $("#ama").val();
+
+        let nombreComer = $("#ncomer").val();
+        let razonsocial = $("#rsoci").val();
+
+        let email = $("#email").val();
+        let rfc = $("#rfc").val();
+
+        let importeCompr = $("#icompr").val();
+        let categoria = $("#cprove").val();
+
+        let falta = false;
+        let lista = "";
+
+        //Fisica
+        if (tipo == 1) {
+            if (nombre.trim() == "") {
+                falta = true;
+                lista = lista + "-Nombre. \n"
+            }
+            if (apa.trim() == "") {
+                falta = true;
+                lista = lista + "-Apellido Paterno. \n"
+            }
+            if (ama.trim() == "") {
+                falta = true;
+                lista = lista + "-Apellido Materno. \n"
+            }
+            if (rfc.trim().length < 13) {
+                falta = true;
+                lista = lista + "-El RFC debe contener 13 caracteres. \n"
+            }
+
+        }
+
+        //Moral
+        else if (tipo == 2) {
+            if (nombreComer.trim() == "") {
+                falta = true;
+                lista = lista + "-Nombre Comercial. \n"
+            }
+            if (razonsocial.trim() == "") {
+                falta = true;
+                lista = lista + "-Razón Social. \n"
+            }
+            if (rfc.trim().length < 12) {
+                falta = true;
+                lista = lista + "-El RFC debe contener 12 caracteres. \n"
+            }
+        }
+
+        if (email.trim() == "") {
+            falta = true;
+            lista = lista + "-Email. \n"
+        }
+
+        if (EmailValido(email) == "") {
+            falta = true;
+            lista = lista + "-Email no valido. \n"
+        }
+
+        if (rfc.trim() == "") {
+            falta = true;
+            lista = lista + "-RFC. \n"
+        }
+
+        if (importeCompr.trim() == "") {
+            falta = true;
+            lista = lista + "-Importe Compra. \n"
+        }
+
+        if (categoria == "0") {
+            falta = true;
+            lista = lista + "-Categoria Proveedor. \n"
+        }
+
+        if (falta) {
+            MNotif("Faltan datos por capturar para poder continuar \n " + lista, "warning");
+            return;
+        }
+
+        //Listo para enviar a la base de datos
+        else {
+
+            data = {
+                tipo:tipo,
+                nombre: nombre,
+                apa: apa,
+                ama, ama,
+                nombreComercial: nombreComer,
+                razonSocial: razonsocial,
+                email: email,
+                rfc: rfc,
+                numReg: numReg,
+                //Estatus preregistro = 15
+                estatus: 15,
+                giro_empre: categoria,
+                monto_esperado : importeCompr
+            }
+
+            AjaxGenerico(11, '/ListGeneral/Preregistro', data);
+        }
+    }
+
+    $("#tblConvenio").on('click', 'tr', function (e) {
+        e.preventDefault();
+        var renglon = $(this);
+        //var campo1, campo2, campo3='';
+        $(this).children("td").each(function (i) {
+            switch (i) {
+                case 0: campo1 = $(this).text();
+                    break;
+                case 1: campo2 = $(this).text();
+                    break;
+                case 2: campo3 = $(this).text();
+                    break;
+            }$(this).css("background-color", "#ECF8E0");
+        });
+        var btn = '<button title = "Eliminar" class= "btn btn-danger" style = "width:auto !important" > <i class="fas fa-trash-alt"></i></button >';
+        rData = [
+            campo1,
+            campo1,
+            campo2,
+            btn,
+        ]
+        TablaConvenio.row.add(rData);
+
+        TablaConvenio.draw();
+
+        $("#ModalConvenio").modal("hide")
+    });
+
+    /*$("#numRegistroIni  , #numRegistroFin").on('input', function () {
+        if (this.value.length > 10) {
+            this.value = this.value.slice(0, 10);
+        }
+    });*/
+
+    var ColBitacora = [{ "targets": [0], "visible": false, "searchable": true, }, { "targets": [1], "searchable": true, "width": "60%" }, { "targets": [2, 3], "searchable": true, "width": "5%" }];
+
+    var BitacoraTable = DatatableInitialize("#BitacoraTable", ColBitacora, "50vh");
+    //var Col = [{ "targets": [0, 1, 2,3], "searchable": true, "width": "5%" }, { "targets": [8], "searchable": true, "width": "5%" }, { "targets": [4], "searchable": true, "width": "10%" }, { "visible": false, "targets": [7],  "searchable": true, "width": "100px" },  { "targets": [5], "searchable": true, "width": "15%" }, { "targets": [ 6], "searchable": true, "width": "13%" }, { "targets": [9,10], "searchable": false, "width": "10%","className":"clum-center"  }];
+    //var Col = [{ "targets": [/*0, 1, 2,*/ 3], "searchable": true, "width": "10%" }, { "targets": [0, 1, 2], "visible": false, "width": "10%" }, { "targets": [8], "searchable": true, "width": "15%" }, { "targets": [4], "searchable": true, "width": "8%" }, { "visible": false, "targets": [7], "searchable": true, "width": "100px" }, { "targets": [5], "searchable": true, "width": "10%" }, { "targets": [6], "searchable": true, "width": "13%" }, { "targets": [10], "searchable": false, "width": "10%", "className": "clum-center" }, { "targets": [9], "searchable": false, "width": "9%", "className": "clum-center" }];
+    var Col = [{ "targets": [/*0, 1, 2,*/ 3], "searchable": true, "width": "8%" }, { "targets": [0, 1, 2], "visible": false, "width": "10%" }, { "targets": [10], "searchable": true, "width": "10%" }, { "targets": [4], "searchable": true, "width": "8%" }, { "visible": false, "targets": [9], "searchable": true, "width": "10%" }, { "targets": [5], "searchable": true, "width": "6%" }, { "targets": [6], "searchable": true, "width": "10%" }, { "targets": [12], "searchable": false, "width": "10%", "className": "clum-center" }, { "targets": [11], "searchable": false, "width": "8%", "className": "clum-center" }];
+    var Col = [{ "targets": [0, 1, 2, 4], "visible": false, "width": "10%" }, { "targets": [3], "searchable": true, "width": "6%" }, { "targets": [5], "searchable": true, "width": "2%" }, { "targets": [6], "searchable": true, "width": "7%" }, { "targets": [8], "searchable": true, "width": "11%" }, { "targets": [7], "searchable": true, "width": "4%" }, { "targets": [10], "searchable": true, "width": "10%" }, { "visible": false, "targets": [9], "searchable": true, "width": "10%" }, { "targets": [12], "searchable": false, "width": "12%", "className": "clum-center" }, { "targets": [11], "searchable": false, "width": "6%", "className": "clum-center" }];
+
+
+    var SolicitudesTable = DatatableInitialize("#SolicitudesTable", Col, "50vh");
+
+    var colD = [{}];
+    var tableDocEnt = DatatableInitialize3("#tableDocEnt", colD, "30vh");
+    var colD2 = [{}];
+    var tableDocFal = DatatableInitialize3("#tableDocFal", colD2, "30vh");
+
+ /*  se comenta cpor q no se usa para proveedores
+  *
+  *  var colD3 = [{}];
+    var tableMedCre = OnlyTableInitialize("#tableMedCre", colD3, "30vh");*/
+
+    var ColumnCc = [{ "targets": [0], "searchable": true, "visible": false }, { "width": "20%", "searchable": true, "targets": [1] }, { "width": "80%", "searchable": true, "targets": [2] }]
+    var tblConvenio = DatatableInitialize("#tblConvenio", ColumnCc, "30vh");
+
+    var ColumnC = [{ "targets": [0], "visible": false, "searchable": false }, { "width": "20%", "targets": [1] }, { "width": "10%", "targets": [3] }]
+    var TablaConvenio = DatatableInitialize3("#TablaConvenio", ColumnC, "11vh");
+
+    $("select").select2();
+        var Solicitud_ID;
+        var datos;
+        var limite = 200;
+    var actual = 0;
+    history.pushState('', '', '/ListGeneral/Index');
+    function zeroPadded(val) {
+    if (val >= 10)
+        return val;
+    else
+        return '0' + val;
+    }
+
+     var dini = new Date();
+    // var currentDate = date.toISOString().slice(0, 10);
+    //$("#fechaIni").val(dini.getFullYear() + "-" + zeroPadded((dini.getMonth() + 1)-1)  + "-" + zeroPadded(dini.getDate()));
+    //$("#fechaFin").val(dini.getFullYear() + "-" + zeroPadded(dini.getMonth() + 1) + "-" + zeroPadded(dini.getDate()) );
+    var filtrar = 0;
+    //var fn = ;
+    //var fh = ;
+    if ("@Session["Fnombre"].ToString()" != "") {
+        $("#nombre").val("@Session["Fnombre"].ToString()");
+        filtrar = 1;
+    }
+
+    if ("@Session["folio"].ToString()" !="") {
+        $("#folio").val("@Session["folio"].ToString()");
+        filtrar = 1;
+    }
+    if ("@Session["Fhospital"].ToString()" !="") {
+        $("#idHospital").val("@Session["Fhospital"].ToString()").trigger('change');
+        //console.log("@Session["Fhospital"].ToString()"+"****");
+        filtrar = 1;
+    }
+    if ("@Session["FhospitalT"].ToString()" !="") {
+        $("#idHospitalT").val("@Session["FhospitalT"].ToString()").trigger('change');
+        //console.log("@Session["Fhospital"].ToString()"+"****");
+        filtrar = 1;
+    }
+    if ("@Session["Fpermisos"].ToString()" !="") {
+        $("#jerarquia").val("@Session["Fpermisos"].ToString()");
+        filtrar = 1;
+    }
+    var auxC = "";
+    var auxC2 = "";
+    if ("@Session["conv"].ToString()" !="") {
+
+
+        var aux = "@Session["conv"].ToString()";
+        auxC = aux.replace(/&#39;/g, "")
+        auxC2 = aux.replace(/&#39;/g, "'")
+
+        $.each(auxC.split(","), function (i, e) {
+            $("#c1 option[value='" + e + "']").prop("selected", true);
+        });
+        $("#c1").val($("#c1").val()).trigger('change');
+        //console.log(aux);
+        filtrar = 1;
+    }
+
+    if ("@Session["FnoIni"].ToString()" != "") {
+        $("#numRegistroIni").val("@Session["FnoIni"].ToString()");
+        filtrar = 1;
+    }
+
+    if ("@Session["FnoIni"].ToString()" != "") {
+        $("#numRegistroFin").val("@Session["FnoFin"].ToString()");
+        filtrar = 1;
+    }
+    if ("@Session["FfIni"].ToString()"!= "") {
+         $("#fechaIni").val("@Session["FfIni"].ToString()");
+         filtrar = 1;
+    }
+
+    if ("@Session["FfFni"].ToString()" != "") {
+        $("#fechaFin").val("@Session["FfFni"].ToString()");
+        filtrar = 1;
+    }
+    if ("@Session["Forden"].ToString()" != "") {
+        $("#orden").val("@Session["Forden"].ToString()").trigger('change');
+        filtrar = 1;
+    }
+    if ("@Session["status"].ToString()" != "") {
+        $("#status").val("@Session["status"].ToString()").trigger('change');
+        filtrar = 1;
+    }
+
+    if (filtrar == 1) {
+        filtrarF();
+    }
+    else {
+        $("#orden").val(2);
+        filtrarF();
+    }
+
+       function filtrarF() {
+        if ($("#numRegistroIni").val() != "" && $("#numRegistroFin").val() != "") {
+            if ($("#numRegistroIni").val() > $("#numRegistroFin").val()) {
+                MNotif("El registro incial no puede ser mayor al final.", "alert")
+                return false;
+            }
+        }
+
+        var d1 = new Date($("#fechaIni").val());
+        var d2 = new Date($("#fechaFin").val());
+        if (d1 > d2) {
+            MNotif("La fecha incial no puede ser mayor a la final.", "alert")
+            return false;
+        }
+        if ($("#idHospital").val() == "") {
+            $("#idHospital").val(0);
+            $("#idHospital").trigger('change');
+           }
+           if ($("#idHospital").val() == "") {
+               MNotif("Seleccione una unidad medica.", "alert")
+               return false;
+           }
+           if ($("#idHospitalT").val() == "") {
+               $("#idHospitalT").val(0);
+               $("#idHospitalT").trigger('change');
+           }
+        var arr = []
+        $("#idHospital option:selected").each(function () {
+            arr.push($(this).val());
+           });
+        var arrc = [];
+        $("#c1 option:selected").each(function () {
+            arrc.push("'"+$(this).val()+"'");
+           });
+
+           var arrT = []
+           $("#idHospitalT option:selected").each(function () {
+               arrT.push($(this).val());
+           });
+
+           var conv = "";
+           var aux =0;
+           TablaConvenio.rows().eq(0).each(function (index) {
+               var row = TablaConvenio.row(index);
+
+               var data = row.data();
+               if (aux > 0)
+                   conv += ","
+               conv += " '" + data[0] + "' ";
+               aux++;
+           });
+           var envio = arrc.toString();
+           if (auxC2 != "")
+               envio = auxC2;
+
+        var data = {
+            "nombre": $("#nombre").val(),
+            "hospital": arr.toString(),// $("#idHospital").val(),
+            "folio": $("#folio").val(),
+            "idmedico": $("#numRegistroIni").val(),//IDMEDICO
+            "titulos": $("#numRegistroFin").val(),//TITULOS
+            "FechaIni": $("#fechaIni").val(),
+            "FechaFin": $("#fechaFin").val(),
+            "orden": $("#orden").val(),
+            "status":$("#status").val(),
+            "conv": conv,
+            "c1": envio,
+            "hospitalT": arrT.toString(),
+            "permisos": $("#jerarquia").val()
+           };
+           //console.log(arrc.toString());
+        AjaxGenerico(0, '/ListGeneral/Consulta', data);
+
+    }
+    $("#filtrar").on("click", function () {
+        auxC2 = "";
+        filtrarF();
+    })
+
+    function todas() {
+        var arr = $('select.idHospital').map(function () {
+            return this.value
+        }).get()
+        alert(arr);
+    }
+    function varias() {
+        $("#idHospital").attr('selectedIndex', '0').find("option:selected").removeAttr("selected");
+    }
+    var todas = 1;
+    $("#idHospital").on("change", function () {
+
+        var arr = []
+        $("#idHospital option:selected").each(function () {
+            arr.push($(this).val());
+        });
+        //alert(arr);
+        if (todas == 1) {
+            if (arr.length > 1) {
+                todas = 0;
+                $("#idHospital").attr('selectedIndex', '0').find("option:selected").removeAttr("selected");
+                $("#idHospital").trigger('click');
+            }
+        } else {
+            if (arr.find(element => element == 0)) {
+                todas = 1;
+                $("#idHospital option:selected").each(function () {
+                    if ($(this).val() != '0') {
+                        $("#idHospital").attr('selectedIndex', $(this).val()).find("option:selected").removeAttr("selected");
+                    }
+                });
+            }
+        }
+
+    });
+
+
+    //fin de busueda y filtros
+
+    $("#BtnBaja").on("click", function () {
+        if ($("#NoElimina").val()) {
+            var dataID = {
+                id: $("#NoElimina").val()
+            };
+            AjaxGenerico(3, "/ListGeneral/Elimina", dataID)
+        }
+    })
+
+    function statusSol(id) {
+
+        $("#NoElimina").val(id);
+        $("#mdlElimina").modal("show");
+    }
+    $("#BtnEnviar").on("click", function () {
+        if ($("#EnviarID").val()) {
+            var dataID = {
+                id: $("#EnviarID").val()
+            };
+            AjaxGenerico(10, "/ListGeneral/Enviar", dataID)
+        }
+    })
+    function OpenMailModal(id) {
+        $("#EnviarID").val(id);
+        $("#mdlEnviar").modal("show");
+    }
+    function Bitacora(r) {
+
+        if (r) {
+            var dataID = {
+                id: r
+            };
+
+            AjaxGenerico(2, "/ListGeneral/Tabla", dataID)
+        }
+    }
+
+    function ColorST(st) {
+        var color
+        switch (st) {
+            case 1:
+                color = "rgb(130, 175, 220)";
+                break;
+            case 2:
+                color = "rgb(198, 239, 206)";
+                break;
+            case 3:
+                color = "rgb(255, 199 ,206)";
+                break;
+            case 4:
+                color = "rgb(255 , 235 , 156)";
+                break;
+            case 5:
+                color = "rgb(237 , 237 , 237)";
+                break;
+            case 6:
+                color = "rgb(180 , 198 , 231)";
+                break;
+            case 7:
+                color = "rgb(192 , 0 , 0)";
+                break;
+            case 8:
+                color = "rgb(237 , 237 , 237)";
+                break;
+             case 9:
+                color = "rgb(165 , 165 , 165)";
+                break;
+            case 10:
+                color = "rgb(237, 125, 49)";
+                break;
+             case 11:
+                color = "rgb(180 , 198 , 231)";
+                break;
+             case 12:
+                color = "rgb(192 , 0 , 0)";
+                break;
+        }
+
+        return color;
+
+    }
+    function ConsultaRegistro2() {
+        $("#idMedC").val('');
+        $("#idMed1").val('');
+        //tableMedCre.clear().draw();
+        $("#mdlNew").modal("show");
+
+    }
+
+    function ConsultaPreregistro(r) {
+        $("#Vnumreg").val(r)
+        data = {
+            numReg:parseInt(r)
+        }
+        console.log(data);
+        AjaxGenerico(12, '/ListGeneral/ConsultaPreregistro', data);
+    }
+
+    function ConsultaRegistro(r) {
+        $("#mdlNew").modal("hide");
+        setTimeout(function () {
+            localStorage.setItem("ruta", 2);
+            localStorage.setItem("_regId", r);
+            localStorage.setItem("_mod", 0);
+            AbrirVista('/Alta/IndexP')
+        },
+            500
+        )
+
+        //var data = {
+        //    "id": r,
+
+        //};
+        //AjaxGenerico(1, '/ListGeneral/ConsultaRegistro', data);
+
+    }
+
+    function agregaRegistro(r) {
+        /*var data = {
+            "id":r
+        }
+        AjaxGenerico(7, "/ListGeneral/verifica", data);*/
+        $("#mdlNew").modal("hide");
+        setTimeout(function () {
+            localStorage.setItem("ruta", 2);
+            localStorage.setItem("_regId", r);
+            localStorage.setItem("_mod", 1);
+            AbrirVista('/Alta/IndexP')
+        },
+            500
+        )
+
+    }
+
+    function reprrEx() {
+        if ($("#numRegistroIni").val() != "" && $("#numRegistroFin").val() != "") {
+            if ($("#numRegistroIni").val() > $("#numRegistroFin").val()) {
+                MNotif("El registro incial no puede ser mayor al final.", "alert")
+                return false;
+            }
+        }
+
+        var d1 = new Date($("#fechaIni").val());
+        var d2 = new Date($("#fechaFin").val());
+        if (d1 > d2) {
+            MNotif("La fecha incial no puede ser mayor a la final.", "alert")
+            return false;
+        }
+        if ($("#idHospital").val() == "") {
+            $("#idHospital").val(0);
+            $("#idHospital").trigger('change');
+        }
+        if ($("#idHospital").val() == "") {
+            MNotif("Seleccione una unidad medica.", "alert")
+            return false;
+        }
+        var arr = []
+        $("#idHospital option:selected").each(function () {
+            arr.push($(this).val());
+        });
+        var arrc = [];
+        $("#c1 option:selected").each(function () {
+            arrc.push("'" + $(this).val() + "'");
+        });
+
+        var arrT = []
+        $("#idHospitalT option:selected").each(function () {
+            arrT.push($(this).val());
+        });
+
+        var conv = "";
+        var aux = 0;
+        TablaConvenio.rows().eq(0).each(function (index) {
+            var row = TablaConvenio.row(index);
+
+            var data = row.data();
+            if (aux > 0)
+                conv += ","
+            conv += " '" + data[0] + "' ";
+            aux++;
+        });
+        var envio = arrc.toString();
+        if (auxC2 != "")
+            envio = auxC2;
+
+        var data = {
+            "nombre": $("#nombre").val(),
+            "hospital": arr.toString(),// $("#idHospital").val(),
+            "folio": $("#folio").val(),
+            "idmedico": $("#numRegistroIni").val(),//IDMEDICO
+            "titulos": $("#numRegistroFin").val(),//TITULOS
+            "FechaIni": $("#fechaIni").val(),
+            "FechaFin": $("#fechaFin").val(),
+            "orden": $("#orden").val(),
+            "status": $("#status").val(),
+            "conv": conv,
+            "c1": envio,
+            "hospitalT": arrT.toString(),
+            "permisos": $("#jerarquia").val()
+        };
+
+        AjaxGenerico(-1, '/ListGeneral/generaXcel', data);
+    }
+
+
+        function RespuestaAjax(Id, data) {
+            try {
+                switch (Id) {
+                    case -1:
+                        if (data.R == 1) {
+                            var link = document.createElement('a');
+                            document.body.appendChild(link);
+                            link.href = data.URL;
+                            link.click();
+                        }
+                        break;
+                    case 0:
+                        var Rows = [];
+                        if (data.solicitudes=="") {
+                            SolicitudesTable.clear().draw();
+
+                        } else {
+                            dt = JSON.parse(data.solicitudes);
+                        //console.log("entro");
+
+                        p1 = @Session["F18"].ToString();
+                        p2 =@Session["F19"].ToString();
+                        p3=@Session["F20"].ToString();
+
+                        SolicitudesTable.clear().draw();
+
+                        for (x = 0; x < dt.length; x++) {
+                            var inf = dt[x];
+                            var ProveedorGUID = inf.ProveedorGUID;
+                            var op = '<div style="text-align:right">';
+
+                            //Bandera para saber si ya abrio el correo
+                            var correoAbierto = inf.CorreoAbierto;
+
+                            if (p1 == "1") {
+                                var es = parseInt(inf.Estatus_ID);
+                                //console.log(es);
+                                if (es > 0 && es <= 16 && (es != 15 && es != 13))
+                                    op = op + '<div class="wow"><button class="btn btn-primary btn-sm" style="margin: 5px; background-color:#32568F!important;" title="Editar"  onclick="ConsultaRegistro(' + inf.NumRegistro + ') "><i class="fas fa-edit"></i></button>';
+
+                                //Estatus preregistro
+                                if (es == 15 && !correoAbierto) {
+                                    op = op + `<div class="wow">
+                                                <button class="btn btn-primary btn-sm" style="margin: 5px; background-color:#32568F!important;" title="Editar"  onclick="ConsultaPreregistro(`+ inf.NumRegistro + `)">
+                                                    <i class="fas fa-clipboard-list"></i>
+                                               </button>`;
+                                    op = op + "<button title  ='Enviar Correo' class='btn btn-sm' style='margin: 5px;background-color: #c093ca; color: #fff;' onclick='OpenMailModal(" + inf.ProveedorGUID + ")'><i class='far fa-envelope'></i></button>";
+                                }
+
+                                //Cuando esta en preregistro pero ya contesto el correo
+                                else if (es == 15 && correoAbierto) {
+                                    op = op + '<div class="wow"><button class="btn btn-primary btn-sm" style="margin: 5px; background-color:#32568F!important;" title="Editar"  onclick="ConsultaRegistro(' + inf.NumRegistro + ') "><i class="fas fa-edit"></i></button>';
+                                }
+                            }
+
+                            if (p2 == "1" && es <= 16) {
+                                op = op + '<button title="Activar"  class="btn btn-danger btn-sm" style="margin: 5px;" onclick="statusSol(' + inf.NumRegistro + ')"><i class="fas fa-trash"></i></button>';
+                            }
+
+                            if (p3 == "1") {
+                                op = op + "<button title='Bitacora' class='btn btn-sm' style='margin: 5px;background-color: #78b34c;color: #fff;' onclick='Bitacora(" + inf.NumRegistro + ")'><i class='fas fa-history'></i></button>";
+                            }
+
+                            op = op + "<button title='Documentos Faltantes' class='btn btn-sm' style='margin: 5px;background-color: #ddd711; color: #fff;' onclick='OFal(" + inf.NumRegistro + ")'><i class='fas fa-exclamation-triangle'></i></button>";
+                            op = op + " </div></div>";
+                            //console.log(inf);
+
+                            let templatePersona = `
+                                    <span class="text-overflow-dynamic-container">
+                                        <span class="text-overflow-dynamic-ellipsis" title="`+ inf.esp + `">
+                                          `+ inf.esp + `
+                                        </span>
+                                    </span>
+                                `;
+                            
+
+                            Rows.push([inf.NombreUnidad, inf.NombreUnidadT, inf.ValorSAP, inf.estatus, inf.IdMedico, inf.folio, inf.RFC, inf.Descripcion, inf.Medico, inf.tit, templatePersona, '<span style="display:none;">' + inf.FechaOrd + '</span>' + inf.FechaModi, op]);
+                            // Rows.push([inf.NombreUnidad, inf.NombreUnidadT, inf.ValorSAP, inf.estatus, inf.IdMedico, inf.folio, inf.Medico, inf.tit, inf.esp, '<span style="display:none;">' + inf.FechaOrd + '</span>' + inf.FechaModi, op]);
+                        }
+                        SolicitudesTable.rows.add(Rows).draw();
+                        if ($("#orden").val() == 1) {
+                            SolicitudesTable.column('0').order('asc').draw();
+                        }else
+                        if ($("#orden").val() == 2) {
+                            SolicitudesTable.column('3').order('asc').draw();
+                        }else
+                        if ($("#orden").val() == 3) {
+                            SolicitudesTable.column('2').order('asc').draw();
+                        }else
+                            if ($("#orden").val() == 4) {
+                                 SolicitudesTable.column('7').order('asc').draw();
+                        }else
+                            if ($("#orden").val() == 5) {
+                                SolicitudesTable.column('5').order('asc').draw();
+                                            }
+                            else
+                                if ($("#orden").val() == 6) {
+                                    SolicitudesTable.column('1').order('asc').draw();
+                                }
+
+                            $("#orden").val(0);//-- hago eso para que se obtenga el campo primero los mas viejitos y se regesa la interfaz en principio
+                            SolicitudesTable.column('0').visible(false).draw();
+                            SolicitudesTable.column('1').visible(false).draw();
+                            SolicitudesTable.column('2').visible(false).draw();
+                        }
+
+                        break;
+                    case 1:
+                        AbrirVista('/Alta/IndexP')
+                        break;
+                    case 2:
+                        /*if (data.r == 1) {
+
+                            var Rows = [];
+                            dt = JSON.parse(data.res);
+                            BitacoraTable.clear().draw();
+                            for (x = 0; x < dt.length; x++) {
+                                var inf = dt[x];
+                                Rows.push([inf.Bitacora_ID, inf.Descripcion, inf.FechaAlta, inf.NombreCompleto]);
+                            }
+                            BitacoraTable.rows.add(Rows).draw();
+
+                            $("#mdlBitacora").modal("show");
+
+                            setTimeout(function () {
+                                BitacoraTable.columns.adjust().draw();
+                            },
+                                1000
+                            )
+                        }*/
+                        BitacoraTable.clear().draw();
+                        var rData = [];
+                        var doc = data.doc;
+
+                        for (var i = 0; i < doc.length; i++) {
+
+                            rData = [
+                                doc[i]["status"],
+                                ConvEFDate(doc[i]["Fecha"], 'dd/MM/yyyy HH:mm'),
+                                ConvEFDate(doc[i]["Fecha"], 'dd/MM/yyyy'),
+                                ConvEFDate(doc[i]["Fecha"], 'HH:mm'),
+                                doc[i]["Jerarquia"],
+                                doc[i]["Usuario"],
+                                doc[i]["Comentario"],
+
+                            ]
+                            BitacoraTable.row.add(rData);
+
+                        }
+                        BitacoraTable.columns.adjust().draw();
+                        $("#mdlBitacora").modal("show");
+
+                        setTimeout(function () {
+                            BitacoraTable.columns.adjust().draw();
+                        },
+                            500
+                        )
+
+                        break;
+                    case 3:
+                        if (data.r == 1) {
+                            $("#mdlElimina").modal("hide");
+                            MNotif("Solicitud elimnada con exito.", "alert");
+                            $("#filtrar").trigger('click');
+                        } else { MNotif("Ocurrió un error al eliminar la solicitud", "error")}
+                        break;
+
+                    case 4:
+                        break;
+                    case 5:
+                        tableDocEnt.clear().draw();
+                        tableDocFal.clear().draw();
+                        if (data.R == 1) {
+                            var Rows = [];
+                            var Rows2 = [];
+                            var tipoPersona = JSON.parse(data.persona);
+                            var dataAdm = JSON.parse(data.Adm);
+                            //console.log(dataAdm);
+                            //console.log(data.Leg);
+                            if (dataAdm.length > 0) {
+                                for (var x = 0; x< dataAdm.length; x++) {
+                                    var inf = dataAdm[x];
+
+                                    console.log(tipoPersona);
+                                    if (data.Medic == false) {
+                                            if (inf.Documento == "LICENCIA SANITARIA" || inf.Documento == "AVISO DEL RESPONSABLE SANITARIO") {
+                                                continue;
+                                            }
+                                    }
+                                    if (tipoPersona[0].Tipo_Distribuidor == 1) {
+                                        if (inf.Documento == "CARTA DISTRIBUIDOR AUTORIZADO") {
+                                            continue;
+                                        }
+                                    }
+                                    if (tipoPersona[0].TipoPersona_id == 1 && inf.Documento == "ACTA CONSTITUTIVA / ESTRUCTURA ACCIONARIA")
+                                    {
+                                        //console.log("eaux");
+                                        continue;
+                                    }
+                                    if (tipoPersona[0].Estatus_ID == 16 && inf.TipoDocumento_ID == 3) {
+                                        continue;
+                                    }
+                                        if (inf.completo == 1)
+                                        Rows.push([inf.Documento]);//completos
+                                    else {
+                                        Rows2.push([inf.Documento]);//faltantes
+                                    }
+                                }
+                                //console.log("*********************");
+                             /* se comento este ciclo para proveedores por q no existen estos documentos
+                              * var dataLeg = data.Leg;
+                                for (var x = 0; x < dataLeg.length; x++) {
+                                    var inf = dataLeg[x];
+                                    //console.log(inf);
+                                    if (inf.completo == 1)
+                                        Rows.push([inf.NombreDocumento]);//completos
+                                    else {
+                                        Rows2.push([inf.NombreDocumento]);//faltantes
+                                    }
+                                }*/
+
+                                tableDocEnt.rows.add(Rows).draw();
+                                tableDocFal.rows.add(Rows2).draw();
+
+                                $("#mdlDoc").modal("show");
+
+
+
+
+                            }
+                        } else {
+                            MNotif("Ocurrio un error al consultar la información", "info");
+                        }
+                        break;
+                    case 6:
+                        if (data.r == 1) {
+                            var data2 = JSON.parse(data.DOC);
+                            //console.log(data2);
+                            //tableMedCre.clear().draw();
+                            var Rows = [];
+                            if (data2.length > 0) {
+                                for (var x = 0; x < data2.length; x++) {
+                                    var inf = data2[x];
+                                    var btn = "Cuenta con solicitud en proceso.";
+                                    if(inf.med==0)
+                                        btn = "<button type='button' class='btn btn-primary' title='Agregar' style='font-size:9px;' onclick='agregaRegistro("+inf.RegistroVigente+")'><i class='fas fa-plus'></i> Agregar Solicitud </button>";
+                                    Rows.push([inf.IdMedico, inf.nombre, btn]);
+                                }
+                                //tableMedCre.rows.add(Rows).draw();
+                            }
+                        }
+                        break;
+                    case 7:
+                        if (data.r == 1) {
+                            $("#mdlNew").modal("hide");
+                            setTimeout(function () {
+                                localStorage.setItem("ruta", 2);
+                                localStorage.setItem("_regId", r);
+                                localStorage.setItem("_mod", 1);
+                                AbrirVista('/Alta/IndexP')
+                            },
+                                500
+                            )
+                        } else {
+                            MNotif("Ya existe una solicitud en proceso para este ID Proveedor", "info");
+                            return;
+                        }
+
+                        break;
+                    case 8:
+                        if (data.r == 1) {
+                            conv = JSON.parse(data.conv);
+                            if (conv.length > 0) {
+                                // $("#tb2").removeClass("disabledTab");
+                            } else {
+                                MNotif("Hubo un problema al consultar los convenios", "info")
+                            }
+                            tblConvenio.clear();
+                            for (var i = 0; i < conv.length; i++) {
+                                //var btn = '<button title = "Eliminar" class= "btn btn-danger" onclick = "borraEsp(' + conv[i]["EspecialidadesXSolicitud_ID"] + ',' + conv[i]["NumRegistro"] + ');" style = "width:auto !important" > <i class="fas fa-trash-alt"></i></button >';
+                                rData = [
+                                    conv[i]["Id"],
+                                    conv[i]["Rfc"],
+                                    conv[i]["Nombre"]
+                                ]
+                                tblConvenio.row.add(rData);
+
+                            }
+                            tblConvenio.draw();
+                            tblConvenio.search('').draw();
+                            $("#ModalConvenio").modal("show");
+                            setTimeout(function () {
+                                tblConvenio.columns.adjust().draw();
+                            },
+                                1000
+                            )
+                        }
+                        break;
+                    case 9:
+
+                        if (data.r == 1) {
+                            if (data.conv != "") {
+                                conv = JSON.parse(data.conv);
+
+                                $('#c1')
+                                    .find('option')
+                                    .remove()
+                                    .end();
+                                $('#c1').append('<option value="">--Seleccione--</option>')
+                                for (var i = 0; i < conv.length; i++) {
+                                    //var btn = '<button title = "Eliminar" class= "btn btn-danger" onclick = "borraEsp(' + conv[i]["EspecialidadesXSolicitud_ID"] + ',' + conv[i]["NumRegistro"] + ');" style = "width:auto !important" > <i class="fas fa-trash-alt"></i></button >';
+                                    rData = [
+                                        conv[i]["Id"],
+                                        conv[i]["Rfc"],
+                                        conv[i]["Nombre"]
+                                    ]
+                                    var val = conv[i]["Rfc"];
+                                    if (val == "null" || val == "" || val == null)
+                                        val = "";
+                                    //var n = conv[i]["Rfc"] + ' - ' + conv[i]["Nombre"];
+                                    var n = conv[i]["Nombre"];
+                                    $('#c1').append('<option value="' + val + '">' + val + ' - ' + n + '</option>')
+
+                                }
+                                setTimeout(function () {
+                                    if (auxC != "") {
+                                        console.log(auxC);
+                                        $.each(auxC.split(","), function (i, e) {
+                                            $("#c1 option[value='" + e + "']").prop("selected", true);
+                                        });
+
+                                    }
+                                    setTimeout(function () {
+                                        $("#c1").val($("#c1").val()).trigger('change');
+                                    }, 500)
+
+                                }, 500)
+                            }
+                        }
+                        break;
+                    case 10:
+                        if (data.r == 1) {
+                            if (data.Error == "Correcto") {
+                                $("#mdlEnviar").modal("hide");
+                                MNotif("Se ha enviado el correo.", "success");
+                            }
+                            
+                        }
+                        else { MNotif("Ocurrió un error al enviar el correo", "error") }
+                        if (data.Error != "Correcto") {
+                            $("#mdlEnviar").modal("hide");
+                            MNotif("Ocurrió un error al enviar el correo " + data.Error, "warning")
+                        }
+                        break;
+                    case 11:
+                        console.log(data);
+                        if (data.r == 1) {
+                            LimpiarCampos();
+                            filtrarF();
+                            $("#ModalPre").modal("hide")
+                            MNotif("Se realizó el preregistro con éxito.", "success");
+
+                        }
+                        else if (data.Error != "Correcto") {
+                            $("#mdlEnviar").modal("hide");
+                            MNotif("Ocurrió un error al enviar el correo " + data.Error, "warning")
+                        }
+                        else {
+                            MNotif("Ocurrió un error al crear el preregistro", "error") 
+                        }
+                        break;
+                    case 12:
+                        if (data.r = 1) {
+                            console.log(data);
+                            if (data.Usuario.NumRegistro != "" && data.Usuario.NumRegistro != null) {
+
+                                $("#tpers").val(data.Usuario.TipoPersona_ID);
+                                $("#tpers").trigger("change");
+
+                                $("#fnombre").val(data.Usuario.Nombre);
+                                $("#apa").val(data.Usuario.ApellidoPaterno);
+                                $("#ama").val(data.Usuario.ApellidoMaterno);
+
+                                $("#ncomer").val(data.Usuario.NombreComercial);
+                                $("#rsoci").val(data.Usuario.RazonSocial);
+
+                                $("#email").val(data.Usuario.Email);
+                                $("#rfc").val(data.Usuario.RFC);
+
+                                $("#icompr").val(data.Usuario.MontoEsperado);
+
+                                $("#cprove").val(data.Usuario.GiroEmpresa);
+                                $("#cprove").trigger("change");
+
+                                $("#ModalPre").modal("show")
+                            }
+                        }
+                        break;
+
+                }
+            } catch (err) {
+                $("#DivLoader").hide(); MNotif("Ocurrió un error al recibir la respuesta del servidor, f:" + Id, "error")
+                console.log(err);
+            }
+            $("#DivLoader").hide();
+        }
+
+        $(document).on("click", ".ClickSolicitud", function () {
+            $("#PanelRight").show();
+            Solicitud_ID = $(this).attr('id');
+
+
+            var div_cmp = document.getElementById('ContenedorRC');
+
+            var values = div_cmp.children;
+
+            for (x = 0; x < values.length; x++) {
+
+                 values[x].className = "ClickSolicitud";
+
+            }
+            $(this).addClass('bordeS');
+
+
+            //console.log(Solicitud_ID);
+            if (Solicitud_ID) {
+                var dataID = {
+                    id: Solicitud_ID
+                };
+                AjaxGenerico(4, "/Consulta/Solicitud", dataID)
+            }
+        })
+
+    function OFal(id) {
+        var data = {
+            "id":id
+        }
+        //console.log(data);
+        AjaxGenerico(5, "/ListGeneral/ListDocFaltantes", data);
+
+    }
+
+    function llenaTablaC() {
+
+        var idM = $("#idMed1").val();
+        var n = $("#idMedC").val();
+        if (idM == "" && n =="") {
+            MNotif("Ingrese un ID de Proveedor o Nombre de proveedor para continuar", "info");
+            return;
+        }
+        var data = {
+            "idMed": idM,
+            "n": n,
+        }
+
+        AjaxGenerico(6,"/ListGeneral/llenaTlbC",data);
+    }
+
+    $("#BConvenio").click(function () {
+
+        var dt = {};
+        AjaxGenerico(8, '/ListGeneral/CosnultaConvenios', dt);
+    });
+    setTimeout(function () {
+        //tblConvenio.columns.adjust().draw();
+        llenaConvenio();
+    },
+        500
+    )
+
+    function llenaConvenio(){
+        var dt = {};
+        //se comento esto por q no se usa en proveedores
+        //AjaxGenerico(9, '/ListGeneral/CosnultaConvenios', dt);
+    }
+
+
+
+</script>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsoap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:tns="urn:sap-com:document:sap:soap:functions:mc-style" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:n1="urn:sap-com:document:sap:rfc:functions" xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:sap-com:document:sap:soap:functions:mc-style" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:documentation>
+    <sidl:sidl xmlns:sidl="http://www.sap.com/2007/03/sidl" />
+  </wsdl:documentation>
+  <wsdl:types>
+    <xsd:schema attributeFormDefault="qualified" targetNamespace="urn:sap-com:document:sap:rfc:functions">
+      <xsd:simpleType name="char16">
+        <xsd:restriction base="xsd:string">
+          <xsd:maxLength value="16" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="char25">
+        <xsd:restriction base="xsd:string">
+          <xsd:maxLength value="25" />
+        </xsd:restriction>
+      </xsd:simpleType>
+    </xsd:schema>
+    <xsd:schema xmlns:n0="urn:sap-com:document:sap:rfc:functions" attributeFormDefault="qualified" targetNamespace="urn:sap-com:document:sap:soap:functions:mc-style">
+      <xsd:import namespace="urn:sap-com:document:sap:rfc:functions" />
+      <xsd:element name="ZmfWsValidaRfc69b">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Rfc" type="n0:char16" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ZmfWsValidaRfc69bResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Status" type="n0:char25" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="ZmfWsValidaRfc69b">
+    <wsdl:part name="parameters" element="tns:ZmfWsValidaRfc69b" />
+  </wsdl:message>
+  <wsdl:message name="ZmfWsValidaRfc69bResponse">
+    <wsdl:part name="parameter" element="tns:ZmfWsValidaRfc69bResponse" />
+  </wsdl:message>
+  <wsdl:portType name="ZWS_VALIDACION_RFC_69B">
+    <wsdl:documentation>
+      <sapdoc:sapdoc xmlns:sapdoc="urn:sap:esi:documentation">
+        <sapdoc:docitem docURL="http://QAS-ECC.starmed.com.mx:8002/sap/bc/esdt/docu/sd_text?sap-client=500&amp;sd_name=ZWS_VALIDACION_RFC_69B" />
+      </sapdoc:sapdoc>
+    </wsdl:documentation>
+    <wsdl:operation name="ZmfWsValidaRfc69b">
+      <wsdl:input message="tns:ZmfWsValidaRfc69b" />
+      <wsdl:output message="tns:ZmfWsValidaRfc69bResponse" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="z_ws_validacion_rfc_69b" type="tns:ZWS_VALIDACION_RFC_69B">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ZmfWsValidaRfc69b">
+      <soap:operation soapAction="urn:sap-com:document:sap:soap:functions:mc-style:ZWS_VALIDACION_RFC_69B:ZmfWsValidaRfc69bRequest" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Z_WS_VALIDACION_RFC_69B">
+    <wsdl:port name="z_ws_validacion_rfc_69b" binding="tns:z_ws_validacion_rfc_69b">
+      <soap:address location="http://QAS-ECC.starmed.com.mx:8002/sap/bc/srt/rfc/sap/zws_validacion_rfc_69b/500/z_ws_validacion_rfc_69b/z_ws_validacion_rfc_69b" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

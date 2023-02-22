@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsoap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:tns="urn:sap-com:document:sap:rfc:functions" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" targetNamespace="urn:sap-com:document:sap:rfc:functions" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:documentation>
+    <sidl:sidl xmlns:sidl="http://www.sap.com/2007/03/sidl" />
+  </wsdl:documentation>
+  <wsp:UsingPolicy wsdl:required="true" />
+  <wsp:Policy wsu:Id="BN__zfi_ws_crear_proveedor">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <sapattahnd:Enabled xmlns:sapattahnd="http://www.sap.com/710/features/attachment/">false</sapattahnd:Enabled>
+        <saptrnbnd:OptimizedMimeSerialization xmlns:saptrnbnd="http://schemas.xmlsoap.org/ws/2004/09/policy/optimizedmimeserialization" wsp:Optional="true" />
+        <wsaw:UsingAddressing xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" wsp:Optional="true" />
+      </wsp:All>
+      <wsp:All>
+        <sapattahnd:Enabled xmlns:sapattahnd="http://www.sap.com/710/features/attachment/">false</sapattahnd:Enabled>
+        <saptrnbnd:OptimizedXMLTransfer uri="http://xml.sap.com/2006/11/esi/esp/binxml" xmlns:saptrnbnd="http://www.sap.com/webas/710/soap/features/transportbinding/" wsp:Optional="true" />
+        <wsaw:UsingAddressing xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" wsp:Optional="true" />
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
+  <wsp:Policy wsu:Id="BN__zfi_ws_crear_proveedor_soap12">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <sapattahnd:Enabled xmlns:sapattahnd="http://www.sap.com/710/features/attachment/">false</sapattahnd:Enabled>
+        <saptrnbnd:OptimizedMimeSerialization xmlns:saptrnbnd="http://schemas.xmlsoap.org/ws/2004/09/policy/optimizedmimeserialization" wsp:Optional="true" />
+        <wsaw:UsingAddressing xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" wsp:Optional="true" />
+      </wsp:All>
+      <wsp:All>
+        <sapattahnd:Enabled xmlns:sapattahnd="http://www.sap.com/710/features/attachment/">false</sapattahnd:Enabled>
+        <saptrnbnd:OptimizedXMLTransfer uri="http://xml.sap.com/2006/11/esi/esp/binxml" xmlns:saptrnbnd="http://www.sap.com/webas/710/soap/features/transportbinding/" wsp:Optional="true" />
+        <wsaw:UsingAddressing xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" wsp:Optional="true" />
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
+  <wsp:Policy wsu:Id="IF__zfi_ws_crear_proveedor">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <sapsession:Session xmlns:sapsession="http://www.sap.com/webas/630/soap/features/session/">
+          <sapsession:enableSession>false</sapsession:enableSession>
+        </sapsession:Session>
+        <sapcentraladmin:CentralAdministration xmlns:sapcentraladmin="http://www.sap.com/webas/700/soap/features/CentralAdministration/" wsp:Optional="true">
+          <sapcentraladmin:BusinessApplicationID>E9EE08164021C1F180B7005056A43E49</sapcentraladmin:BusinessApplicationID>
+        </sapcentraladmin:CentralAdministration>
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
+  <wsp:Policy wsu:Id="OP__ZFI_WS_CREAR_PROVEEDOR">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <saptrhnw05:required xmlns:saptrhnw05="http://www.sap.com/NW05/soap/features/transaction/">no</saptrhnw05:required>
+        <sapcomhnd:enableCommit xmlns:sapcomhnd="http://www.sap.com/NW05/soap/features/commit/">false</sapcomhnd:enableCommit>
+        <sapblock:enableBlocking xmlns:sapblock="http://www.sap.com/NW05/soap/features/blocking/">true</sapblock:enableBlocking>
+        <saprmnw05:enableWSRM xmlns:saprmnw05="http://www.sap.com/NW05/soap/features/wsrm/">false</saprmnw05:enableWSRM>
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
+  <wsdl:types>
+    <xsd:schema attributeFormDefault="qualified" targetNamespace="urn:sap-com:document:sap:rfc:functions">
+      <xsd:simpleType name="char1">
+        <xsd:restriction base="xsd:string">
+          <xsd:maxLength value="1" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="char10">
+        <xsd:restriction base="xsd:string">
+          <xsd:maxLength value="10" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="char15">
+        <xsd:restriction base="xsd:string">
+          <xsd:maxLength value="15" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="char16">
+        <xsd:restriction base="xsd:string">
+          <xsd:maxLength value="16" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="char18">
+        <xsd:restriction base="xsd:string">
+          <xsd:maxLength value="18" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="char2">
+        <xsd:restriction base="xsd:string">
+          <xsd:maxLength value="2" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="char20">
+        <xsd:restriction base="xsd:string">
+          <xsd:maxLength value="20" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="char28">
+        <xsd:restriction base="xsd:string">
+          <xsd:maxLength value="28" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="char3">
+        <xsd:restriction base="xsd:string">
+          <xsd:maxLength value="3" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="char31">
+        <xsd:restriction base="xsd:string">
+          <xsd:maxLength value="31" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="char35">
+        <xsd:restriction base="xsd:string">
+          <xsd:maxLength value="35" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="char4">
+        <xsd:restriction base="xsd:string">
+          <xsd:maxLength value="4" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="char5">
+        <xsd:restriction base="xsd:string">
+          <xsd:maxLength value="5" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="char60">
+        <xsd:restriction base="xsd:string">
+          <xsd:maxLength value="60" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="char80">
+        <xsd:restriction base="xsd:string">
+          <xsd:maxLength value="80" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="cuky5">
+        <xsd:restriction base="xsd:string">
+          <xsd:maxLength value="5" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="lang">
+        <xsd:restriction base="xsd:string">
+          <xsd:maxLength value="1" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="string">
+        <xsd:restriction base="xsd:string" />
+      </xsd:simpleType>
+      <xsd:element name="ZFI_WS_CREAR_PROVEEDOR">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="0" name="BUSQCRI1" type="tns:char10" />
+            <xsd:element minOccurs="0" name="CALLE" type="tns:char35" />
+            <xsd:element minOccurs="0" name="CODBANCO" type="tns:char15" />
+            <xsd:element minOccurs="0" name="CODBANCO2" type="tns:char15" />
+            <xsd:element minOccurs="0" name="CODPOSTA" type="tns:char10" />
+            <xsd:element minOccurs="0" name="COLONIA" type="tns:char35" />
+            <xsd:element minOccurs="0" name="CONDPAG2" type="tns:char4" />
+            <xsd:element minOccurs="0" name="CONDPAGO" type="tns:char4" />
+            <xsd:element minOccurs="0" name="CTASOCIA" type="tns:char10" />
+            <xsd:element minOccurs="0" name="CURP" type="tns:char18" />
+            <xsd:element minOccurs="0" name="CVEBANCO" type="tns:char5" />
+            <xsd:element minOccurs="0" name="CVECLASI" type="tns:char3" />
+            <xsd:element minOccurs="0" name="EMAIL" type="tns:char80" />
+            <xsd:element minOccurs="0" name="EXT1" type="tns:char10" />
+            <xsd:element minOccurs="0" name="GPOTESOR" type="tns:char10" />
+            <xsd:element minOccurs="0" name="GRUPOCTA" type="tns:char4" />
+            <xsd:element minOccurs="0" name="IDIOMA" type="tns:lang" />
+            <xsd:element minOccurs="0" name="INCONTE1" type="tns:char3" />
+            <xsd:element minOccurs="0" name="INCONTE2" type="tns:char28" />
+            <xsd:element minOccurs="0" name="INDRETE2" type="tns:char2" />
+            <xsd:element minOccurs="0" name="INDRETEN" type="tns:char2" />
+            <xsd:element minOccurs="0" name="INDUPFAC" type="tns:char1" />
+            <xsd:element minOccurs="0" name="MONPEDID" type="tns:cuky5" />
+            <xsd:element minOccurs="0" name="NOMPROV1" type="tns:char35" />
+            <xsd:element minOccurs="0" name="NOMPROV2" type="tns:char35" />
+            <xsd:element minOccurs="0" name="NOMPROV3" type="tns:char35" />
+            <xsd:element minOccurs="0" name="NOMPROV4" type="tns:char35" />
+            <xsd:element minOccurs="0" name="NUMACRPRO" type="tns:char10" />
+            <xsd:element minOccurs="0" name="NUMCLIEN" type="tns:char10" />
+            <xsd:element minOccurs="0" name="NUMCTABA" type="tns:char18" />
+            <xsd:element minOccurs="0" name="NUMCTABA2" type="tns:char18" />
+            <xsd:element minOccurs="0" name="NUMEXTER" type="tns:char10" />
+            <xsd:element minOccurs="0" name="ORGCOMPR" type="tns:char4" />
+            <xsd:element minOccurs="0" name="PAIS" type="tns:char3" />
+            <xsd:element minOccurs="0" name="PAISBANC" type="tns:char3" />
+            <xsd:element minOccurs="0" name="PAISBANC2" type="tns:char3" />
+            <xsd:element minOccurs="0" name="PERSOFIS" type="tns:char1" />
+            <xsd:element minOccurs="0" name="POBLACIO" type="tns:char35" />
+            <xsd:element minOccurs="0" name="RAMO" type="tns:char4" />
+            <xsd:element minOccurs="0" name="REFERENC" type="tns:char20" />
+            <xsd:element minOccurs="0" name="REFERENC2" type="tns:char20" />
+            <xsd:element minOccurs="0" name="REGION" type="tns:char3" />
+            <xsd:element minOccurs="0" name="RFC" type="tns:char16" />
+            <xsd:element minOccurs="0" name="SOCIEDAD" type="tns:char4" />
+            <xsd:element minOccurs="0" name="SUJETO1" type="tns:char1" />
+            <xsd:element minOccurs="0" name="SUJETO2" type="tns:char1" />
+            <xsd:element minOccurs="0" name="TELEFFAX" type="tns:char31" />
+            <xsd:element minOccurs="0" name="TELEFONO" type="tns:char16" />
+            <xsd:element minOccurs="0" name="TELEFONO2" type="tns:char16" />
+            <xsd:element minOccurs="0" name="TIPOBCOINT" type="tns:char4" />
+            <xsd:element minOccurs="0" name="TIPORET2" type="tns:char2" />
+            <xsd:element minOccurs="0" name="TIPORETE" type="tns:char2" />
+            <xsd:element minOccurs="0" name="TITULARC" type="tns:char60" />
+            <xsd:element minOccurs="0" name="TITULARC2" type="tns:char60" />
+            <xsd:element minOccurs="0" name="TRAMIENT" type="tns:char15" />
+            <xsd:element minOccurs="0" name="VERFACTU" type="tns:char1" />
+            <xsd:element minOccurs="0" name="VIASPAGO" type="tns:char10" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ZFI_WS_CREAR_PROVEEDORResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="V_MENSAJE" type="tns:string" />
+            <xsd:element name="V_NUM_PROV" type="tns:char10" />
+            <xsd:element name="V_SUBRC" type="xsd:int" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="ZFI_WS_CREAR_PROVEEDOR">
+    <wsdl:part name="parameters" element="tns:ZFI_WS_CREAR_PROVEEDOR" />
+  </wsdl:message>
+  <wsdl:message name="ZFI_WS_CREAR_PROVEEDORResponse">
+    <wsdl:part name="parameter" element="tns:ZFI_WS_CREAR_PROVEEDORResponse" />
+  </wsdl:message>
+  <wsdl:portType name="zfi_ws_crear_proveedor">
+    <wsdl:documentation>
+      <sapdoc:sapdoc xmlns:sapdoc="urn:sap:esi:documentation">
+        <sapdoc:docitem docURL="http://QAS-ECC.starmed.com.mx:8002/sap/bc/esdt/docu/sd_text?sap-client=500&amp;sd_name=ZFI_WS_CREAR_PROVEEDOR" />
+      </sapdoc:sapdoc>
+    </wsdl:documentation>
+    <wsp:Policy>
+      <wsp:PolicyReference URI="#IF__zfi_ws_crear_proveedor" />
+    </wsp:Policy>
+    <wsdl:operation name="ZFI_WS_CREAR_PROVEEDOR">
+      <wsp:Policy>
+        <wsp:PolicyReference URI="#OP__ZFI_WS_CREAR_PROVEEDOR" />
+      </wsp:Policy>
+      <wsdl:input message="tns:ZFI_WS_CREAR_PROVEEDOR" />
+      <wsdl:output message="tns:ZFI_WS_CREAR_PROVEEDORResponse" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="zfi_ws_crear_proveedor" type="tns:zfi_ws_crear_proveedor">
+    <wsp:Policy>
+      <wsp:PolicyReference URI="#BN__zfi_ws_crear_proveedor" />
+    </wsp:Policy>
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ZFI_WS_CREAR_PROVEEDOR">
+      <soap:operation soapAction="urn:sap-com:document:sap:rfc:functions:zfi_ws_crear_proveedor:ZFI_WS_CREAR_PROVEEDORRequest" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="zfi_ws_crear_proveedor_soap12" type="tns:zfi_ws_crear_proveedor">
+    <wsp:Policy>
+      <wsp:PolicyReference URI="#BN__zfi_ws_crear_proveedor_soap12" />
+    </wsp:Policy>
+    <wsoap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ZFI_WS_CREAR_PROVEEDOR">
+      <wsoap12:operation soapAction="urn:sap-com:document:sap:rfc:functions:zfi_ws_crear_proveedor:ZFI_WS_CREAR_PROVEEDORRequest" style="document" />
+      <wsdl:input>
+        <wsoap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <wsoap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ZFI_WS_CREAR_PROVEEDOR">
+    <wsdl:port name="zfi_ws_crear_proveedor" binding="tns:zfi_ws_crear_proveedor">
+      <soap:address location="http://QAS-ECC.starmed.com.mx:8002/sap/bc/srt/rfc/sap/zfi_ws_crear_proveedor/500/zfi_ws_crear_proveedor/zfi_ws_crear_proveedor" />
+    </wsdl:port>
+    <wsdl:port name="zfi_ws_crear_proveedor_soap12" binding="tns:zfi_ws_crear_proveedor_soap12">
+      <wsoap12:address location="http://QAS-ECC.starmed.com.mx:8002/sap/bc/srt/rfc/sap/zfi_ws_crear_proveedor/500/zfi_ws_crear_proveedor/zfi_ws_crear_proveedor" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
