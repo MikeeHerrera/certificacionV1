@@ -1,0 +1,284 @@
+﻿
+
+input[type=date]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    display: none;
+}
+
+
+
+.kv-file-remove {
+    visibility: hidden;
+}
+
+.Labelcabecero {
+    color: #999999;
+    /*font-weight: 700;*/
+}
+
+.LabelStatus {
+    color: black !important;
+    /*font-size: 14px;*/
+    /*font-weight: 700*/
+}
+
+.DivSec {
+    background-color: #ebe9e9;
+}
+
+.LabelBlack {
+    color: #4b4e53;
+    /*font-weight: 700;*/
+}
+
+.colorBtnsResp {
+    background-color: orange;
+    border-radius: 20px;
+    color: white;
+    /*width: 20px;
+        height:20px;*/
+    font-size: 8px;
+}
+
+.colorBtnsRespSuc {
+    background-color: green;
+    border-radius: 20px;
+    color: white;
+    /*width: 20px;
+        height:20px;*/
+    font-size: 8px;
+}
+
+.file-drop-zone {
+    height: 45vh !important;
+    overflow: auto;
+}
+
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+    color: white !important;
+    background: #889bbd;
+    background-color: #889bbd !important;
+}
+
+.nav-rpsif .nav-link.active, .nav-rpsif .show > .nav-link {
+    color: white !important;
+    background: #889bbd;
+    background-color: #889bbd !important;
+}
+
+.nav-link {
+    padding: 0.5rem 0.5rem;
+}
+
+    .nav-link.active, .nav-rpsif .show > .nav-link {
+        color: white !important;
+        background: #6680ab;
+        background-color: #6680ab !important;
+    }
+
+a:hover, a {
+    color: #4b4e53;
+}
+
+input[type=number] {
+    border-radius: 50px;
+}
+
+.dataTables_scrollHeadInner {
+    /*width: 100% !important;*/
+}
+
+div.dataTables_scrollHead table.dataTable {
+    width: 100% !important;
+}
+
+input[type=date]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    display: none;
+}
+
+
+.kv-file-remove {
+    visibility: hidden;
+}
+
+.Labelcabecero {
+    color: #999999;
+    /*font-weight: 700;*/
+}
+
+.LabelStatus {
+    color: white;
+    /*font-size: 14px;*/
+    /*font-weight: 700*/
+}
+
+.DivSec {
+    background-color: #ebe9e9;
+}
+
+.LabelBlack {
+    color: #4b4e53;
+    /*font-weight: 700;*/
+}
+
+.colorBtnsResp {
+    background-color: orange;
+    border-radius: 20px;
+    color: white;
+    /*width: 20px;
+        height:20px;*/
+    font-size: 8px;
+}
+
+.colorBtnsRespSuc {
+    background-color: green;
+    border-radius: 20px;
+    color: white;
+    /*width: 20px;
+        height:20px;*/
+    font-size: 8px;
+}
+
+.file-drop-zone {
+    height: 45vh !important;
+    overflow: auto;
+}
+
+.control-label {
+    font-family: HelveticaNeue !important;
+}
+
+.align-left {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: flex-end !important;
+}
+
+.align-right {
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: flex-end !important;
+}
+
+.label-left {
+    justify-content: flex-start !important;
+}
+
+.bold {
+    font-weight: bold;
+}
+
+/*.row {
+        align-items: flex-end !important;
+    }*/
+
+
+.form-control {
+    height: 28px !important;
+    width: 100% !important;
+}
+
+.md-textarea {
+    height: 60px !important;
+}
+
+div.dataTables_wrapper div.dataTables_length select {
+    width: 100px !important;
+}
+
+div.dataTables_wrapper div.dataTables_filter input {
+    width: 100px !important;
+}
+
+#ModalCIe .modal-body {
+    max-height: 90vh !important;
+}
+
+#ModalCIE .modal-content {
+    height: 610px !important;
+}
+
+.file-drop-zone {
+    height: 45vh !important;
+    overflow: auto;
+}
+
+.kv-file-remove {
+    visibility: hidden;
+}
+
+.card {
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+    border: 0;
+    border: none !important;
+}
+
+.dataTables_scrollHeadInner {
+    /*width: 100% !important;*/
+}
+
+.table-striped {
+    width: 100% !important;
+}
+
+table.dataTable thead > tr > th.sorting_asc, table.dataTable thead > tr > th.sorting_desc, table.dataTable thead > tr > th.sorting, table.dataTable thead > tr > td.sorting_asc, table.dataTable thead > tr > td.sorting_desc, table.dataTable thead > tr > td.sorting {
+    background-color: #008aad;
+    color: white;
+}
+.sorting_disabled {
+    background-color: #008aad !important;
+    color: white;
+    border-color: #008aad !important;
+}
+
+div.dataTables_wrapper div.dataTables_filter label {
+    justify-content: flex-end !important;
+}
+
+div.dataTables_wrapper div.dataTables_length label {
+    justify-content: flex-start !important;
+}
+
+.bootstrap-switch {
+    width: 68px !important;
+}
+
+    .bootstrap-switch .bootstrap-switch-container {
+        width: 99px !important;
+    }
+
+.form-inline .form-control {
+    width: 100px;
+}
+
+.sw {
+    width: 100px;
+    position: absolute;
+    z-index: 3;
+    top: 50px;
+    right: 10px;
+}
+
+.imp {
+    float: right;
+    margin-top: 5px;
+    margin-right: 10px;
+}
+
+.imp2 {
+    position: absolute;
+    z-index: 3;
+    top: 73px;
+    right: 77px;
+}
+
+.bordeS {
+    border: 2px solid grey;
+}
+
+.clum-center {
+}
+
+

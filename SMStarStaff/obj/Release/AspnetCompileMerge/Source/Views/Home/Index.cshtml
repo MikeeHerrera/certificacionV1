@@ -1,0 +1,95 @@
+﻿@{
+    ViewBag.Title = "Index";
+}
+<style>
+
+    .jumbotron {
+        background: url(../../Images/headerindex.jpg) no-repeat center center;
+        -webkit-background-size: cover;
+        -moz-background-size: cover;
+        -o-background-size: cover;
+        background-size: cover;
+        min-height: 400px;
+        color: #ffffff;
+    }
+    #bgImageMain {
+        background-image: url(../Images/BannerBienvenida.png);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        height: 531px !important;
+        overflow:hidden;
+    }
+</style>
+<!--<div class="jumbotron">
+
+</div>
+-->
+<div style="">
+
+    <div id="menu" style="padding:0px">
+        <div class="row col-12" style="justify-content:center;padding:0px;">
+            <div id="bgImageMain" style="max-height: 531px; right: 0; width: 100%; position: absolute;overflow: hidden;"></div>
+        </div>
+
+
+    </div>
+</div>
+
+<!--</div>-->
+<script>
+
+    history.pushState('', '', '/Home/Index');
+    $(document.body).addClass('sidebar-lg-show');
+
+    $(document).ready(function () {
+        Notificaciones();
+    });
+
+    async function Notificaciones() {
+        if (@Session["F36"].ToString() == "1") {
+            AjaxGenerico(0, "/Home/NotificacionesDocumentos", {});
+        }
+
+        if (@Session["F37"].ToString() == "1") {
+            AjaxGenerico(1, "/Home/NotificacionesProveedores", {});
+        }
+
+    }
+
+    function RespuestaAjax(Id, data) {
+        try {
+            switch (Id) {
+
+                case 0:
+                    if (data.r == 1) {
+                        MNotif("Tiene " + data.Numero + " documentos vencidos o por vencer", "info");
+                    }
+
+                    else {
+                        MNotif("Ocurrió un error:" + data.error, "error");
+                    }
+
+                    break;
+                case 1:
+                    if (data.r == 1) {
+                        MNotif("Tiene " + data.Numero + " especialdades pendientes de alta", "info");
+                    }
+                    else {
+                        MNotif("Ocurrió un error:" + data.Error, "error");
+                    }
+                    break;
+                default:
+
+                    break;
+
+            }
+        } catch (err) {
+            $("#DivLoader").hide(); MNotif("Ocurrió un error al recibir la respuesta del servidor, f:" + Id, "error")
+            console.log(err);
+        }
+        $("#DivLoader").hide();
+    }
+
+
+</script>

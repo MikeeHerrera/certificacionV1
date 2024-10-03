@@ -1,0 +1,506 @@
+D:\1. Star Medica\Project\SMStarStaff\bin\SMStarStaff.dll.config
+D:\1. Star Medica\Project\SMStarStaff\bin\SMStarStaff.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\SMStarStaff.pdb
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\csc.exe
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\csc.exe.config
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\csc.rsp
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\csi.exe
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\csi.exe.config
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\csi.rsp
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\Microsoft.CodeAnalysis.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\Microsoft.CSharp.Core.targets
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\Microsoft.Managed.Core.targets
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\Microsoft.VisualBasic.Core.targets
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.AppContext.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.Collections.Immutable.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.Console.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.Diagnostics.StackTrace.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.IO.Compression.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.IO.FileSystem.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.IO.FileSystem.Primitives.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.IO.Pipes.AccessControl.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.IO.Pipes.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.Reflection.Metadata.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.Security.AccessControl.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.Security.Claims.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.Security.Cryptography.Encoding.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.Security.Cryptography.Primitives.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.Security.Principal.Windows.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.Text.Encoding.CodePages.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.ValueTuple.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.Xml.ReaderWriter.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.Xml.XmlDocument.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.Xml.XPath.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\System.Xml.XPath.XDocument.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\vbc.exe
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\vbc.exe.config
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\vbc.rsp
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\VBCSCompiler.exe
+D:\1. Star Medica\Project\SMStarStaff\bin\roslyn\VBCSCompiler.exe.config
+D:\1. Star Medica\Project\SMStarStaff\bin\Antlr3.Runtime.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\EntityFramework.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\EntityFramework.SqlServer.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\EPPlus.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\itextsharp.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.AspNet.Identity.Core.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.AspNet.Identity.EntityFramework.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.AspNet.Identity.Owin.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.Owin.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.Owin.Host.SystemWeb.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.Owin.Security.Cookies.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.Owin.Security.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.Owin.Security.Facebook.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.Owin.Security.Google.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.Owin.Security.MicrosoftAccount.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.Owin.Security.OAuth.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.Owin.Security.Twitter.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.Web.Infrastructure.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\Newtonsoft.Json.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\OfficeOpenXml.Core.ExcelPackage.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\Owin.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\QRCoder.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\System.Drawing.Common.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\System.IO.Packaging.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\System.Net.Http.Formatting.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\System.Web.Helpers.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\System.Web.Http.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\System.Web.Http.WebHost.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\System.Web.Mvc.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\System.Web.Optimization.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\System.Web.Razor.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\System.Web.WebPages.Deployment.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\System.Web.WebPages.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\System.Web.WebPages.Razor.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\WebGrease.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\EPPlus.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\itextsharp.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\OfficeOpenXml.Core.ExcelPackage.pdb
+D:\1. Star Medica\Project\SMStarStaff\bin\System.Net.Http.Formatting.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\System.Web.Http.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\System.Web.Http.WebHost.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\System.Web.Helpers.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\System.Web.Mvc.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\System.Web.Optimization.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\System.Web.Razor.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\System.Web.WebPages.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\System.Web.WebPages.Deployment.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\System.Web.WebPages.Razor.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\Newtonsoft.Json.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\Antlr3.Runtime.pdb
+D:\1. Star Medica\Project\SMStarStaff\bin\EntityFramework.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\EntityFramework.SqlServer.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.AspNet.Identity.Core.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.AspNet.Identity.Owin.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.AspNet.Identity.EntityFramework.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.Owin.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.Owin.Host.SystemWeb.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.Owin.Security.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.Owin.Security.Facebook.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.Owin.Security.Cookies.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.Owin.Security.Google.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.Owin.Security.Twitter.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.Owin.Security.MicrosoftAccount.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.Owin.Security.OAuth.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\es\System.Net.Http.Formatting.resources.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\es\System.Web.Http.resources.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\es\System.Web.Http.WebHost.resources.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\es\System.Web.Helpers.resources.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\es\System.Web.Mvc.resources.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\es\System.Web.Optimization.resources.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\es\System.Web.Razor.resources.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\es\System.Web.WebPages.resources.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\es\System.Web.WebPages.Deployment.resources.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\es\System.Web.WebPages.Razor.resources.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\es\EntityFramework.resources.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\es\EntityFramework.SqlServer.resources.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\es\Microsoft.AspNet.Identity.Core.resources.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\es\Microsoft.AspNet.Identity.Owin.resources.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\es\Microsoft.AspNet.Identity.EntityFramework.resources.dll
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Inicial.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.roles.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.catalogos.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.modcatalogo2.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.modregion.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.modEstadoCurp.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.estatus.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.estatus2.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ciudad.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.confEspecialidades.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.modificarelacion.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.mods.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.configuracion.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.doctos.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.doctos2.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.perfilesconf.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.perfilesconf2.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.nombredoc.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.bitacora.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.bitacoraNumeroR.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.fechana.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.cambioFechas.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.merge.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.especialidad.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.convenio.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.nacionalidad.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.cov.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.folio.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.idmedico.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.revisiondoc.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.mergebranch.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.aceptnull.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.verificacion.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.merge2.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.cambiodocestatus.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.cajuste.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Aseguradoras.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.aseg.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.credencialGenerada.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.medicosCreden.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.vigencia.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.envioBndera.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.envioBndera2.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.fechaMod.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ifepass.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.fechas.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.nw.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.mensajesCorreo.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.mensajesCorreo2.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.datosdefault.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.datosdefault2.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.fecMed.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.temp.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.TblConf.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.especdsccorta.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.unimedcorreost.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.htr.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.unidadTermino.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.configAlarm.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ActivoJerarquia.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.nomComercialPaisesInDatosGenerales.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Bancos.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Documento.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Catalogo_Documento.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.GiroEmpresa.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ActividadEconomicaTable.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Catalogo_Actividad_Economica.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Catalogo_Actividad_Economica1.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Catalogo_Actividad_Economica2.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Documento1.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Documento2.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.clientesProveedor.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.DatosGenerales.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Datos_Generales.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.banderaCorreoDatosGenerales.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ProveedorGUID.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Autorizacion.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Catalogo_Estatus.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ExpiryDate.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ListaNegra.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.autorizacionUsersNet.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.AutorizacionXProveedor.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.AutorizacionXProveedorDos.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.DatosGeneralesAutorizacionCertificacion.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.AutorizacionXProveedorAutorizacion.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.AutorizacionXProveedorNumRegistro.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ASPNETUsersCatalogoAutorizacion.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Catalogo_Ramos.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.MontoEsperado.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.GrupoCuentas.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Catalogo_Dias_Credito.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ProveedorSAP.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ProveedorSAP_EspecialidadXSolicitud.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.AnioEjercicio.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ContratosXProveedor21.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ContratosXProveedorNombreOriginal.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.FinVigenciaContratos.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.CompletoContratos.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.tipoautorizacionesxproveedor.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.MontoEsperadoPorCategoria.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.MontoAnualEspecialidadesXSolicitud.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.AnexosXProveedor.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.anexossinfechas.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.EspecialidadMontoEsperado.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.CartasXProveedor.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.DocumentosXActualizar.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.Migrations.DocumentosXActualizar2.resources
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.csproj.GenerateResource.cache
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.csproj.CoreCompileInputs.cache
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.csproj.CopyComplete
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.dll
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.pdb
+D:\1. Star Medica\Project\SMStarStaff\bin\Syncfusion.Compression.Portable.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\Syncfusion.Licensing.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\Syncfusion.Pdf.Portable.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\System.Text.Encoding.CodePages.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\Syncfusion.Compression.Portable.xml
+D:\1. Star Medica\Project\SMStarStaff\bin\Syncfusion.Pdf.Portable.xml
+D:\1. Star Medica\Project\SMStarStaff\obj\Debug\SMStarStaff.csproj.AssemblyReference.cache
+D:\1. Star Medica\Project\SMStarStaff\bin\DinkToPdf.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\System.Reflection.TypeExtensions.dll
+D:\1. Star Medica\Project\SMStarStaff\bin\DinkToPdf.pdb
+D:\1. Star Medica\Project\SMStarStaff\bin\DinkToPdf.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\SMStarStaff.dll.config
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\SMStarStaff.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\SMStarStaff.pdb
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\csc.exe
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\csc.exe.config
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\csc.rsp
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\csi.exe
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\csi.exe.config
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\csi.rsp
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\Microsoft.CodeAnalysis.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\Microsoft.CSharp.Core.targets
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\Microsoft.Managed.Core.targets
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\Microsoft.VisualBasic.Core.targets
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.AppContext.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.Collections.Immutable.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.Console.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.Diagnostics.StackTrace.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.IO.Compression.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.IO.FileSystem.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.IO.FileSystem.Primitives.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.IO.Pipes.AccessControl.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.IO.Pipes.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.Reflection.Metadata.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.Security.AccessControl.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.Security.Claims.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.Security.Cryptography.Encoding.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.Security.Cryptography.Primitives.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.Security.Principal.Windows.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.Text.Encoding.CodePages.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.ValueTuple.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.Xml.ReaderWriter.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.Xml.XmlDocument.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.Xml.XPath.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\System.Xml.XPath.XDocument.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\vbc.exe
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\vbc.exe.config
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\vbc.rsp
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\VBCSCompiler.exe
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\roslyn\VBCSCompiler.exe.config
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Antlr3.Runtime.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\DinkToPdf.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\EntityFramework.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\EntityFramework.SqlServer.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\EPPlus.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\itextsharp.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.AspNet.Identity.Core.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.AspNet.Identity.EntityFramework.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.AspNet.Identity.Owin.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.Owin.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.Owin.Host.SystemWeb.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.Owin.Security.Cookies.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.Owin.Security.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.Owin.Security.Facebook.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.Owin.Security.Google.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.Owin.Security.MicrosoftAccount.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.Owin.Security.OAuth.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.Owin.Security.Twitter.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.Web.Infrastructure.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Newtonsoft.Json.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\OfficeOpenXml.Core.ExcelPackage.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Owin.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\QRCoder.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Syncfusion.Compression.Portable.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Syncfusion.Licensing.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Syncfusion.Pdf.Portable.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.Drawing.Common.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.IO.Packaging.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.Net.Http.Formatting.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.Reflection.TypeExtensions.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.Text.Encoding.CodePages.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.Web.Helpers.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.Web.Http.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.Web.Http.WebHost.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.Web.Mvc.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.Web.Optimization.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.Web.Razor.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.Web.WebPages.Deployment.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.Web.WebPages.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.Web.WebPages.Razor.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\WebGrease.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\DinkToPdf.pdb
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\DinkToPdf.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\EPPlus.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\itextsharp.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Newtonsoft.Json.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\OfficeOpenXml.Core.ExcelPackage.pdb
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Syncfusion.Compression.Portable.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Syncfusion.Pdf.Portable.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.Net.Http.Formatting.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.Web.Http.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.Web.Http.WebHost.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.Web.Helpers.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.Web.Mvc.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.Web.Optimization.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.Web.Razor.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.Web.WebPages.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.Web.WebPages.Deployment.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\System.Web.WebPages.Razor.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Antlr3.Runtime.pdb
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\EntityFramework.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\EntityFramework.SqlServer.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.AspNet.Identity.Core.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.AspNet.Identity.Owin.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.AspNet.Identity.EntityFramework.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.Owin.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.Owin.Host.SystemWeb.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.Owin.Security.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.Owin.Security.Facebook.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.Owin.Security.Cookies.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.Owin.Security.Google.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.Owin.Security.Twitter.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.Owin.Security.MicrosoftAccount.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.Owin.Security.OAuth.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\es\System.Net.Http.Formatting.resources.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\es\System.Web.Http.resources.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\es\System.Web.Http.WebHost.resources.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\es\System.Web.Helpers.resources.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\es\System.Web.Mvc.resources.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\es\System.Web.Optimization.resources.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\es\System.Web.Razor.resources.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\es\System.Web.WebPages.resources.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\es\System.Web.WebPages.Deployment.resources.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\es\System.Web.WebPages.Razor.resources.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\es\EntityFramework.resources.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\es\EntityFramework.SqlServer.resources.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\es\Microsoft.AspNet.Identity.Core.resources.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\es\Microsoft.AspNet.Identity.Owin.resources.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\bin\es\Microsoft.AspNet.Identity.EntityFramework.resources.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.csproj.AssemblyReference.cache
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Inicial.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.roles.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.catalogos.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.modcatalogo2.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.modregion.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.modEstadoCurp.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.estatus.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.estatus2.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ciudad.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.confEspecialidades.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.modificarelacion.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.mods.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.configuracion.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.doctos.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.doctos2.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.perfilesconf.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.perfilesconf2.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.nombredoc.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.bitacora.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.bitacoraNumeroR.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.fechana.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.cambioFechas.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.merge.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.especialidad.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.convenio.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.nacionalidad.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.cov.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.folio.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.idmedico.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.revisiondoc.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.mergebranch.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.aceptnull.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.verificacion.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.merge2.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.cambiodocestatus.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.cajuste.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Aseguradoras.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.aseg.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.credencialGenerada.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.medicosCreden.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.vigencia.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.envioBndera.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.envioBndera2.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.fechaMod.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ifepass.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.fechas.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.nw.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.mensajesCorreo.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.mensajesCorreo2.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.datosdefault.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.datosdefault2.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.fecMed.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.temp.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.TblConf.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.especdsccorta.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.unimedcorreost.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.htr.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.unidadTermino.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.configAlarm.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ActivoJerarquia.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.nomComercialPaisesInDatosGenerales.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Bancos.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Documento.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Catalogo_Documento.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.GiroEmpresa.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ActividadEconomicaTable.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Catalogo_Actividad_Economica.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Catalogo_Actividad_Economica1.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Catalogo_Actividad_Economica2.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Documento1.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Documento2.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.clientesProveedor.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.DatosGenerales.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Datos_Generales.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.banderaCorreoDatosGenerales.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ProveedorGUID.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Autorizacion.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Catalogo_Estatus.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ExpiryDate.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ListaNegra.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.autorizacionUsersNet.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.AutorizacionXProveedor.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.AutorizacionXProveedorDos.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.DatosGeneralesAutorizacionCertificacion.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.AutorizacionXProveedorAutorizacion.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.AutorizacionXProveedorNumRegistro.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ASPNETUsersCatalogoAutorizacion.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Catalogo_Ramos.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.MontoEsperado.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.GrupoCuentas.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.Catalogo_Dias_Credito.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ProveedorSAP.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ProveedorSAP_EspecialidadXSolicitud.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.AnioEjercicio.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ContratosXProveedor21.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.ContratosXProveedorNombreOriginal.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.FinVigenciaContratos.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.CompletoContratos.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.tipoautorizacionesxproveedor.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.MontoEsperadoPorCategoria.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.MontoAnualEspecialidadesXSolicitud.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.AnexosXProveedor.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.anexossinfechas.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.EspecialidadMontoEsperado.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.CartasXProveedor.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.DocumentosXActualizar.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.Migrations.DocumentosXActualizar2.resources
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.csproj.GenerateResource.cache
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.csproj.CoreCompileInputs.cache
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.csproj.CopyComplete
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.dll
+C:\GSM\portales\certificacion-proveedores\SMStarStaff\obj\Debug\SMStarStaff.pdb

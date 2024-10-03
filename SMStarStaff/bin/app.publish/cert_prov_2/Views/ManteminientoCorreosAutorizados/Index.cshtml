@@ -1,0 +1,760 @@
+﻿<style>
+
+    .file-drop-zone {
+        height: 45vh !important;
+        overflow: auto;
+    }
+
+    .margen10 {
+        margin-top: 10px;
+        margin-bottom: 15px;
+    }
+
+    .kv-file-remove {
+        visibility: hidden;
+    }
+
+    .card {
+        -webkit-box-shadow: none !important;
+        box-shadow: none !important;
+        border: 0;
+        border: none !important;
+    }
+
+    .dataTables_scrollHeadInner {
+        width: 100% !important;
+    }
+
+    .table-striped {
+        width: 100% !important;
+    }
+
+    table.dataTable thead > tr > th.sorting_asc, table.dataTable thead > tr > th.sorting_desc, table.dataTable thead > tr > th.sorting, table.dataTable thead > tr > td.sorting_asc, table.dataTable thead > tr > td.sorting_desc, table.dataTable thead > tr > td.sorting {
+        background-color: #008aad;
+        color: white;
+    }
+</style>
+<div class="container-fluid">
+    <div class="card card-cascade narrower">
+        <div class="card-title" style="padding-right:10px;">
+            <div class="row">
+                <div class="col-12" style=" text-align:center;color:#4b4e53">
+                    <h3 style="font-size:20px">
+                        Configuración Notificaciones
+                    </h3>
+                    @*<button type="button" class="btn btn-primary" title="Nuevo" style="float:right;position:absolute;top:0px;right:0px" id="nuevoRegistro"> <i class="fas fa-user fa-1x"></i>&nbsp;&nbsp;Nuevo Registro</button>*@
+                    <button type="button" class="btn btn-primary" title="Nuevo" style="float:right;position:absolute;top:0px;right:0px" id="EditarMensajes"> <i class="fas fa-edit fa-1x"></i>&nbsp;&nbsp;Administrar Mensajes de Correos</button>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12" style="padding-top:10px">
+                <table id="TablaRoles" class="table table-striped" style="width:100%">
+                    <thead class="LTT12B">
+                        <tr>
+
+                            <th>Id</th>
+                            <th>Nombre</th>
+
+
+                            <th>Acciones</th>
+
+                        </tr>
+                    </thead>
+                    <tbody class="LBT12">
+                        @foreach (var str2 in ViewBag.Correo)
+                        {
+
+                            <tr>
+
+                                <td>@str2.Id</td>
+
+                                <td>@str2.NombreCompleto</td>
+
+                                <td>
+                                    <button class="btn btn-starmedica btn-sm  ModCorreo" UsId="@str2.Id" title="Editar"><i class="fas fa-edit"></i></button>
+
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<div class="modal fade" id="MConf">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle"><span class="AccLib"></span> Configuración notificaciones</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input hidden id="lblID" />
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link active" id="status-tab" data-toggle="tab" href="#status" role="tab" aria-controls="status" aria-selected="true">Estatus</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="cesa-tab" data-toggle="tab" href="#cesa" role="tab" aria-controls="cesa" aria-selected="false">Unidades Medicas</a>
+                    </li>
+                </ul>
+                <div id="formUsuarios">
+                    <div class="tab-content" id="myTabContent">
+                        <div role="tabpanel " class="tab-pane show active" id="status">
+                            <div class="container">
+                                <div class="col-8">
+                                    <div id="statusUS">
+                                        @foreach (var str in ViewBag.Estatus)
+                                        {
+                                            <div class="form-check">
+                                                <input type="checkbox" style="margin-left:5px;" class="form-check-input" id="@str.Estatus_ID" id2="@str.Descripcion">
+                                                <label class="form-check-label" for="@str.Estatus_ID"> @str.Descripcion</label>
+                                            </div>
+
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div role="tabpanel" class="tab-pane" id="cesa">
+                            <div class="container">
+                                <div class="col-8">
+                                    <div class="form-check" id="ContenedorUMedicas">
+                                        @foreach (var str in ViewBag.Hospitales)
+                                        {
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input" id="@str.Id_UnidadMed">
+                                                <label class="form-check-label" for="@str.Id_UnidadMed">@str.NombreUnidad</label>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-danger" id="BtnGuradar"><span class="AccLib">Guardar</span></button>
+                        <button type="button" class="btn btn-link" data-dismiss="modal">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+@*<div class="modal fade" id="MDelLib">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle"><span class="AccLib"></span> Usuario</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <h6>¿Estás seguro de <span class="AccLib2"></span> a  "<span id="NomUser"></span>"?</h6>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" id="BtnDelLib"><span class="AccLib"></span></button>
+                <button type="button" class="btn btn-link" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>*@
+
+<div class="modal fade" id="MMensajes">
+    <div class="modal-dialog modal-dialog" role="document" style="max-width: 83% !important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle"><span class="AccLib"></span> Mensajes por Estatus</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <table id="TablaMensajes" class="table table-striped" style="width:100%">
+                    <thead class="LTT12B">
+                        <tr>
+                            <th>Id</th>
+                            <th>Estatus</th>
+                            <th>Mensaje</th>
+                            <th>Activo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="LBT12">
+                        @foreach (var str2 in ViewBag.MensajeCorreo)
+                        {
+                            <tr>
+                                <td>@str2.Mensaje_ID</td>
+                                <td>@str2.IdEstatus.Descripcion</td>
+                                <td>
+                                    <input type="text" style="display:none;width:100%" id="row-@str2.Mensaje_ID"  value="@str2.Mensaje" />
+                                    <Label type="text" id="rowL-@str2.Mensaje_ID" >@str2.Mensaje</Label>
+                                    
+                                </td>
+                                @if (str2.Activo == 1)
+                                {
+                                    <td><button class="btn btn-starmedica-success btn-sm  DelMensaje" DUsId="@str2.Mensaje_ID" title="Desactivar"><i class="fas fa-check-circle"></i></button></td>
+                                }
+                                else
+                                {
+                                    <td><button class="btn btn-starmedica-danger btn-sm  ActMensaje" AUsbId="@str2.Mensaje_ID" title="Activar"><i class="fas fa-times-circle"></i></button></td>
+
+                                }
+                                    <td>
+                                        <button class="btn btn-starmedica btn-sm  ModMensaje" id="edit-@str2.Mensaje_ID" UsId="@str2.Mensaje_ID" onclick="edita(@str2.Mensaje_ID)" title="Editar"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-success btn-sm  ModMensaje" style="display:none;" onclick="Actualiza(@str2.Mensaje_ID)" id="save-@str2.Mensaje_ID" UsId="@str2.Mensaje_ID" onclick="edita(@str2.Mensaje_ID)" title="Editar"><i class="fas fa-save"></i></button>
+                                    </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-link" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    history.pushState('', '', '/ManteminientoCorreosAutorizados/Index');
+    setTimeout(function () {
+        TablaRoles.columns.adjust().draw();
+
+    },
+        1000
+    )
+    $.fn.dataTable.ext.order['dom-text'] = function (settings, col) {
+        return this.api().column(col, { order: 'index' }).nodes().map(function (td, i) {
+            return $('input', td).val();
+        });
+    }
+
+    function Actualiza(id) {
+        var Datos = { "IdMensaje": id, "Mensaje": $("#row-" + id).val() };
+        AjaxGenerico(2, "/ManteminientoCorreosAutorizados/ActMensaje", Datos)
+    }
+
+    function edita(id) {
+        $("#row-" + id).show();
+        $("#rowL-" + id).hide();
+        $("#save-" + id).show();
+        $("#edit-" + id).hide();
+    }
+
+    var ColumnM = [{ "targets": [0], "visible": false, "searchable": false }, { "width": "10%", "targets": [1] }, { "width": "80%", "targets": [2], "orderDataType": "dom-text", type: 'string' }, { "width": "8%", "targets": [3], "visible": false }, { "width": "10%", "targets": [4] }];
+    var TablaMensajes = DatatableInitialize("#TablaMensajes", ColumnM, "50vh");
+
+    var ColumnD = [{ "targets": [0], "visible": false, "searchable": false }, { "width": "80%", "targets": [1] }, { "width": "10%", "targets": [2] }];//, { "width": "8%", "targets": [3] }, { "width": "13%", "targets": [4] }, { "width": "15%", "targets": [5] }, { "width": "8%", "targets": [6] }, { "width": "13%", "targets": [7] }, { "width": "5%", "targets": [8] }, { "width": "6%", "targets": [9] }]
+    $("select").select2();
+    var TablaRoles = DatatableInitialize("#TablaRoles", ColumnD, "50vh");
+
+
+
+    $("#EditarMensajes").click(function () {
+
+        $("#MMensajes").modal("show");
+    });
+
+    function ObtenerRolCH(contenedor) {
+        var FChId = [];
+        var DivID = contenedor;
+        var CR = 0;
+        var TdsInputs = $('#' + DivID).find(':input');
+
+        for (i = 0; i < TdsInputs.length; i++) {
+            var TInput = TdsInputs[i].type;
+
+            if (TInput == "checkbox") {
+                if ($(TdsInputs[i]).prop('checked')) {
+                    FChId.push($(TdsInputs[i]).attr("id"));
+                }
+            }
+        }
+        return FChId
+    };
+
+    $("#BtnGuradar").click(function () {
+        
+        var FSel = ObtenerRolCH("statusUS");
+
+        var FUm = ObtenerRolCH("ContenedorUMedicas");
+        
+
+        if (FSel.length > 0) {
+            if (FUm.length == 0) {
+                MNotif("Debe seleccionar por lo menos una Unidad Medica", "warning");
+                return false;
+            }
+        }
+        var Datos = { "Id_User": $("#lblID").val(), "st": FSel,"um":FUm};
+            AjaxGenerico(1, "/ManteminientoCorreosAutorizados/GuardarSt", Datos)
+        
+    });
+   
+
+    var StaLib;
+    var DLibId = 0;
+    //$(document).on("click", ".ActCorreo", function () {
+    //    //DLibId = $(this).attr("LibId");
+    //    //var Datos = { "Id_Librillo": DLibId,"Est":true };
+    //    //AjaxGenerico(6, "/Librillos/AccionesLibrillo", Datos)
+    //    DLibId = $(this).attr("AUsbId");
+    //    var rowId = $('#TablaRoles').dataTable().fnFindCellRowIndexes(DLibId, 0);
+    //    var Datos = TablaRoles.row(rowId).data()
+    //    $("#NomUser").text(Datos[5])
+    //    $(".AccLib").text("Activar")
+    //    $(".AccLib2").text("activar")
+    //    //  $("#BtnDelLib").removeClass("btn-danger").addClass("btn-primary")
+    //    StaLib = 1;
+    //    $("#MDelLib").modal("show");
+    //})
+
+    //$(document).on("click", ".DelCorreo", function () {
+    //    DLibId = $(this).attr("DUsId");
+    //    var rowId = $('#TablaRoles').dataTable().fnFindCellRowIndexes(DLibId, 0);
+    //    var Datos = TablaRoles.row(rowId).data()
+    //    $("#NomUser").text(Datos[5])
+    //    $(".AccLib").text("Desactivar")
+    //    $(".AccLib2").text("desactivar")
+    //    $("#BtnDelLib").removeClass("btn-primary").addClass("btn-danger")
+    //    StaLib = 0;
+    //    $("#MDelLib").modal("show");
+    //})
+    ////---eliminacion
+    //var aux;
+    //$(document).on("click", ".ElimUser", function () {
+    //    DLibId = $(this).attr("UsIdA");
+    //    var rowId = $('#TablaRoles').dataTable().fnFindCellRowIndexes(DLibId, 0);
+    //    var Datos = TablaRoles.row(rowId).data()
+    //    $("#NomUser").text(Datos[5])
+    //    $(".AccLib").text("Eliminar")
+    //    $(".AccLib2").text("eliminar")
+    //    $("#BtnDelLib").removeClass("btn-primary").addClass("btn-danger")
+    //    aux = 0;
+    //    $("#MDelLib").modal("show");
+    //})
+
+
+    //$("#BtnDelLib").click(function () {
+    //    var An;
+    //    if (StaLib == 1) {
+    //        var Datos = { "Id_Usuario": DLibId, "Est": StaLib };
+
+    //        AjaxGenerico(4, "/ManteminientoCorreosAutorizados/AccionesUsuario", Datos)
+    //    }
+    //    if (StaLib == 0) {
+    //        var Datos = { "Id_Usuario": DLibId, "Est": StaLib };
+    //        AjaxGenerico(5, "/ManteminientoCorreosAutorizados/AccionesUsuario", Datos)
+    //    }
+    //    if (aux == 0) {
+    //        var Datos = {
+    //            "Id_Usuario": DLibId
+    //        }
+    //        AjaxGenerico(6, "/ManteminientoCorreosAutorizados/Eliminacion", Datos)
+
+    //    }
+    //})
+
+
+
+    //$('#lblAutorizar').on('select2:select', function (e) {
+
+    //    //alert($(this).val())
+    //    if ($('#lblAutorizar').val() == '0') {
+    //        MNotif("Asegurece llenar el campo  Autorizar", "warning");
+    //    }
+    //    else {
+    //        var Datos = { "Id_User": $(this).val() };
+    //        AjaxGenerico(1, "/ManteminientoCorreosAutorizados/GetUSer", Datos)
+    //    }
+
+
+    //});
+    //$('#select2-lblCeSa-container').on('select2:select', function (e) {
+    //    alert($(this).val())
+    //});
+
+    var usID = 0;
+
+    $(document).on("click", ".ModCorreo", function () {
+      //  $("#ModalUsuario").data('data-title', "Modificar usuario");
+       
+        var panel = $("#statusUS");
+        var inputs = panel.find("input");
+        var con = 0;
+         
+            for (var x = 0; x < inputs.length; x++) {
+                var inp = $(inputs[x]).attr("id")
+                
+                    $(inputs[x]).prop('checked', false);
+                    con = con + 1;
+                
+            }
+        
+        panel = $("#ContenedorUMedicas");
+         inputs = panel.find("input");
+         con = 0;
+
+        for (var x = 0; x < inputs.length; x++) {
+            var inp = $(inputs[x]).attr("id")
+
+            $(inputs[x]).prop('checked', false);
+            con = con + 1;
+
+        }
+
+        usID = $(this).attr("UsId");
+        var Datos = { "Id_User": usID };
+        //AjaxGenerico(2, "/AdminUsers/GetUSer", Datos)
+        AjaxGenerico(3, "/ManteminientoCorreosAutorizados/GetUSere", Datos)
+
+    })
+
+
+
+
+
+
+
+    function RespuestaAjax(Id, data) {
+        try {
+            switch (Id) {
+                case 1:
+                    if (data != null) {
+                        MNotif("Datos actualizados", "notify");
+                        $("#MConf").modal("hide");
+                    }
+                    else {
+                        MNotif("Datos y documento faltante", "warning");
+                    }
+                    break;
+
+                case 2:
+                    if (data != null) {
+                        $("#row-" + data.id).hide();
+                        $("#rowL-" + data.id).show();
+                        $("#rowL-" + data.id).text(data.Mensaje);
+                        $("#save-" + data.id).hide();
+                        $("#edit-" + data.id).show();
+                        MNotif("Datos actualizados", "notify");
+                    }
+                    else {
+                        MNotif("Error al actualizar", "warning");
+                    }
+                    break;
+                    //if (data != null) {
+                    //    if (data.r == 1) {
+
+                    //        $('#TablaRoles').dataTable().fnClearTable();
+
+                    //        var data2 = data.totales
+                    //        var rData = [];
+                    //        if (data2 != null) {
+                    //            LimpiarCampos();
+
+                    //            for (var i = 0; i < data2.length; i++) {
+                    //                var medio;
+                    //                var boton = "";
+                    //                if (data2[i]['proc'] == 1) { medio = "Credencialización"; }
+                    //                else { medio = "Médicos Credencializados"; }
+
+                    //                if (data2[i]["activo"] == 1) {
+                    //                    boton = '<button class="btn btn-starmedica-success btn-sm  DelCorreo" DUsId="' + data2[i]["Identificador"] + '" title="Desactivar"><i class="fas fa-check-circle"></i></button>';
+
+                    //                }
+                    //                else {
+                    //                    boton = '<button class="btn btn-starmedica-danger btn-sm  ActCorreo" AUsbId="' + data2[i]["Identificador"] + '" title="Activar"><i class="fas fa-times-circle"></i></button>';
+                    //                }
+                    //                /*    //-----------EDITAR Y ELIMINAR
+                    //                var opciones ='<button class= "btn btn-starmedica btn-sm  ModCorreo" UsId = "' + data2[i]["Identificador"] + '" title = "Editar" > <i class="fas fa-edit"></i></button >' +
+                    //                    '      ' +
+                    //                    '<button class="btn btn-starmedica btn-sm  ElimUser" UsIdA="' + data2[i]["Identificador"] + '" title="Eliminar"><i class="fas fa-trash"></i></button>';
+                    //                */
+                    //                var opciones = '<button class= "btn btn-starmedica btn-sm  ModCorreo" UsId = "' + data2[i]["Identificador"] + '" title = "Editar" > <i class="fas fa-edit"></i></button >';
+
+
+                    //                rData = [
+                    //                    data2[i]["Identificador"],
+                    //                    data2[i]["unidad"],
+                    //                    medio,
+                    //                    data2[i]["estatus"],
+                    //                    data2[i]["username"],
+                    //                    data2[i]["email"],
+                    //                    data2[i]["rol"],
+                    //                    data2[i]["links"],
+                    //                    boton,
+                    //                    opciones,
+                    //                    //  data2[i][boton],
+                    //                    // data2[i][opciones],
+
+                    //                ]
+                    //                TablaRoles.row.add(rData);
+
+                    //            }
+
+                    //            //-------
+                    //        } TablaRoles.draw();
+
+                    //        $("#ModalUsuario").modal("hide");
+                    //        MNotif("Datos Guardados correctamente", "success")
+                    //    }
+                    //    if (data.r == 2) {
+                    //        var id = data.idServer
+
+                    //        var datosactualizados = data.Valores
+                    //        var medio = ""
+                    //        if (datosactualizados['proc'] == 1) { medio = "Credencialización" }
+                    //        else { medio = "Médicos Credencializados" }
+
+
+                    //        if (datosactualizados['activo'] == 1) {
+                    //            var rowId = $('#TablaRoles').dataTable().fnFindCellRowIndexes(id, 0);
+                    //            var Datos = TablaRoles.row(rowId).data()
+                    //            var rData = [
+                    //                id,
+                    //                datosactualizados['unidad'],
+                    //                medio,
+                    //                datosactualizados['estatus'],
+                    //                datosactualizados['username'],
+                    //                datosactualizados['email'],
+                    //                datosactualizados['rol'],
+                    //                datosactualizados['links'],
+                    //                '<button class="btn btn-starmedica-success btn-sm  DelCorreo" DUsId="' + id + '" title="Desactivar"><i class="fas fa-check-circle"></i></button>',
+
+                    //                '<button class= "btn btn-starmedica btn-sm  ModCorreo" UsId = "' + id + '" title = "Editar" > <i class="fas fa-edit"></i></button >',
+
+                    //                //----------------OPCION DE EDITAR Y ELIMINAR
+                    //                //  '<button class= "btn btn-starmedica btn-sm  ModCorreo" UsId = "' + id + '" title = "Editar" > <i class="fas fa-edit"></i></button >' +
+                    //                //  '      '+
+                    //                //  '<button class="btn btn-starmedica btn-sm  ElimUser" UsIdA="' + id + '" title="Eliminar"><i class="fas fa-trash"></i></button>',
+
+
+                    //            ];
+                    //            UpdateTableRow(rData, id, TablaRoles, "TablaRoles")
+                    //            $("#ModalUsuario").modal("hide");
+                    //            MNotif("Datos Actualizados correctamente", "success")
+                    //        }
+                    //        else {
+
+                    //            var rowId = $('#TablaRoles').dataTable().fnFindCellRowIndexes(id, 0);
+                    //            var Datos = TablaRoles.row(rowId).data()
+                    //            var rData = [
+                    //                id,
+                    //                datosactualizados['unidad'],
+                    //                medio,
+                    //                datosactualizados['estatus'],
+                    //                datosactualizados['username'],
+                    //                datosactualizados['email'],
+                    //                datosactualizados['rol'],
+                    //                datosactualizados['links'],
+                    //                '<button class="btn btn-starmedica-danger btn-sm  ActCorreo" AUsbId="' + id + '" title="Activar"><i class="fas fa-times-circle"></i></button>',
+
+                    //                '<button class= "btn btn-starmedica btn-sm  ModCorreo" UsId = "' + id + '" title = "Editar" > <i class="fas fa-edit"></i></button >',
+                    //                //------OPCION DE ELIMINAR CON EDITAR
+                    //                //  '<button class= "btn btn-starmedica btn-sm  ModCorreo" UsId = "' + id + '" title = "Editar" > <i class="fas fa-edit"></i></button >' +
+                    //                //   '      ' +
+                    //                //   '<button class="btn btn-starmedica btn-sm  ElimUser" UsIdA="' + id + '" title="Eliminar"><i class="fas fa-trash"></i></button>',
+                    //            ];
+                    //            UpdateTableRow(rData, id, TablaRoles, "TablaRoles")
+                    //            $("#ModalUsuario").modal("hide");
+                    //            MNotif("Datos Actualizados correctamente", "success")
+
+                    //        }
+
+                    //    }
+
+
+
+                    //}
+                    //else {
+                    //    MNotif("Ocurrió un error ", "error")
+                    //}
+                    //break;
+                case 3:
+                    if (data != null) {
+
+                        //var valoresServidor = JSON.parse(data.User);
+                        var valoresServidor = data["User"]
+                        var iddata = data.id;
+
+                        var FxR = data["estUs"]
+                        var panel = $("#statusUS");
+                        var inputs = panel.find("input");
+                        var con = 0;
+                        for (var i = 0; i < FxR.length; i++) {
+                            var uni = FxR[i].Estatus_ID;
+                            for (var x = 0; x < inputs.length; x++) {
+                                var inp = $(inputs[x]).attr("id")
+                                if (inp == uni) {
+                                    $(inputs[x]).prop('checked', true);
+                                    con = con + 1;
+                                }
+                            }
+                        }
+
+                        var panel2 = $("#ContenedorUMedicas");
+                        var inputs2 = panel2.find("input");
+                        var con2 = 0;
+                        for (var i = 0; i < FxR.length; i++) {
+                            var uni = FxR[i].Id_UnidadMedica;
+                            for (var x = 0; x < inputs2.length; x++) {
+                                var inp = $(inputs2[x]).attr("id")
+                                if (inp == uni) {
+                                    $(inputs2[x]).prop('checked', true);
+                                    con2 = con2 + 1;
+                                }
+                            }
+                        }
+
+                        //---id se manda para editar
+                        $("#lblID").val(iddata);
+
+                        $("#MConf").modal("show");
+
+                    }
+
+                    break;
+                case 4:
+                    if (data.R == 0) {
+                        MNotif("Ocurrio un error al desactivar el correo ", "alert")
+                    }
+                    else {
+
+                        var rowId = $('#TablaRoles').dataTable().fnFindCellRowIndexes(DLibId, 0);
+                        var Datos = TablaRoles.row(rowId).data()
+                        var rData = [
+                            DLibId,
+                            Datos[1],
+                            Datos[2],
+                            Datos[3],
+                            Datos[4],
+                            Datos[5],
+                            Datos[6],
+                            Datos[7],
+                            '<button class="btn btn-starmedica-success btn-sm  DelCorreo" DUsId="' + DLibId + '" title="Desactivar"><i class="fas fa-check-circle"></i></button>',
+
+                            '<button class= "btn btn-starmedica btn-sm  ModCorreo" UsId = "' + DLibId + '" title = "Editar" > <i class="fas fa-edit"></i></button >',
+                            // ---OPCION EDITAR Y ELIMINAR
+                            //'<button class= "btn btn-starmedica btn-sm  ModCorreo" UsId = "' + DLibId + '" title = "Editar" > <i class="fas fa-edit"></i></button >' +
+                            // '      ' +
+                            // '<button class="btn btn-starmedica btn-sm  ElimUser" UsIdA="' + DLibId + '" title="Eliminar"><i class="fas fa-trash"></i></button>',
+                        ];
+                        UpdateTableRow(rData, DLibId, TablaRoles, "TablaRoles")
+                        $("#MDelLib").modal("hide")
+                        MNotif("Correo activado correctamente", "success")
+                        // LimpiarInputDiv("formUsuarios");
+                    }
+
+                    break;
+                case 5:
+                    if (data.R > 0) {
+                        var rowId = $('#TablaRoles').dataTable().fnFindCellRowIndexes(DLibId, 0);
+                        var Datos = TablaRoles.row(rowId).data()
+                        var rData = [
+                            DLibId,
+                            Datos[1],
+                            Datos[2],
+                            Datos[3],
+                            Datos[4],
+
+                            Datos[5],
+                            Datos[6],
+                            Datos[7],
+                            '<button class="btn btn-starmedica-danger btn-sm  ActCorreo" AUsbId="' + DLibId + '" title="Activar"><i class="fas fa-times-circle"></i></button>',
+                            '<button class= "btn btn-starmedica btn-sm  ModCorreo" UsId = "' + DLibId + '" title = "Editar" > <i class="fas fa-edit"></i></button>',
+
+                            //  -----OPCION EDITAR Y ELIMINAR
+                            //  '<button class= "btn btn-starmedica btn-sm  ModCorreo" UsId = "' + DLibId + '" title = "Editar" > <i class="fas fa-edit"></i></button>' +
+                            //  '      ' +
+                            //   '<button class="btn btn-starmedica btn-sm  ElimUser" UsIdA="' + DLibId + '" title="Eliminar"><i class="fas fa-trash"></i></button>',
+                        ];
+                        UpdateTableRow(rData, DLibId, TablaRoles, "TablaRoles")
+                        $("#MDelLib").modal("hide");
+                        MNotif("Correo desactivado correctamente", "success")
+                        // LimpiarInputDiv("formUsuarios");
+                    }
+
+
+                    break;
+                case 6:
+                    if (data.R > 0) {
+                        $('#TablaRoles').dataTable().fnClearTable();
+
+                        var data2 = data.datosBase
+                        var rData = [];
+                        if (data2 != null) {
+                            for (var i = 0; i < data2.length; i++) {
+                                var medio;
+                                var boton = "";
+                                if (data2['proc'] == 1) { medio = "Credencialización"; }
+                                else { medio = "Médicos Credencializados"; }
+
+                                if (data2[i]["activo"] == 1) {
+                                    boton = '<button class="btn btn-starmedica-success btn-sm  DelCorreo" DUsId="' + data2[i]["Identificador"] + '" title="Desactivar"><i class="fas fa-check-circle"></i></button>';
+
+                                }
+                                else {
+                                    boton = '<button class="btn btn-starmedica-danger btn-sm  ActCorreo" AUsbId="' + data2[i]["Identificador"] + '" title="Activar"><i class="fas fa-times-circle"></i></button>';
+                                }
+                                /* //------OPCION DE ELIMINAR
+                                  var opciones = '<button class= "btn btn-starmedica btn-sm  ModCorreo" UsId = "' + data2[i]["Identificador"] + '" title = "Editar" > <i class="fas fa-edit"></i></button >'  +
+                                    '      ' +
+                                    '<button class="btn btn-starmedica btn-sm  ElimUser" UsIdA="' + data2[i]["Identificador"] + '" title="Eliminar"><i class="fas fa-trash"></i></button>';
+                                */
+                                var opciones = '<button class= "btn btn-starmedica btn-sm  ModCorreo" UsId = "' + data2[i]["Identificador"] + '" title = "Editar" > <i class="fas fa-edit"></i></button >';
+
+
+                                rData = [
+                                    data2[i]["Identificador"],
+                                    data2[i]["unidad"],
+                                    medio,
+                                    data2[i]["estatus"],
+                                    data2[i]["username"],
+                                    data2[i]["email"],
+                                    data2[i]["rol"],
+                                    data2[i]["links"],
+                                    boton,
+                                    opciones,
+
+                                ]
+                                TablaRoles.row.add(rData);
+
+                            }
+
+                            //-------
+                        } TablaRoles.draw();
+
+                        MNotif("Correo  Eliminado", "success")
+
+
+                        $("#MDelLib").modal("hide")
+                        //  MNotif("Eliminardo Correctamente", "success")
+                        // location.reload()
+
+                    }
+
+                    break;
+
+            }
+
+            $("#DivLoader").hide();
+        } catch (err) {
+            $("#DivLoader").hide();
+            MNotif("Ocurrió un error al recibir la respuesta del servidor, f:" + Id, "error")
+        }
+    }
+
+</script>
+
